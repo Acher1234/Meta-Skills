@@ -76,7 +76,7 @@ One file per category under `~/.meta-skills/meta-skill-doc/`, with each skill's 
 | AI tools | `ai.md` | `ai-usage` |
 | Code | `code.md` | `gh-cli`, `git-worktree`, `git-worktree-sync`, `orca-dev` |
 | Database | `db.md` | `elastic` |
-| Design | `design.md` | `gif-creator` |
+| Design | `design.md` | `gif-creator`, `penpot-mcp` |
 | DevOps / DNS | `devops.md` | `coolify`, `godaddy` |
 | MDM & Antivirus | `mdm-antivirus.md` | `eset`, `hexnode` |
 | Productivity | `productivity.md` | `confluence`, `fathom`, `google-workspace`, `jira`, `pc-report`, `youtrack` |
