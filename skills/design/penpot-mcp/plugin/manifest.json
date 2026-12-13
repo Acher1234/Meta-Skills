@@ -1,0 +1,13 @@
+{
+    "name": "Penpot Direct Bridge",
+    "code": "plugin.js",
+    "description": "Connects Penpot directly to the local Python CLI over WebSocket",
+    "permissions": [
+        "content:read",
+        "content:write",
+        "library:read",
+        "library:write",
+        "comment:read",
+        "comment:write"
+    ]
+}
