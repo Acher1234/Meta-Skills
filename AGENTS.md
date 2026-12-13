@@ -97,12 +97,16 @@ skills/<category>/<name>/
 - Root `SKILL.md` = decision flow + one catalog row per category (`meta-skill-doc/<category>.md`); installer
   details live in `meta-skill-doc/installer/`. Pointers use `~/.meta-skills/…` paths (the installer `SKILL.md` is
   copied out of the repo, so relative links break). A skill's
-  `SKILL.md` = `### TO COPY` slice + a short command index; long references go to `command.md/` or
-  `references/`.
+  `SKILL.md` = `### TO COPY` slice + a short command index; long references go to `command.md/`,
+  `references/` or `how-to/`.
 - New skill → add its row to `meta-skill-doc/<category>.md` (create the file for a new category) and
   its name to the catalog table in `SKILL.md`.
-- Token budget (see `todo.md`): root `SKILL.md` ≤ 2500, skill `SKILL.md` ≤ 2000, `TO COPY` slice ≤ 500.
-  Check with `python devops/count_md_tokens.py <path>`.
+- Token budget (see `todo.md`): root `SKILL.md` ≤ 2500, `TO COPY` slice ≤ 500, and **every other file
+  an AI agent reads** (skill `SKILL.md`, `command.md/`, `references/`, `how-to/`, guides) ≤ 2000.
+  Split a bigger file by topic and index the parts in `SKILL.md` (what each holds, when to read it).
+  Exceed it only when a file truly cannot be split (e.g. one indivisible reference); say why at its top.
+  Human-only docs (`README.md`, code walkthroughs) are exempt. Check with
+  `python devops/count_md_tokens.py <path>`.
 
 ## Useful commands
 

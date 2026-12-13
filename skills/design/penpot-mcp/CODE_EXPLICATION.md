@@ -13,8 +13,8 @@ skills/design/penpot-mcp/
 │   ├── penpot_session.py  ← PenpotApi (RPC) + PenpotSession (headless Playwright)
 │   └── ds-helpers.js      ← JS helpers to prepend to execute scripts
 ├── plugin/                ← compiled Penpot plugin (loaded in the browser)
-├── how-to/                ← task guides (connect, avoid-pitfalls, write-plugin-code,
-│                            design-screens, audit-design-system, design-to-code, prototype)
+├── how-to/                ← task guides (connect, avoid-pitfalls, api-* Plugin API reference,
+│                            design-screens, audit-design-system, design-to-code*, prototype-*)
 ├── data/
 │   ├── api_types.yml      ← documentation of the Penpot API types
 │   └── prompts.yml        ← usage guide printed by the overview command

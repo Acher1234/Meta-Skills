@@ -4,7 +4,7 @@ Vendored (copied, not a git submodule) from two upstreams:
 
 - [ar27111994/penpot-mcp — `penpot-mcp/`](https://github.com/ar27111994/penpot-mcp/tree/main/penpot-mcp)
   (MIT, `UPSTREAM_LICENSE`): the four workflow and API references, now in `how-to/`
-  (`write-plugin-code.md`, `audit-design-system.md`, `design-to-code.md`, `prototype.md`).
+  (`api-*.md` (split from upstream `penpot-api-patterns.md`), `audit-design-system.md`, `design-to-code*.md`, `prototype-*.md`).
 - [penpot/penpot-mcp](https://github.com/penpot/penpot-mcp/tree/develop) (MPL-2.0,
   `UPSTREAM_MPL_LICENSE`): the Penpot plugin source in `plugin-src/` (built into `plugin/`) and
   the API data in `data/`. Changes to the plugin are listed in `BUILD.md`.

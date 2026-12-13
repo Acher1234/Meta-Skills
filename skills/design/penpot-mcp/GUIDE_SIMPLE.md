@@ -25,7 +25,7 @@ With `connect`, the "browser" is a headless Chromium (Playwright) started by the
 - `scripts/penpot_session.py` — `PenpotApi` (RPC login, list/find/create files) and `PenpotSession` (headless Playwright: opens the file, installs/opens the plugin, clicks Connect).
 - `scripts/ds-helpers.js` — verified JavaScript helpers to prepend to `execute` build scripts.
 - `plugin/` — the compiled Penpot plugin, loaded in the browser.
-- `how-to/` — task guides: `connect.md`, `avoid-pitfalls.md`, `write-plugin-code.md`, `design-screens.md`, `audit-design-system.md`, `design-to-code.md`, `prototype.md`.
+- `how-to/` — task guides: see the file table in `SKILL.md` (connect, pitfalls, `api-*` Plugin API reference, design screens, audit, design-to-code, prototype).
 
 ## What `serve` does
 

@@ -32,7 +32,7 @@ Helpers: `TOK`, `text`, `board`, `flex`, `inst`, `child`, `setText`, `makeIcon`,
 ## Build order (each step in its own `execute` call or two)
 
 1. **Tokens** — 3 tiers (code: `scripts/ds-helpers.js` + the token example in
-   [write-plugin-code.md §6](write-plugin-code.md)):
+   [api-tokens-typography.md](api-tokens-typography.md)):
    - `core` set: palette (`palette.rose.500`), scales (`space.xs…2xl`, `radius.sm…pill`,
      `font.size.xs…xl`, `font.family.base`).
    - `mode/light` + `mode/dark` sets: **same semantic names**, different references

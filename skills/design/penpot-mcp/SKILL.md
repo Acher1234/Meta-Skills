@@ -73,13 +73,21 @@ Read the file of the task at hand first; they hold the verified steps and pitfal
 | File | What it contains | Read when |
 |------|------------------|-----------|
 | `how-to/connect.md` | `.env` setup, `connect` / manual connection steps, connection pitfalls | Always first, before any other command touches the canvas |
-| `how-to/avoid-pitfalls.md` | Plugin API calls that fail silently (z-order, async text/tokens, token names, variants, export) | Before writing any `execute` code |
-| `how-to/write-plugin-code.md` | Plugin API reference: shapes, text, layout, tokens, components, variants, export code | When you need the exact API call for a change |
+| `how-to/avoid-pitfalls.md` | Plugin API calls that fail silently (z-order, async text/tokens, token names, variants, export, page switching, `remove()`) | Before writing any `execute` code |
+| `how-to/api-core.md` | Core Plugin API: shapes, boards, text, flex/grid layout, selection | Before creating or editing shapes and layout |
+| `how-to/api-pages-library.md` | Pages, navigation, library colors, typographies, components | When working across pages or adding library assets |
+| `how-to/api-tokens-typography.md` | Token sets, themes, applying tokens, fonts, default token values | Before creating or applying tokens / themes |
+| `how-to/api-fills-effects-storage.md` | Fills, gradients, blur, shadows, `storage` state between calls | For visual effects or multi-call scripts |
+| `how-to/api-idempotency-discovery.md` | Re-runnable scripts, discovering an existing design system, board positions, CSS export | Before editing an existing file or re-running a script |
+| `how-to/api-interactions-validation.md` | Interactions, flows, animations, validation code | When wiring interactions or validating a result |
+| `how-to/api-templates-checklists.md` | Platform layout templates (web/mobile), per-component checklists | When starting a screen for a given platform |
 | `how-to/design-screens.md` | Design-system method: 3-tier tokens, build order, component catalog, reuse code, done checklist | Before building or recreating any screen, token set, logo, icon or component |
 | `scripts/ds-helpers.js` | Verified JS helpers (`TOK`, `board`, `flex`, `inst`, `setText`, `makeIcon`, `setVariants`, `relayout`…) | Prepend to every build script (usage in `design-screens.md`) |
 | `how-to/audit-design-system.md` | Prompts to audit, migrate or normalize tokens, manage the component library, update palette/brand, check consistency across files | When reviewing, cleaning or rebranding an existing design system |
-| `how-to/design-to-code.md` | Extracting specs, tokens and structure to generate front-end code | When turning a Penpot design into code |
-| `how-to/prototype.md` | Flows, interactions, overlays and animations | When adding prototype interactions |
+| `how-to/design-to-code.md` | Generating HTML/CSS or React and extracting tokens from a design | When turning a Penpot design into code |
+| `how-to/design-to-code-sync.md` | Component-to-code mapping, layout and asset extraction, sync checks | When keeping design and code aligned |
+| `how-to/prototype-flows.md` | Prototype setup, linear flows, overlays and modals | When adding prototype interactions |
+| `how-to/prototype-audit.md` | Multi-flow prototypes, interaction audit, lo-fi → hi-fi, animation choice | When reviewing or extending a prototype |
 
 `README.md`, `GUIDE_SIMPLE.md`, `CODE_EXPLICATION.md` and `BUILD.md` are for humans
 maintaining the skill (bridge protocol, Python code, plugin rebuild): not needed to use it.
