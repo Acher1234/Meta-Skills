@@ -48,6 +48,7 @@ class VideoTranscriptionSkillEnv(SkillEnv):
             "YTDLP_JS_RUNTIME": values.get("YTDLP_JS_RUNTIME", "").strip(),
             "YTDLP_POT_BASE_URL": values.get("YTDLP_POT_BASE_URL", "").strip(),
             "YTDLP_EXTRA_ARGS": values.get("YTDLP_EXTRA_ARGS", "").strip(),
+            "YOUTUBE_PROXY": values.get("YOUTUBE_PROXY", "").strip(),
         }
 
     # --- typed accessors -------------------------------------------------
@@ -69,8 +70,13 @@ class VideoTranscriptionSkillEnv(SkillEnv):
     def output_dir(self) -> Path:
         return Path(self.env.get("OUTPUT_DIR", DEFAULT_OUTPUT_DIR)).expanduser()
 
+    def youtube_proxy(self) -> str:
+        return self.env.get("YOUTUBE_PROXY", "")
+
     def ytdlp_extra_args(self) -> list[str]:
         args: list[str] = []
+        if self.youtube_proxy():
+            args += ["--proxy", self.youtube_proxy()]
         js = self.env.get("YTDLP_JS_RUNTIME", "")
         if js:
             args += ["--js-runtimes", f"node:{js}", "--remote-components", "ejs:github"]

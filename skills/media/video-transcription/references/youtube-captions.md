@@ -41,8 +41,9 @@ Result: a transcript that reads through once, with no duplicated lines.
 - **`TranscriptsDisabled` / `NoTranscriptFound`** — the video really has no
   caption track: fall through to whisper.
 - **IP blocked (cloud IP, Data Centre)** — the transcript API answers with an
-  IP/429 error; from a residential connection it works. Either use
-  `--force-whisper` (download + whisper instead) or run from another host.
+  IP/429 error; from a residential connection it works. Set `YOUTUBE_PROXY`
+  (any http/socks5h proxy, e.g. an `ssh -D` tunnel to a home machine): both
+  tiers and the whisper download go through it. Without one, run from another host.
 - **`yt-dlp` returns 403 or only 360p** — see
   [`yt-dlp.md`](yt-dlp.md) (JS runtime + PO token provider). Captions are not
   affected by the HD locks; audio-only usually downloads without them.

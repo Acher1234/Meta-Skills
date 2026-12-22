@@ -199,7 +199,13 @@ def api_captions(video_id: str, lang: str | None) -> tuple[list[tuple[float, str
     try:
         cls = getattr(yta, "YouTubeTranscriptApi", None)
         if cls is not None and hasattr(cls, "fetch"):
-            fetched = cls().fetch(video_id, languages=langs)
+            proxy = ENV.youtube_proxy()
+            if proxy:
+                from youtube_transcript_api.proxies import GenericProxyConfig
+                api = cls(proxy_config=GenericProxyConfig(http_url=proxy, https_url=proxy))
+            else:
+                api = cls()
+            fetched = api.fetch(video_id, languages=langs)
             snippets = getattr(fetched, "snippets", None)
             if snippets is None:
                 snippets = fetched

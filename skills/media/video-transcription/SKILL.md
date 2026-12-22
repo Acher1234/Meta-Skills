@@ -13,7 +13,7 @@ disable-model-invocation: true
 # video-transcription
 
 Per-workspace registration slice. Optional settings live in `{SKILL_PATH}/.env`
-(`.env.example`: whisper model, language, output dir, yt-dlp runtime).
+(`.env.example`: whisper model, language, output dir, yt-dlp runtime, YouTube proxy).
 
 ## Working directory
 
