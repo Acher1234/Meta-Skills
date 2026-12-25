@@ -1,0 +1,100 @@
+# `gws gmail users settings cse identities`
+
+Gmail API `v1` — resource `users.settings.cse.identities`. Back to [gmail](../index.md) · syntax and flags: [shared](../../shared.md).
+
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema gmail.users.settings.cse.identities.<method>`.
+
+| Method | Write | Summary |
+|---|---|---|
+| [`create`](#create) | ⚠️ | Creates and configures a client-side encryption identity that's authorized to send mail from the user account. |
+| [`delete`](#delete) | ⚠️ | Deletes a client-side encryption identity. |
+| [`get`](#get) |  | Retrieves a client-side encryption identity configuration. |
+| [`list`](#list) |  | Lists the client-side encrypted identities for an authenticated user. |
+| [`patch`](#patch) | ⚠️ | Associates a different key pair with an existing client-side encryption identity. |
+
+### `create`  ⚠️ write
+
+Creates and configures a client-side encryption identity that's authorized to send mail from the user account.
+
+```bash
+gws gmail users settings cse identities create --params '{"userId": "me"}' --json '{…}'
+```
+
+- HTTP: `POST gmail/v1/users/{userId}/settings/cse/identities`
+- Body `--json`: `CseIdentity` — `signAndEncryptKeyPairs`, `emailAddress`, `primaryKeyPairId`
+- Returns: `CseIdentity`
+- Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
+
+| Param | In | Type | Req | Description |
+|---|---|---|---|---|
+| `userId` | path | string | ✓ | The requester's primary email address. Default `me`. |
+
+### `delete`  ⚠️ write
+
+Deletes a client-side encryption identity.
+
+```bash
+gws gmail users settings cse identities delete --params '{"userId": "me", "cseEmailAddress": "CSE_EMAIL_ADDRESS"}'
+```
+
+- HTTP: `DELETE gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}`
+- Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
+
+| Param | In | Type | Req | Description |
+|---|---|---|---|---|
+| `userId` | path | string | ✓ | The requester's primary email address. Default `me`. |
+| `cseEmailAddress` | path | string | ✓ | The primary email address associated with the client-side encryption identity configuration that's removed. |
+
+### `get`
+
+Retrieves a client-side encryption identity configuration.
+
+```bash
+gws gmail users settings cse identities get --params '{"userId": "me", "cseEmailAddress": "CSE_EMAIL_ADDRESS"}'
+```
+
+- HTTP: `GET gmail/v1/users/{userId}/settings/cse/identities/{cseEmailAddress}`
+- Returns: `CseIdentity`
+- Scopes: `https://mail.google.com/`, `gmail.modify`, `gmail.readonly`, `gmail.settings.basic` …
+
+| Param | In | Type | Req | Description |
+|---|---|---|---|---|
+| `userId` | path | string | ✓ | The requester's primary email address. Default `me`. |
+| `cseEmailAddress` | path | string | ✓ | The primary email address associated with the client-side encryption identity configuration that's retrieved. |
+
+### `list`
+
+Lists the client-side encrypted identities for an authenticated user.
+
+```bash
+gws gmail users settings cse identities list --params '{"userId": "me"}'
+```
+
+- HTTP: `GET gmail/v1/users/{userId}/settings/cse/identities`
+- Returns: `ListCseIdentitiesResponse`
+- Paginated: add `--page-all` (NDJSON, one page per line)
+- Scopes: `https://mail.google.com/`, `gmail.modify`, `gmail.readonly`, `gmail.settings.basic` …
+
+| Param | In | Type | Req | Description |
+|---|---|---|---|---|
+| `userId` | path | string | ✓ | The requester's primary email address. Default `me`. |
+| `pageSize` | query | integer |  | The number of identities to return. Default `20`. |
+| `pageToken` | query | string |  | Pagination token indicating which page of identities to return. |
+
+### `patch`  ⚠️ write
+
+Associates a different key pair with an existing client-side encryption identity.
+
+```bash
+gws gmail users settings cse identities patch --params '{"userId": "me", "emailAddress": "EMAIL_ADDRESS"}' --json '{…}'
+```
+
+- HTTP: `PATCH gmail/v1/users/{userId}/settings/cse/identities/{emailAddress}`
+- Body `--json`: `CseIdentity` — `signAndEncryptKeyPairs`, `emailAddress`, `primaryKeyPairId`
+- Returns: `CseIdentity`
+- Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
+
+| Param | In | Type | Req | Description |
+|---|---|---|---|---|
+| `userId` | path | string | ✓ | The requester's primary email address. Default `me`. |
+| `emailAddress` | path | string | ✓ | The email address of the client-side encryption identity to update. |
