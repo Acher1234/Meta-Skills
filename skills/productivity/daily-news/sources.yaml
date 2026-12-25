@@ -1,0 +1,91 @@
+# Built-in sources: category -> sub-category -> list of sources.
+# Each source: name + url (RSS/Atom feed), or name + youtube (channel id, "UC…").
+# Special kinds, detected from the url: "hn" (Hacker News front page, score >= 200),
+# HF daily papers API, CISA KEV json. Users tune this list in their .env
+# (DAILY_NEWS_SOURCES_ADD / DAILY_NEWS_SOURCES_REMOVE), not here.
+finance:
+  markets:
+    - {name: CNBC Markets, url: "https://www.cnbc.com/id/15839069/device/rss/rss.html"}
+  macro:
+    - {name: CNBC Economy, url: "https://www.cnbc.com/id/20910258/device/rss/rss.html"}
+  central-banks:
+    - {name: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_all.xml"}
+    - {name: ECB, url: "https://www.ecb.europa.eu/rss/press.html"}
+  crypto:
+    - {name: CoinDesk, url: "https://www.coindesk.com/arc/outboundfeeds/rss/"}
+    - {name: Decrypt, url: "https://decrypt.co/feed"}
+dev:
+  languages:
+    - {name: Python Insider, url: "https://blog.python.org/feeds/posts/default"}
+    - {name: Rust blog, url: "https://blog.rust-lang.org/feed.xml"}
+  mobile:
+    - {name: Flutter releases, url: "https://github.com/flutter/flutter/releases.atom"}
+    - {name: React Native releases, url: "https://github.com/facebook/react-native/releases.atom"}
+    - {name: Expo blog, url: "https://expo.dev/changelog/rss.xml"}
+  community:
+    - {name: Lobsters, url: "https://lobste.rs/rss"}
+    - {name: Hacker News, url: hn}
+    - {name: Fireship, youtube: UCsBjURrPoezykLs9EqgamOA}
+devops:
+  cloud:
+    - {name: "AWS What's New", url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/"}
+    - {name: Cloudflare blog, url: "https://blog.cloudflare.com/rss/"}
+  kubernetes:
+    - {name: Kubernetes blog, url: "https://kubernetes.io/feed.xml"}
+    - {name: CNCF blog, url: "https://www.cncf.io/feed/"}
+  incidents:
+    - {name: GitHub status, url: "https://www.githubstatus.com/history.rss"}
+    - {name: Cloudflare status, url: "https://www.cloudflarestatus.com/history.rss"}
+  news:
+    - {name: The New Stack, url: "https://thenewstack.io/feed/"}
+    - {name: TechWorld with Nana, youtube: UCdngmbVKX1Tgre699-XLlUA}
+ai:
+  labs:
+    - {name: OpenAI news, url: "https://openai.com/news/rss.xml"}
+    - {name: Google DeepMind, url: "https://deepmind.google/blog/rss.xml"}
+    - {name: Hugging Face blog, url: "https://huggingface.co/blog/feed.xml"}
+  papers:
+    - {name: HF Daily Papers, url: "https://huggingface.co/api/daily_papers"}
+  products:
+    - {name: Simon Willison, url: "https://simonwillison.net/atom/everything/"}
+  news:
+    - {name: The Decoder, url: "https://the-decoder.com/feed/"}
+    - {name: Two Minute Papers, youtube: UCbfYPyITQ-7l4upoX8nvctg}
+tech-business:
+  deals:
+    - {name: TechCrunch, url: "https://techcrunch.com/feed/"}
+  big-tech:
+    - {name: The Verge, url: "https://www.theverge.com/rss/index.xml"}
+    - {name: Ars Technica, url: "https://feeds.arstechnica.com/arstechnica/index"}
+  hardware:
+    - {name: "Tom's Hardware", url: "https://www.tomshardware.com/feeds/all"}
+science:
+  space:
+    - {name: NASA, url: "https://www.nasa.gov/news-release/feed/"}
+    - {name: SpaceNews, url: "https://spacenews.com/feed/"}
+  general:
+    - {name: Quanta Magazine, url: "https://api.quantamagazine.org/feed/"}
+    - {name: New Scientist, url: "https://www.newscientist.com/feed/home/"}
+    - {name: Phys.org, url: "https://phys.org/rss-feed/"}
+cyber:
+  vulns:
+    - {name: CISA KEV, url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"}
+  attacks:
+    - {name: BleepingComputer, url: "https://www.bleepingcomputer.com/feed/"}
+    - {name: The Record, url: "https://therecord.media/feed"}
+  news:
+    - {name: The Hacker News, url: "https://feeds.feedburner.com/TheHackersNews"}
+    - {name: CERT-FR, url: "https://www.cert.ssi.gouv.fr/feed/"}
+politics:
+  world:
+    - {name: BBC World, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+    - {name: Al Jazeera, url: "https://www.aljazeera.com/xml/rss/all.xml"}
+  middle-east:
+    - {name: Times of Israel, url: "https://www.timesofisrael.com/feed/"}
+  europe:
+    - {name: Le Monde International, url: "https://www.lemonde.fr/international/rss_full.xml"}
+    - {name: France 24, url: "https://www.france24.com/en/rss"}
+  us:
+    - {name: Politico, url: "https://rss.politico.com/politics-news.xml"}
+  asia:
+    - {name: The Diplomat, url: "https://thediplomat.com/feed/"}
