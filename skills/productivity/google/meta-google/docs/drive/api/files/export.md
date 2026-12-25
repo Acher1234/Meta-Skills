@@ -17,4 +17,4 @@ gws drive files export --params '{"fileId": "FILE_ID", "mimeType": "MIME_TYPE"}'
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `fileId` | path | string | ✓ | The ID of the file. |
-| `mimeType` | query | string | ✓ | Required. The MIME type of the format requested for this export. For a list of supported MIME types, see Export MIME types for Google Workspace documents. |
+| `mimeType` | query | string | ✓ | Required. The MIME type of the format requested for this export. |

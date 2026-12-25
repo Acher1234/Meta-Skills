@@ -11,6 +11,6 @@ gws people people batchCreateContacts --json '{…}'
 ```
 
 - HTTP: `POST v1/people:batchCreateContacts`
-- Body `--json`: `BatchCreateContactsRequest` — `sources`, `contacts`, `readMask`
+- Body `--json`: `BatchCreateContactsRequest` — `readMask`, `contacts`, `sources`
 - Returns: `BatchCreateContactsResponse`
 - Scopes: `contacts`

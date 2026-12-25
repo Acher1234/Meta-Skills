@@ -26,7 +26,7 @@ gws chat users availability get --params '{"name": "users/USER_ID/availability"}
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the availability to retrieve. Format: users/{user}/availability `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user's e… |
+| `name` | path | string | ✓ | Required. The resource name of the availability to retrieve. |
 
 ### `markAsActive`  ⚠️ write
 
@@ -43,7 +43,7 @@ gws chat users availability markAsActive --params '{"name": "users/USER_ID/avail
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the availability to mark as active. Format: users/{user}/availability `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The us… |
+| `name` | path | string | ✓ | Required. The resource name of the availability to mark as active. |
 
 ### `markAsAway`  ⚠️ write
 
@@ -60,7 +60,7 @@ gws chat users availability markAsAway --params '{"name": "users/USER_ID/availab
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the availability to mark as away. Format: users/{user}/availability `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user… |
+| `name` | path | string | ✓ | Required. The resource name of the availability to mark as away. |
 
 ### `markAsDoNotDisturb`  ⚠️ write
 
@@ -71,13 +71,13 @@ gws chat users availability markAsDoNotDisturb --params '{"name": "users/USER_ID
 ```
 
 - HTTP: `POST v1/users/{usersId}/availability:markAsDoNotDisturb`
-- Body `--json`: `MarkAsDoNotDisturbRequest` — `expireTime`, `ttl`
+- Body `--json`: `MarkAsDoNotDisturbRequest` — `ttl`, `expireTime`
 - Returns: `Availability`
 - Scopes: `chat.users.availability`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the availability to mark as Do Not Disturb. Format: users/{user}/availability `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`… |
+| `name` | path | string | ✓ | Required. The resource name of the availability to mark as Do Not Disturb. |
 
 ### `patch`  ⚠️ write
 
@@ -88,11 +88,11 @@ gws chat users availability patch --params '{"name": "users/USER_ID/availability
 ```
 
 - HTTP: `PATCH v1/users/{usersId}/availability`
-- Body `--json`: `Availability` — `doNotDisturbMetadata`, `state`, `customStatus`, `name`
+- Body `--json`: `Availability` — `state`, `doNotDisturbMetadata`, `customStatus`, `name`
 - Returns: `Availability`
 - Scopes: `chat.users.availability`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. Resource name of the user's availability. Format: `users/{user}/availability` `{user}` is the id for the Person in the People API or Admin SDK directory API. For example, `users/123456789`. The user's email… |
-| `updateMask` | query | string |  | Required. The list of fields to update. The only field that can be updated is `custom_status`. |
+| `name` | path | string | ✓ | Identifier. Resource name of the user's availability. |
+| `updateMask` | query | string |  | Required. The list of fields to update. |

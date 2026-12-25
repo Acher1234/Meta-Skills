@@ -11,7 +11,7 @@ gws gmail users messages insert --params '{"userId": "me"}' --json '{…}' [--up
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/messages`
-- Body `--json`: `Message` — `classificationLabelValues`, `snippet`, `labelIds`, `id`, `historyId`, `internalDate`, `threadId`, `raw`, …
+- Body `--json`: `Message` — `sizeEstimate`, `labelIds`, `id`, `historyId`, `internalDate`, `raw`, `payload`, `threadId`, …
 - Returns: `Message`
 - Scopes: `https://mail.google.com/`, `gmail.insert`, `gmail.modify`
 

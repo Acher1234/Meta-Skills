@@ -53,12 +53,17 @@ def singular(name: str) -> str:
 
 
 def clean(text: str, limit: int = 220) -> str:
-    """First sentence of a Discovery description, links and pipes stripped."""
+    """First sentence(s) of a Discovery description (past 25 chars, within limit), never cut mid-sentence."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text or "")
     text = re.sub(r"\s+", " ", text).strip().replace("|", "\\|")
-    m = re.match(r"(.+?[.!?])(\s|$)", text)
-    first = m.group(1) if m and len(m.group(1)) > 25 else text
-    return first if len(first) <= limit else first[: limit - 1].rstrip() + "…"
+    out = ""
+    for sentence in re.findall(r".+?(?:[.!?](?=\s|$)|$)", text):
+        if len(out) > 25 or len(out) + len(sentence) > limit:
+            break
+        out += sentence
+    if out.strip():
+        return out.strip()
+    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
 def fetch_discovery(stem: str, cache: Path) -> dict:

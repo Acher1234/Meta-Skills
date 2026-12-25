@@ -1,6 +1,6 @@
 # Admin SDK — Reports — `gws admin-reports`
 
-API `admin` `reports_v1` · 6 methods in 5 resources · 0 helpers · Discovery revision `20261209`
+API `admin` `reports_v1` · 6 methods in 5 resources · 0 helpers · Discovery revision `20261215`
 
 Workspace admin audit logs (logins, Drive, admin actions…) and usage reports. Requires a Workspace admin account.
 

@@ -11,7 +11,7 @@ gws sheets spreadsheets values batchUpdate --params '{"spreadsheetId": "SPREADSH
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}/values:batchUpdate`
-- Body `--json`: `BatchUpdateValuesRequest` — `includeValuesInResponse`, `responseDateTimeRenderOption`, `data`, `responseValueRenderOption`, `valueInputOption`
+- Body `--json`: `BatchUpdateValuesRequest` — `valueInputOption`, `includeValuesInResponse`, `responseValueRenderOption`, `data`, `responseDateTimeRenderOption`
 - Returns: `BatchUpdateValuesResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

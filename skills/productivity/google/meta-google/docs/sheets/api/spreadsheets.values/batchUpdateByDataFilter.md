@@ -11,7 +11,7 @@ gws sheets spreadsheets values batchUpdateByDataFilter --params '{"spreadsheetId
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}/values:batchUpdateByDataFilter`
-- Body `--json`: `BatchUpdateValuesByDataFilterRequest` — `responseDateTimeRenderOption`, `data`, `includeValuesInResponse`, `responseValueRenderOption`, `valueInputOption`
+- Body `--json`: `BatchUpdateValuesByDataFilterRequest` — `data`, `responseValueRenderOption`, `includeValuesInResponse`, `valueInputOption`, `responseDateTimeRenderOption`
 - Returns: `BatchUpdateValuesByDataFilterResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

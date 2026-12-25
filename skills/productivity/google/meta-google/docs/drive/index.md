@@ -1,6 +1,6 @@
 # Google Drive — `gws drive`
 
-API `drive` `v3` · 64 methods in 14 resources · 1 helpers · Discovery revision `20261208`
+API `drive` `v3` · 64 methods in 14 resources · 1 helpers · Discovery revision `20261215`
 
 Files, folders, shared drives, permissions (sharing), comments, revisions and change feeds. Folders are files with `mimeType` `application/vnd.google-apps.folder`.
 

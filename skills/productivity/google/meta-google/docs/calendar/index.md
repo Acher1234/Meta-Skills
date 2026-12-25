@@ -1,6 +1,6 @@
 # Google Calendar — `gws calendar`
 
-API `calendar` `v3` · 38 methods in 8 resources · 2 helpers · Discovery revision `20261209`
+API `calendar` `v3` · 38 methods in 8 resources · 2 helpers · Discovery revision `20261216`
 
 Calendars, events, attendees, free/busy, ACLs and settings. `calendarId` `primary` = the user's main calendar. Times are RFC 3339 with offset (`2026-06-17T09:00:00+02:00`).
 

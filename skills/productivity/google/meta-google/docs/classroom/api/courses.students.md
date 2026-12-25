@@ -20,7 +20,7 @@ gws classroom courses students create --params '{"courseId": "COURSE_ID"}' --jso
 ```
 
 - HTTP: `POST v1/courses/{courseId}/students`
-- Body `--json`: `Student` — `courseId`, `studentWorkFolder`, `userId`, `profile`
+- Body `--json`: `Student` — `userId`, `studentWorkFolder`, `profile`, `courseId`
 - Returns: `Student`
 - Scopes: `classroom.profile.emails`, `classroom.profile.photos`, `classroom.rosters`
 

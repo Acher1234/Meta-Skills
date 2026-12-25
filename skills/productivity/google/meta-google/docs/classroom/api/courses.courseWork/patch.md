@@ -11,7 +11,7 @@ gws classroom courses courseWork patch --params '{"courseId": "COURSE_ID", "id":
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/courseWork/{id}`
-- Body `--json`: `CourseWork` — `id`, `creatorUserId`, `assigneeMode`, `submissionModificationMode`, `workType`, `materials`, `title`, `multipleChoiceQuestion`, …
+- Body `--json`: `CourseWork` — `gradeCategory`, `assignment`, `state`, `maxPoints`, `updateTime`, `alternateLink`, `creationTime`, `materials`, …
 - Returns: `CourseWork`
 - Scopes: `classroom.coursework.students`
 

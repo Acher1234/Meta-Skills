@@ -20,7 +20,7 @@ gws sheets spreadsheets batchUpdate --params '{"spreadsheetId": "SPREADSHEET_ID"
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}:batchUpdate`
-- Body `--json`: `BatchUpdateSpreadsheetRequest` — `commentsViewMode`, `responseRanges`, `responseIncludeGridData`, `includeSpreadsheetInResponse`, `requests`
+- Body `--json`: `BatchUpdateSpreadsheetRequest` — `commentsViewMode`, `responseRanges`, `requests`, `includeSpreadsheetInResponse`, `responseIncludeGridData`
 - Returns: `BatchUpdateSpreadsheetResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 
@@ -37,7 +37,7 @@ gws sheets spreadsheets create --json '{…}'
 ```
 
 - HTTP: `POST v4/spreadsheets`
-- Body `--json`: `Spreadsheet` — `commentsViewMode`, `developerMetadata`, `dataSourceSchedules`, `spreadsheetUrl`, `comments`, `namedRanges`, `sheets`, `dataSources`, …
+- Body `--json`: `Spreadsheet` — `properties`, `dataSources`, `sheets`, `comments`, `namedRanges`, `developerMetadata`, `spreadsheetId`, `commentsViewMode`, …
 - Returns: `Spreadsheet`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 
@@ -70,7 +70,7 @@ gws sheets spreadsheets getByDataFilter --params '{"spreadsheetId": "SPREADSHEET
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}:getByDataFilter`
-- Body `--json`: `GetSpreadsheetByDataFilterRequest` — `commentsViewMode`, `includeGridData`, `dataFilters`, `excludeTablesInBandedRanges`
+- Body `--json`: `GetSpreadsheetByDataFilterRequest` — `includeGridData`, `commentsViewMode`, `excludeTablesInBandedRanges`, `dataFilters`
 - Returns: `Spreadsheet`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

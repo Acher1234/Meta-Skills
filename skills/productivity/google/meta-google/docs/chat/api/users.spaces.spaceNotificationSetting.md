@@ -23,7 +23,7 @@ gws chat users spaces spaceNotificationSetting get --params '{"name": "users/USE
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Format: users/{user}/spaces/{space}/spaceNotificationSetting - `users/me/spaces/{space}/spaceNotificationSetting`, OR - `users/user@example.com/spaces/{space}/spaceNotificationSetting`, OR - `users/123456789/s… |
+| `name` | path | string | ✓ | Required. |
 
 ### `patch`  ⚠️ write
 
@@ -40,5 +40,5 @@ gws chat users spaces spaceNotificationSetting patch --params '{"name": "users/U
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. The resource name of the space notification setting. Format: `users/{user}/spaces/{space}/spaceNotificationSetting`. |
+| `name` | path | string | ✓ | Identifier. The resource name of the space notification setting. |
 | `updateMask` | query | string |  | Required. Supported field paths: - `notification_setting` - `mute_setting` |

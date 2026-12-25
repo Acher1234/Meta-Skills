@@ -1,6 +1,6 @@
 # Google Classroom — `gws classroom`
 
-API `classroom` `v1` · 105 methods in 24 resources · 0 helpers · Discovery revision `20261208`
+API `classroom` `v1` · 105 methods in 24 resources · 0 helpers · Discovery revision `20261215`
 
 Courses, rosters (teachers, students, invitations), coursework, submissions, announcements, topics and guardians.
 

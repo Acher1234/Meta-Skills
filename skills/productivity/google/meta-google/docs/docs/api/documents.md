@@ -36,7 +36,7 @@ gws docs documents create --json '{…}'
 ```
 
 - HTTP: `POST v1/documents`
-- Body `--json`: `Document` — `suggestedDocumentStyleChanges`, `footers`, `inlineObjects`, `tabs`, `lists`, `namedRanges`, `headers`, `commentsViewMode`, …
+- Body `--json`: `Document` — `comments`, `body`, `revisionId`, `inlineObjects`, `lists`, `footers`, `suggestedDocumentStyleChanges`, `tabs`, …
 - Returns: `Document`
 - Scopes: `documents`, `drive`, `drive.file`
 

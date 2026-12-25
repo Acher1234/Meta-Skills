@@ -1,6 +1,6 @@
 # Google Tasks — `gws tasks`
 
-API `tasks` `v1` · 14 methods in 2 resources · 0 helpers · Discovery revision `20261208`
+API `tasks` `v1` · 14 methods in 2 resources · 0 helpers · Discovery revision `20261220`
 
 Task lists and tasks (title, notes, due date, completion, subtasks). Default list id: `@default`.
 

@@ -16,8 +16,8 @@ gws calendar events get --params '{"calendarId": "primary", "eventId": "EVENT_ID
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `eventId` | path | string | ✓ | Event identifier. |
-| `alwaysIncludeEmail` | query | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. a generated, non-working value will be provided). |
+| `alwaysIncludeEmail` | query | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. |
 | `maxAttendees` | query | integer |  | The maximum number of attendees to include in the response. |
 | `timeZone` | query | string |  | Time zone used in the response. |

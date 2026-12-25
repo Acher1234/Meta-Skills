@@ -27,7 +27,7 @@ gws calendar acl delete --params '{"calendarId": "primary", "ruleId": "RULE_ID"}
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `ruleId` | path | string | ✓ | ACL rule identifier. |
 
 ### `get`
@@ -44,7 +44,7 @@ gws calendar acl get --params '{"calendarId": "primary", "ruleId": "RULE_ID"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `ruleId` | path | string | ✓ | ACL rule identifier. |
 
 ### `insert`  ⚠️ write
@@ -56,13 +56,13 @@ gws calendar acl insert --params '{"calendarId": "primary"}' --json '{…}'
 ```
 
 - HTTP: `POST calendars/{calendarId}/acl`
-- Body `--json`: `AclRule` — `id`, `role`, `scope`, `kind`, `etag`
+- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
 - Returns: `AclRule`
 - Scopes: `calendar`, `calendar.acls`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
 
 ### `list`
@@ -80,7 +80,7 @@ gws calendar acl list --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
 | `pageToken` | query | string |  | Token specifying which result page to return. |
 | `showDeleted` | query | boolean |  | Whether to include deleted ACLs in the result. |
@@ -95,13 +95,13 @@ gws calendar acl patch --params '{"calendarId": "primary", "ruleId": "RULE_ID"}'
 ```
 
 - HTTP: `PATCH calendars/{calendarId}/acl/{ruleId}`
-- Body `--json`: `AclRule` — `id`, `role`, `scope`, `kind`, `etag`
+- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
 - Returns: `AclRule`
 - Scopes: `calendar`, `calendar.acls`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `ruleId` | path | string | ✓ | ACL rule identifier. |
 | `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
 
@@ -114,13 +114,13 @@ gws calendar acl update --params '{"calendarId": "primary", "ruleId": "RULE_ID"}
 ```
 
 - HTTP: `PUT calendars/{calendarId}/acl/{ruleId}`
-- Body `--json`: `AclRule` — `id`, `role`, `scope`, `kind`, `etag`
+- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
 - Returns: `AclRule`
 - Scopes: `calendar`, `calendar.acls`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `ruleId` | path | string | ✓ | ACL rule identifier. |
 | `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
 
@@ -133,14 +133,14 @@ gws calendar acl watch --params '{"calendarId": "primary"}' --json '{…}'
 ```
 
 - HTTP: `POST calendars/{calendarId}/acl/watch`
-- Body `--json`: `Channel` — `id`, `kind`, `resourceUri`, `payload`, `resourceId`, `expiration`, `token`, `type`, …
+- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
 - Returns: `Channel`
 - Paginated: add `--page-all` (NDJSON, one page per line)
 - Scopes: `calendar`, `calendar.acls`, `calendar.acls.readonly`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
 | `pageToken` | query | string |  | Token specifying which result page to return. |
 | `showDeleted` | query | boolean |  | Whether to include deleted ACLs in the result. |

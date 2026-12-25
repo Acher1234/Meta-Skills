@@ -7,7 +7,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`create`](#create) | ⚠️ | Creates a permission for a file or shared drive. |
-| [`delete`](#delete) | ⚠️ | Deletes a permission. For more information, see Share files, folders, and drives. **Warning:** Concurrent permission mo… |
+| [`delete`](#delete) | ⚠️ | Deletes a permission. For more information, see Share files, folders, and drives. |
 | [`get`](#get) |  | Gets a permission by ID. For more information, see Share files, folders, and drives. |
 | [`list`](#list) |  | Lists a file's or shared drive's permissions. |
 | [`update`](#update) | ⚠️ | Updates a permission with patch semantics. |
@@ -21,7 +21,7 @@ gws drive permissions create --params '{"fileId": "FILE_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST files/{fileId}/permissions`
-- Body `--json`: `Permission` — `deleted`, `emailAddress`, `expirationTime`, `role`, `type`, `view`, `displayName`, `kind`, …
+- Body `--json`: `Permission` — `photoLink`, `expirationTime`, `id`, `role`, `permissionDetails`, `allowFileDiscovery`, `domain`, `inheritedPermissionsDisabled`, …
 - Returns: `Permission`
 - Scopes: `drive`, `drive.file`
 
@@ -40,7 +40,7 @@ gws drive permissions create --params '{"fileId": "FILE_ID"}' --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Deletes a permission. For more information, see Share files, folders, and drives. **Warning:** Concurrent permission modifications (such as update or delete) on the same file, folder, or shared drive aren't supported across any users or clients; only the last update is applied.
+Deletes a permission. For more information, see Share files, folders, and drives.
 
 ```bash
 gws drive permissions delete --params '{"fileId": "FILE_ID", "permissionId": "PERMISSION_ID"}'
@@ -110,7 +110,7 @@ gws drive permissions update --params '{"fileId": "FILE_ID", "permissionId": "PE
 ```
 
 - HTTP: `PATCH files/{fileId}/permissions/{permissionId}`
-- Body `--json`: `Permission` — `deleted`, `emailAddress`, `expirationTime`, `role`, `type`, `view`, `displayName`, `kind`, …
+- Body `--json`: `Permission` — `photoLink`, `expirationTime`, `id`, `role`, `permissionDetails`, `allowFileDiscovery`, `domain`, `inheritedPermissionsDisabled`, …
 - Returns: `Permission`
 - Scopes: `drive`, `drive.file`
 

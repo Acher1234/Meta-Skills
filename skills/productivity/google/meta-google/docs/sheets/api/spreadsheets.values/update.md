@@ -11,7 +11,7 @@ gws sheets spreadsheets values update --params '{"spreadsheetId": "SPREADSHEET_I
 ```
 
 - HTTP: `PUT v4/spreadsheets/{spreadsheetId}/values/{range}`
-- Body `--json`: `ValueRange` — `values`, `range`, `majorDimension`
+- Body `--json`: `ValueRange` — `range`, `majorDimension`, `values`
 - Returns: `UpdateValuesResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

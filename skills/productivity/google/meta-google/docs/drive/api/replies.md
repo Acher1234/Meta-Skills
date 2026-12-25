@@ -21,7 +21,7 @@ gws drive replies create --params '{"fileId": "FILE_ID", "commentId": "COMMENT_I
 ```
 
 - HTTP: `POST files/{fileId}/comments/{commentId}/replies`
-- Body `--json`: `Reply` — `createdTime`, `id`, `mentionedEmailAddresses`, `kind`, `deleted`, `modifiedTime`, `content`, `action`, …
+- Body `--json`: `Reply` — `author`, `htmlContent`, `content`, `deleted`, `assigneeEmailAddress`, `modifiedTime`, `id`, `mentionedEmailAddresses`, …
 - Returns: `Reply`
 - Scopes: `drive`, `drive.file`
 
@@ -96,7 +96,7 @@ gws drive replies update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_I
 ```
 
 - HTTP: `PATCH files/{fileId}/comments/{commentId}/replies/{replyId}`
-- Body `--json`: `Reply` — `createdTime`, `id`, `mentionedEmailAddresses`, `kind`, `deleted`, `modifiedTime`, `content`, `action`, …
+- Body `--json`: `Reply` — `author`, `htmlContent`, `content`, `deleted`, `assigneeEmailAddress`, `modifiedTime`, `id`, `mentionedEmailAddresses`, …
 - Returns: `Reply`
 - Scopes: `drive`, `drive.file`
 

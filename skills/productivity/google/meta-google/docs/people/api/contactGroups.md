@@ -27,9 +27,9 @@ gws people contactGroups batchGet
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, `memberCount`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * memberCo… |
-| `maxMembers` | query | integer |  | Optional. Specifies the maximum number of members to return for each group. Defaults to 0 if not set, which will return zero members. |
-| `resourceNames` | query | string[] |  | Required. The resource names of the contact groups to get. There is a maximum of 200 resource names. |
+| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. |
+| `maxMembers` | query | integer |  | Optional. Specifies the maximum number of members to return for each group. |
+| `resourceNames` | query | string[] |  | Required. The resource names of the contact groups to get. |
 
 ### `create`  ⚠️ write
 
@@ -40,7 +40,7 @@ gws people contactGroups create --json '{…}'
 ```
 
 - HTTP: `POST v1/contactGroups`
-- Body `--json`: `CreateContactGroupRequest` — `readGroupFields`, `contactGroup`
+- Body `--json`: `CreateContactGroupRequest` — `contactGroup`, `readGroupFields`
 - Returns: `ContactGroup`
 - Scopes: `contacts`
 
@@ -76,8 +76,8 @@ gws people contactGroups get --params '{"resourceName": "contactGroups/CONTACT_G
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `resourceName` | path | string | ✓ | Required. The resource name of the contact group to get. |
-| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, `memberCount`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * memberCo… |
-| `maxMembers` | query | integer |  | Optional. Specifies the maximum number of members to return. Defaults to 0 if not set, which will return zero members. |
+| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. |
+| `maxMembers` | query | integer |  | Optional. Specifies the maximum number of members to return. |
 
 ### `list`
 
@@ -94,10 +94,10 @@ gws people contactGroups list
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. Defaults to `metadata`, `groupType`, `memberCount`, and `name` if not set or set to empty. Valid fields are: * clientData * groupType * memberCo… |
-| `pageSize` | query | integer |  | Optional. The maximum number of resources to return. Valid values are between 1 and 1000, inclusive. Defaults to 30 if not set or set to 0. |
-| `pageToken` | query | string |  | Optional. The next_page_token value returned from a previous call to ListContactGroups. Requests the next page of resources. |
-| `syncToken` | query | string |  | Optional. A sync token, returned by a previous call to `contactgroups.list`. Only resources changed since the sync token was created will be returned. |
+| `groupFields` | query | string |  | Optional. A field mask to restrict which fields on the group are returned. |
+| `pageSize` | query | integer |  | Optional. The maximum number of resources to return. |
+| `pageToken` | query | string |  | Optional. The next_page_token value returned from a previous call to ListContactGroups. |
+| `syncToken` | query | string |  | Optional. A sync token, returned by a previous call to `contactgroups.list`. |
 
 ### `update`  ⚠️ write
 
@@ -108,7 +108,7 @@ gws people contactGroups update --params '{"resourceName": "contactGroups/CONTAC
 ```
 
 - HTTP: `PUT v1/contactGroups/{contactGroupsId}`
-- Body `--json`: `UpdateContactGroupRequest` — `readGroupFields`, `contactGroup`, `updateGroupFields`
+- Body `--json`: `UpdateContactGroupRequest` — `updateGroupFields`, `contactGroup`, `readGroupFields`
 - Returns: `ContactGroup`
 - Scopes: `contacts`
 

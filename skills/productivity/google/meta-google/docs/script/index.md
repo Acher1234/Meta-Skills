@@ -1,6 +1,6 @@
 # Apps Script — `gws script`
 
-API `script` `v1` · 16 methods in 5 resources · 1 helpers · Discovery revision `20261201`
+API `script` `v1` · 16 methods in 5 resources · 1 helpers · Discovery revision `20261214`
 
 Apps Script projects: create, read/update source files, versions, deployments, run functions, list executions. `+push` uploads local files to a project.
 

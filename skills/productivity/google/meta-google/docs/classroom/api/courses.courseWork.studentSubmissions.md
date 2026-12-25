@@ -9,7 +9,7 @@ Split by method (one file each, too large for one file).
 | Method | Write | Summary |
 |---|---|---|
 | [`get`](courses.courseWork.studentSubmissions/get.md) |  | Returns a student submission. |
-| [`list`](courses.courseWork.studentSubmissions/list.md) |  | Returns a list of student submissions that the requester is permitted to view, factoring in the OAuth scopes of the req… |
+| [`list`](courses.courseWork.studentSubmissions/list.md) |  | Returns a list of student submissions that the requester is permitted to view, factoring in the OAuth scopes of the… |
 | [`modifyAttachments`](courses.courseWork.studentSubmissions/modifyAttachments.md) | ⚠️ | Modifies attachments of student submission. |
 | [`patch`](courses.courseWork.studentSubmissions/patch.md) | ⚠️ | Updates one or more fields of a student submission. |
 | [`reclaim`](courses.courseWork.studentSubmissions/reclaim.md) | ⚠️ | Reclaims a student submission on behalf of the student that owns it. |

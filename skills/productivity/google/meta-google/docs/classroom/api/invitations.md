@@ -6,11 +6,11 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`accept`](#accept) | ⚠️ | Accepts an invitation, removing it and adding the invited user to the teachers or students (as appropriate) of the spec… |
-| [`create`](#create) | ⚠️ | Creates an invitation. Only one invitation for a user and course may exist at a time. Delete and re-create an invitatio… |
-| [`delete`](#delete) | ⚠️ | Deletes an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is n… |
-| [`get`](#get) |  | Returns an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is n… |
-| [`list`](#list) |  | Returns a list of invitations that the requesting user is permitted to view, restricted to those that match the list re… |
+| [`accept`](#accept) | ⚠️ | Accepts an invitation, removing it and adding the invited user to the teachers or students (as appropriate) of the… |
+| [`create`](#create) | ⚠️ | Creates an invitation. Only one invitation for a user and course may exist at a time. |
+| [`delete`](#delete) | ⚠️ | Deletes an invitation. |
+| [`get`](#get) |  | Returns an invitation. |
+| [`list`](#list) |  | Returns a list of invitations that the requesting user is permitted to view, restricted to those that match the list… |
 
 ### `accept`  ⚠️ write
 
@@ -30,20 +30,20 @@ gws classroom invitations accept --params '{"id": "INVITATION_ID"}'
 
 ### `create`  ⚠️ write
 
-Creates an invitation. Only one invitation for a user and course may exist at a time. Delete and re-create an invitation to make changes. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create invitations for this course or for access errors. * `NOT_FOUND` if the course or the user does not exist. * `FAILED_PRECONDITION`: * if the re…
+Creates an invitation. Only one invitation for a user and course may exist at a time.
 
 ```bash
 gws classroom invitations create --json '{…}'
 ```
 
 - HTTP: `POST v1/invitations`
-- Body `--json`: `Invitation` — `courseId`, `userId`, `id`, `role`
+- Body `--json`: `Invitation` — `id`, `userId`, `role`, `courseId`
 - Returns: `Invitation`
 - Scopes: `classroom.rosters`
 
 ### `delete`  ⚠️ write
 
-Deletes an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested invitation or for access errors. * `NOT_FOUND` if no invitation exists with the requested ID.
+Deletes an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested invitation or for access errors.
 
 ```bash
 gws classroom invitations delete --params '{"id": "INVITATION_ID"}'
@@ -59,7 +59,7 @@ gws classroom invitations delete --params '{"id": "INVITATION_ID"}'
 
 ### `get`
 
-Returns an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view the requested invitation or for access errors. * `NOT_FOUND` if no invitation exists with the requested ID.
+Returns an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view the requested invitation or for access errors.
 
 ```bash
 gws classroom invitations get --params '{"id": "INVITATION_ID"}'

@@ -7,9 +7,9 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`create`](#create) | ⚠️ | Creates a new note. |
-| [`delete`](#delete) | ⚠️ | Deletes a note. Caller must have the `OWNER` role on the note to delete. Deleting a note removes the resource immediate… |
+| [`delete`](#delete) | ⚠️ | Deletes a note. Caller must have the `OWNER` role on the note to delete. |
 | [`get`](#get) |  | Gets a note. |
-| [`list`](#list) |  | Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_s… |
+| [`list`](#list) |  | Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. |
 
 ### `create`  ⚠️ write
 
@@ -20,13 +20,13 @@ gws keep notes create --json '{…}'
 ```
 
 - HTTP: `POST v1/notes`
-- Body `--json`: `Note` — `permissions`, `body`, `name`, `trashTime`, `updateTime`, `title`, `createTime`, `trashed`, …
+- Body `--json`: `Note` — `body`, `updateTime`, `attachments`, `permissions`, `createTime`, `trashed`, `name`, `trashTime`, …
 - Returns: `Note`
 - Scopes: `keep`
 
 ### `delete`  ⚠️ write
 
-Deletes a note. Caller must have the `OWNER` role on the note to delete. Deleting a note removes the resource immediately and cannot be undone. Any collaborators will lose access to the note.
+Deletes a note. Caller must have the `OWNER` role on the note to delete.
 
 ```bash
 gws keep notes delete --params '{"name": "notes/NOTE_ID"}'
@@ -58,7 +58,7 @@ gws keep notes get --params '{"name": "notes/NOTE_ID"}'
 
 ### `list`
 
-Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_size` of zero allows the server to choose the upper bound. The ListNotesResponse contains at most `page_size` entries. If there are more things left to list, it provides a `next_page_token` value. (Page tokens are opaque values.) To get the next page of results, copy the result's…
+Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items.
 
 ```bash
 gws keep notes list
@@ -71,6 +71,6 @@ gws keep notes list
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `filter` | query | string |  | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. Valid fields to filter by are: `create_time`, `update_time`, `trash_time`, and `trashed`. Filter syntax follows the Google A… |
+| `filter` | query | string |  | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. |
 | `pageSize` | query | integer |  | The maximum number of results to return. |
 | `pageToken` | query | string |  | The previous page's `next_page_token` field. |

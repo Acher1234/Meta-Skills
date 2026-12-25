@@ -41,6 +41,6 @@ gws meet conferenceRecords participants list --params '{"parent": "conferenceRec
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `parent` | path | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
-| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. The following are the filterable fields: * `earliest_start_time` * `latest_end_time` For example, `latest_end_time IS NULL` returns active participants in the… |
+| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. |
 | `pageSize` | query | integer |  | Maximum number of participants to return. |
 | `pageToken` | query | string |  | Page token returned from previous List Call. |

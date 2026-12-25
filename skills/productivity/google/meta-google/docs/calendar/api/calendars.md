@@ -27,7 +27,7 @@ gws calendar calendars clear --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `delete`  ⚠️ write
 
@@ -42,7 +42,7 @@ gws calendar calendars delete --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `get`
 
@@ -58,7 +58,7 @@ gws calendar calendars get --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `insert`  ⚠️ write
 
@@ -69,7 +69,7 @@ gws calendar calendars insert --json '{…}'
 ```
 
 - HTTP: `POST calendars`
-- Body `--json`: `Calendar` — `description`, `dataOwner`, `summary`, `labelProperties`, `kind`, `autoAcceptInvitations`, `etag`, `workingHours`, …
+- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
 - Returns: `Calendar`
 - Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
 
@@ -82,13 +82,13 @@ gws calendar calendars patch --params '{"calendarId": "primary"}' --json '{…}'
 ```
 
 - HTTP: `PATCH calendars/{calendarId}`
-- Body `--json`: `Calendar` — `description`, `dataOwner`, `summary`, `labelProperties`, `kind`, `autoAcceptInvitations`, `etag`, `workingHours`, …
+- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
 - Returns: `Calendar`
 - Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `transferOwnership`  ⚠️ write
 
@@ -116,10 +116,10 @@ gws calendar calendars update --params '{"calendarId": "primary"}' --json '{…}
 ```
 
 - HTTP: `PUT calendars/{calendarId}`
-- Body `--json`: `Calendar` — `description`, `dataOwner`, `summary`, `labelProperties`, `kind`, `autoAcceptInvitations`, `etag`, `workingHours`, …
+- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
 - Returns: `Calendar`
 - Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |

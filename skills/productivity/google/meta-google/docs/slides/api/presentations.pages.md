@@ -7,7 +7,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`get`](#get) |  | Gets the latest version of the specified page in the presentation. |
-| [`getThumbnail`](#getthumbnail) |  | Generates a thumbnail of the latest version of the specified page in the presentation and returns a URL to the thumbnai… |
+| [`getThumbnail`](#getthumbnail) |  | Generates a thumbnail of the latest version of the specified page in the presentation and returns a URL to the… |
 
 ### `get`
 

@@ -11,6 +11,6 @@ gws chat spaces setup --json '{…}'
 ```
 
 - HTTP: `POST v1/spaces:setup`
-- Body `--json`: `SetUpSpaceRequest` — `requestId`, `memberships`, `space`
+- Body `--json`: `SetUpSpaceRequest` — `memberships`, `space`, `requestId`
 - Returns: `Space`
 - Scopes: `chat.spaces`, `chat.spaces.create`

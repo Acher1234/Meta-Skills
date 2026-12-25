@@ -17,7 +17,7 @@ gws people contactGroups members modify --params '{"resourceName": "contactGroup
 ```
 
 - HTTP: `POST v1/contactGroups/{contactGroupsId}/members:modify`
-- Body `--json`: `ModifyContactGroupMembersRequest` — `resourceNamesToRemove`, `resourceNamesToAdd`
+- Body `--json`: `ModifyContactGroupMembersRequest` — `resourceNamesToAdd`, `resourceNamesToRemove`
 - Returns: `ModifyContactGroupMembersResponse`
 - Scopes: `contacts`
 

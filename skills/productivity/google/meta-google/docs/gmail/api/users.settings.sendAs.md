@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | [`get`](#get) |  | Gets the specified send-as alias. |
 | [`list`](#list) |  | Lists the send-as aliases for the specified account. |
 | [`patch`](#patch) | ⚠️ | Patch the specified send-as alias. |
-| [`update`](#update) | ⚠️ | Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias. For… |
+| [`update`](#update) | ⚠️ | Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias. |
 | [`verify`](#verify) | ⚠️ | Sends a verification email to the specified send-as alias address. |
 
 ### `create`  ⚠️ write
@@ -23,7 +23,7 @@ gws gmail users settings sendAs create --params '{"userId": "me"}' --json '{…}
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/settings/sendAs`
-- Body `--json`: `SendAs` — `treatAsAlias`, `isDefault`, `smtpMsa`, `verificationStatus`, `displayName`, `replyToAddress`, `signature`, `sendAsEmail`, …
+- Body `--json`: `SendAs` — `treatAsAlias`, `verificationStatus`, `replyToAddress`, `isPrimary`, `isDefault`, `smtpMsa`, `sendAsEmail`, `displayName`, …
 - Returns: `SendAs`
 - Scopes: `gmail.settings.sharing`
 
@@ -89,7 +89,7 @@ gws gmail users settings sendAs patch --params '{"userId": "me", "sendAsEmail": 
 ```
 
 - HTTP: `PATCH gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}`
-- Body `--json`: `SendAs` — `treatAsAlias`, `isDefault`, `smtpMsa`, `verificationStatus`, `displayName`, `replyToAddress`, `signature`, `sendAsEmail`, …
+- Body `--json`: `SendAs` — `treatAsAlias`, `verificationStatus`, `replyToAddress`, `isPrimary`, `isDefault`, `smtpMsa`, `sendAsEmail`, `displayName`, …
 - Returns: `SendAs`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 
@@ -100,14 +100,14 @@ gws gmail users settings sendAs patch --params '{"userId": "me", "sendAsEmail": 
 
 ### `update`  ⚠️ write
 
-Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias. For more information, see Manage aliases and signatures with the Gmail API. Addresses other than the primary address for the account can only be updated by service account clients that have been delegated domain-wide authority.
+Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias.
 
 ```bash
 gws gmail users settings sendAs update --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}' --json '{…}'
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}`
-- Body `--json`: `SendAs` — `treatAsAlias`, `isDefault`, `smtpMsa`, `verificationStatus`, `displayName`, `replyToAddress`, `signature`, `sendAsEmail`, …
+- Body `--json`: `SendAs` — `treatAsAlias`, `verificationStatus`, `replyToAddress`, `isPrimary`, `isDefault`, `smtpMsa`, `sendAsEmail`, `displayName`, …
 - Returns: `SendAs`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 

@@ -11,7 +11,7 @@ gws people people updateContactPhoto --params '{"resourceName": "people/PEOPLE_I
 ```
 
 - HTTP: `PATCH v1/people/{peopleId}:updateContactPhoto`
-- Body `--json`: `UpdateContactPhotoRequest` — `photoBytes`, `sources`, `personFields`
+- Body `--json`: `UpdateContactPhotoRequest` — `sources`, `photoBytes`, `personFields`
 - Returns: `UpdateContactPhotoResponse`
 - Scopes: `contacts`
 

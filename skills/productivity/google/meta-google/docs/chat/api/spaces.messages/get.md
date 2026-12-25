@@ -16,5 +16,5 @@ gws chat spaces messages get --params '{"name": "spaces/SPACE_ID/messages/MESSAG
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the message. Format: `spaces/{space}/messages/{message}` If you've set a custom ID for your message, you can use the value from the `clientAssignedMessageId` field for `{message}`. For details… |
+| `name` | path | string | ✓ | Required. Resource name of the message. |
 | `markupSyntax` | query | string |  | Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. One of: `MARKUP_SYNTAX_UNSPECIFIED`, `MARKUP_SYNTAX_CHAT`, `MARKUP_SYNTAX_MARKDOWN`. |

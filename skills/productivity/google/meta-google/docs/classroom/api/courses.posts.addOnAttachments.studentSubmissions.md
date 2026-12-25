@@ -38,7 +38,7 @@ gws classroom courses posts addOnAttachments studentSubmissions patch --params '
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}`
-- Body `--json`: `AddOnAttachmentStudentSubmission` — `postSubmissionState`, `pointsEarned`, `courseWorkSubmissionId`, `id`, `userId`
+- Body `--json`: `AddOnAttachmentStudentSubmission` — `postSubmissionState`, `courseWorkSubmissionId`, `pointsEarned`, `userId`, `id`
 - Returns: `AddOnAttachmentStudentSubmission`
 - Scopes: `classroom.addons.teacher`
 
@@ -49,4 +49,4 @@ gws classroom courses posts addOnAttachments studentSubmissions patch --params '
 | `attachmentId` | path | string | ✓ | Required. Identifier of the attachment. |
 | `submissionId` | path | string | ✓ | Required. Identifier of the student's submission. |
 | `itemId` | query | string |  | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. |
-| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. The update fails if invalid fields are specified. If a field supports empty values, it can be cleared by specifying it in the update mask and not… |
+| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. |

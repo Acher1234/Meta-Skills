@@ -16,4 +16,4 @@ gws chat spaces findDirectMessage
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | query | string |  | Required. Resource name of the user to find direct message with. Format: `users/{user}`, where `{user}` is either the `id` for the person from the People API, or the `id` for the user in the Directory API. For example,… |
+| `name` | query | string |  | Required. Resource name of the user to find direct message with. |

@@ -6,9 +6,9 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`create`](#create) | ⚠️ | Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student's gu… |
+| [`create`](#create) | ⚠️ | Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student's… |
 | [`get`](#get) |  | Returns a specific guardian invitation. |
-| [`list`](#list) |  | Returns a list of guardian invitations that the requesting user is permitted to view, filtered by the parameters provid… |
+| [`list`](#list) |  | Returns a list of guardian invitations that the requesting user is permitted to view, filtered by the parameters… |
 | [`patch`](#patch) | ⚠️ | Modifies a guardian invitation. |
 
 ### `create`  ⚠️ write
@@ -20,7 +20,7 @@ gws classroom userProfiles guardianInvitations create --params '{"studentId": "S
 ```
 
 - HTTP: `POST v1/userProfiles/{studentId}/guardianInvitations`
-- Body `--json`: `GuardianInvitation` — `invitationId`, `invitedEmailAddress`, `studentId`, `state`, `creationTime`
+- Body `--json`: `GuardianInvitation` — `studentId`, `creationTime`, `invitedEmailAddress`, `invitationId`, `state`
 - Returns: `GuardianInvitation`
 - Scopes: `classroom.guardianlinks.students`
 
@@ -75,7 +75,7 @@ gws classroom userProfiles guardianInvitations patch --params '{"studentId": "ST
 ```
 
 - HTTP: `PATCH v1/userProfiles/{studentId}/guardianInvitations/{invitationId}`
-- Body `--json`: `GuardianInvitation` — `invitationId`, `invitedEmailAddress`, `studentId`, `state`, `creationTime`
+- Body `--json`: `GuardianInvitation` — `studentId`, `creationTime`, `invitedEmailAddress`, `invitationId`, `state`
 - Returns: `GuardianInvitation`
 - Scopes: `classroom.guardianlinks.students`
 

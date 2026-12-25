@@ -17,4 +17,4 @@ gws chat spaces messages replaceCards --params '{"name": "spaces/SPACE_ID/messag
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the message. Format: `spaces/{space}/messages/{message}` |
+| `name` | path | string | ✓ | Required. The resource name of the message. |

@@ -7,7 +7,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`create`](#create) | ⚠️ | Adds a delegate with its verification status set directly to `accepted`, without sending any verification email. |
-| [`delete`](#delete) | ⚠️ | Removes the specified delegate (which can be of any verification status), and revokes any verification that may have be… |
+| [`delete`](#delete) | ⚠️ | Removes the specified delegate (which can be of any verification status), and revokes any verification that may have… |
 | [`get`](#get) |  | Gets the specified delegate. |
 | [`list`](#list) |  | Lists the delegates for the specified account. |
 

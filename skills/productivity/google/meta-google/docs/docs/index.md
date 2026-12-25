@@ -1,6 +1,6 @@
 # Google Docs — `gws docs`
 
-API `docs` `v1` · 3 methods in 1 resources · 1 helpers · Discovery revision `20261207`
+API `docs` `v1` · 3 methods in 1 resources · 1 helpers · Discovery revision `20261217`
 
 Read a document's structure and edit it. All edits (insert text, styles, tables, images) go through `documents batchUpdate`; `+write` covers plain append.
 

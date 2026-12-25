@@ -1,6 +1,6 @@
 # Google Forms — `gws forms`
 
-API `forms` `v1` · 10 methods in 3 resources · 0 helpers · Discovery revision `20261206`
+API `forms` `v1` · 10 methods in 3 resources · 0 helpers · Discovery revision `20261216`
 
 Create forms, edit questions (via `forms batchUpdate`) and read responses.
 

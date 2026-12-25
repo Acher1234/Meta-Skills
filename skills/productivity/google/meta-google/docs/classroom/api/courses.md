@@ -6,31 +6,31 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`create`](#create) | ⚠️ | Creates a course. The user specified in `ownerId` is the owner of the created course and added as a teacher. A non-admi… |
-| [`delete`](#delete) | ⚠️ | Deletes a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not pe… |
-| [`get`](#get) |  | Returns a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not pe… |
+| [`create`](#create) | ⚠️ | Creates a course. The user specified in `ownerId` is the owner of the created course and added as a teacher. |
+| [`delete`](#delete) | ⚠️ | Deletes a course. |
+| [`get`](#get) |  | Returns a course. |
 | [`getGradingPeriodSettings`](#getgradingperiodsettings) |  | Returns the grading period settings in a course. |
 | [`list`](#list) |  | Returns a list of courses that the requesting user is permitted to view, restricted to those that match the request. |
 | [`patch`](#patch) | ⚠️ | Updates one or more fields in a course. |
-| [`update`](#update) | ⚠️ | Updates a course. Note: Unlike other fields, `levels` is not cleared if omitted from the request. The `UpdateCourse` me… |
+| [`update`](#update) | ⚠️ | Updates a course. Note: Unlike other fields, `levels` is not cleared if omitted from the request. |
 | [`updateGradingPeriodSettings`](#updategradingperiodsettings) | ⚠️ | Updates grading period settings of a course. |
 
 ### `create`  ⚠️ write
 
-Creates a course. The user specified in `ownerId` is the owner of the created course and added as a teacher. A non-admin requesting user can only create a course with themselves as the owner. Domain admins can create courses owned by any user within their domain. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create courses or for a…
+Creates a course. The user specified in `ownerId` is the owner of the created course and added as a teacher.
 
 ```bash
 gws classroom courses create --json '{…}'
 ```
 
 - HTTP: `POST v1/courses`
-- Body `--json`: `Course` — `guardiansEnabled`, `levels`, `courseState`, `section`, `courseMaterialSets`, `calendarId`, `description`, `teacherGroupEmail`, …
+- Body `--json`: `Course` — `teacherFolder`, `description`, `ownerId`, `creationTime`, `calendarId`, `updateTime`, `levels`, `descriptionHeading`, …
 - Returns: `Course`
 - Scopes: `classroom.courses`
 
 ### `delete`  ⚠️ write
 
-Deletes a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested course or for access errors. * `NOT_FOUND` if no course exists with the requested ID.
+Deletes a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested course or for access errors.
 
 ```bash
 gws classroom courses delete --params '{"id": "COURSE_ID"}'
@@ -46,7 +46,7 @@ gws classroom courses delete --params '{"id": "COURSE_ID"}'
 
 ### `get`
 
-Returns a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or for access errors. * `NOT_FOUND` if no course exists with the requested ID.
+Returns a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or for access errors.
 
 ```bash
 gws classroom courses get --params '{"id": "COURSE_ID"}'
@@ -106,7 +106,7 @@ gws classroom courses patch --params '{"id": "COURSE_ID"}' --json '{…}'
 ```
 
 - HTTP: `PATCH v1/courses/{id}`
-- Body `--json`: `Course` — `guardiansEnabled`, `levels`, `courseState`, `section`, `courseMaterialSets`, `calendarId`, `description`, `teacherGroupEmail`, …
+- Body `--json`: `Course` — `teacherFolder`, `description`, `ownerId`, `creationTime`, `calendarId`, `updateTime`, `levels`, `descriptionHeading`, …
 - Returns: `Course`
 - Scopes: `classroom.courses`
 
@@ -117,14 +117,14 @@ gws classroom courses patch --params '{"id": "COURSE_ID"}' --json '{…}'
 
 ### `update`  ⚠️ write
 
-Updates a course. Note: Unlike other fields, `levels` is not cleared if omitted from the request. The `UpdateCourse` method only modifies `levels` if it is explicitly provided; otherwise, the existing value is preserved. Use the `PatchCourse` method to clear the `levels` field. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to modify t…
+Updates a course. Note: Unlike other fields, `levels` is not cleared if omitted from the request.
 
 ```bash
 gws classroom courses update --params '{"id": "COURSE_ID"}' --json '{…}'
 ```
 
 - HTTP: `PUT v1/courses/{id}`
-- Body `--json`: `Course` — `guardiansEnabled`, `levels`, `courseState`, `section`, `courseMaterialSets`, `calendarId`, `description`, `teacherGroupEmail`, …
+- Body `--json`: `Course` — `teacherFolder`, `description`, `ownerId`, `creationTime`, `calendarId`, `updateTime`, `levels`, `descriptionHeading`, …
 - Returns: `Course`
 - Scopes: `classroom.courses`
 
@@ -141,7 +141,7 @@ gws classroom courses updateGradingPeriodSettings --params '{"courseId": "COURSE
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/gradingPeriodSettings`
-- Body `--json`: `GradingPeriodSettings` — `applyToExistingCoursework`, `gradingPeriods`
+- Body `--json`: `GradingPeriodSettings` — `gradingPeriods`, `applyToExistingCoursework`
 - Returns: `GradingPeriodSettings`
 - Scopes: `classroom.courses`
 

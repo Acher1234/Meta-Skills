@@ -6,8 +6,8 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`create`](#create) | ⚠️ | Creates a message pin. Requires user authentication with one of the following authorization scopes: - `https://www.goog… |
-| [`delete`](#delete) | ⚠️ | Deletes a message pin. Requires user authentication with one of the following authorization scopes: - `https://www.goog… |
+| [`create`](#create) | ⚠️ | Creates a message pin. |
+| [`delete`](#delete) | ⚠️ | Deletes a message pin. |
 | [`list`](#list) |  | Lists message pins in a space. |
 
 ### `create`  ⚠️ write
@@ -25,7 +25,7 @@ gws chat spaces messagePins create --params '{"parent": "spaces/SPACE_ID"}' --js
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The parent space in which to create the message pin. Format: spaces/{space} |
+| `parent` | path | string | ✓ | Required. The parent space in which to create the message pin. |
 
 ### `delete`  ⚠️ write
 
@@ -41,7 +41,7 @@ gws chat spaces messagePins delete --params '{"name": "spaces/SPACE_ID/messagePi
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the message pin to remove. Format: spaces/{space}/messagePins/{message_pin} |
+| `name` | path | string | ✓ | Required. The resource name of the message pin to remove. |
 
 ### `list`
 
@@ -59,5 +59,5 @@ gws chat spaces messagePins list --params '{"parent": "spaces/SPACE_ID"}'
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `parent` | path | string | ✓ | Required. The parent space which owns the collection of pinned items Format: `spaces/{space}` |
-| `pageSize` | query | integer |  | Optional. The maximum number of message pins returned. The service might return fewer messages than this value. The maximum value is 100. If you use a value more than 100, it's automatically changed to 100. If unspecifi… |
-| `pageToken` | query | string |  | Optional. A page token received from a previous list message pins call. Provide this parameter to retrieve the subsequent page. When paginating, all other parameters provided should match the call that provided the page… |
+| `pageSize` | query | integer |  | Optional. The maximum number of message pins returned. |
+| `pageToken` | query | string |  | Optional. A page token received from a previous list message pins call. |

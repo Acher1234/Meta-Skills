@@ -11,7 +11,7 @@ gws gmail users settings updateImap --params '{"userId": "me"}' --json '{…}'
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/settings/imap`
-- Body `--json`: `ImapSettings` — `autoExpunge`, `enabled`, `expungeBehavior`, `maxFolderSize`
+- Body `--json`: `ImapSettings` — `maxFolderSize`, `enabled`, `autoExpunge`, `expungeBehavior`
 - Returns: `ImapSettings`
 - Scopes: `gmail.settings.basic`
 

@@ -8,7 +8,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 |---|---|---|
 | [`delete`](#delete) | ⚠️ | Permanently deletes a file version. |
 | [`get`](#get) |  | Gets a revision's metadata or content by ID. |
-| [`list`](#list) |  | Lists a file's revisions. For more information, see Manage file revisions. **Important:** The list of revisions returne… |
+| [`list`](#list) |  | Lists a file's revisions. For more information, see Manage file revisions. |
 | [`update`](#update) | ⚠️ | Updates a revision with patch semantics. |
 
 ### `delete`  ⚠️ write
@@ -48,7 +48,7 @@ gws drive revisions get --params '{"fileId": "FILE_ID", "revisionId": "REVISION_
 
 ### `list`
 
-Lists a file's revisions. For more information, see Manage file revisions. **Important:** The list of revisions returned by this method might be incomplete for files with a large revision history, including frequently edited Google Docs, Sheets, and Slides. Older revisions might be omitted from the response, meaning the first revision returned may not be the oldest existing revision. The revision…
+Lists a file's revisions. For more information, see Manage file revisions.
 
 ```bash
 gws drive revisions list --params '{"fileId": "FILE_ID"}'
@@ -74,7 +74,7 @@ gws drive revisions update --params '{"fileId": "FILE_ID", "revisionId": "REVISI
 ```
 
 - HTTP: `PATCH files/{fileId}/revisions/{revisionId}`
-- Body `--json`: `Revision` — `mimeType`, `lastModifyingUser`, `publishedLink`, `publishAuto`, `exportLinks`, `publishedOutsideDomain`, `id`, `keepForever`, …
+- Body `--json`: `Revision` — `lastModifyingUser`, `kind`, `md5Checksum`, `originalFilename`, `exportLinks`, `publishAuto`, `id`, `published`, …
 - Returns: `Revision`
 - Scopes: `drive`, `drive.appdata`, `drive.file`
 

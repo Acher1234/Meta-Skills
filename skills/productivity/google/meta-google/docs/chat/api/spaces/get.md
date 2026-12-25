@@ -16,5 +16,5 @@ gws chat spaces get --params '{"name": "spaces/SPACE_ID"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the space, in the form `spaces/{space}`. Format: `spaces/{space}` |
-| `useAdminAccess` | query | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. The calling user must be a Google Workspace administrator with the manage chat and spaces conversations privilege. Requi… |
+| `name` | path | string | ✓ | Required. Resource name of the space, in the form `spaces/{space}`. |
+| `useAdminAccess` | query | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. |

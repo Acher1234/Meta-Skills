@@ -24,6 +24,6 @@ gws classroom courses posts getAddOnContext --params '{"courseId": "COURSE_ID", 
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
 | `postId` | path | string | ✓ | Optional. Deprecated, use `item_id` instead. |
-| `addOnToken` | query | string |  | Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is… |
-| `attachmentId` | query | string |  | Optional. The identifier of the attachment. This field is required for all requests except when the user is in the Attachment Discovery iframe. |
+| `addOnToken` | query | string |  | Optional. Token that authorizes the request. |
+| `attachmentId` | query | string |  | Optional. The identifier of the attachment. |
 | `itemId` | query | string |  | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. |

@@ -22,7 +22,7 @@ gws events subscriptions create --json '{…}'
 ```
 
 - HTTP: `POST v1/subscriptions`
-- Body `--json`: `Subscription` — `targetResource`, `createTime`, `etag`, `eventTypes`, `reconciling`, `uid`, `notificationEndpoint`, `authority`, …
+- Body `--json`: `Subscription` — `userAuthority`, `name`, `state`, `etag`, `payloadOptions`, `authority`, `ttl`, `targetResource`, …
 - Returns: `Operation`
 - Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.all.users.readstate.readonly` …
 
@@ -44,9 +44,9 @@ gws events subscriptions delete --params '{"name": "subscriptions/SUBSCRIPTION_I
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription to delete. Format: `subscriptions/{subscription}` |
+| `name` | path | string | ✓ | Required. Resource name of the subscription to delete. |
 | `allowMissing` | query | boolean |  | Optional. If set to `true` and the subscription isn't found, the request succeeds but doesn't delete the subscription. |
-| `etag` | query | string |  | Optional. Etag of the subscription. If present, it must match with the server's etag. Otherwise, request fails with the status `ABORTED`. |
+| `etag` | query | string |  | Optional. Etag of the subscription. |
 | `validateOnly` | query | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't delete the subscription. |
 
 ### `get`
@@ -63,7 +63,7 @@ gws events subscriptions get --params '{"name": "subscriptions/SUBSCRIPTION_ID"}
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription. Format: `subscriptions/{subscription}` |
+| `name` | path | string | ✓ | Required. Resource name of the subscription. |
 
 ### `list`
 
@@ -80,9 +80,9 @@ gws events subscriptions list
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `filter` | query | string |  | Required. A query filter. You can filter subscriptions by event type (`event_types`) and target resource (`target_resource`). You must specify at least one event type in your query. To filter for multiple event types, u… |
-| `pageSize` | query | integer |  | Optional. The maximum number of subscriptions to return. The service might return fewer than this value. If unspecified or set to `0`, up to 50 subscriptions are returned. The maximum value is 100. If you specify a valu… |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous list subscriptions call. Provide this parameter to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Pas… |
+| `filter` | query | string |  | Required. A query filter. You can filter subscriptions by event type (`event_types`) and target resource (`target_resource`). |
+| `pageSize` | query | integer |  | Optional. The maximum number of subscriptions to return. |
+| `pageToken` | query | string |  | Optional. A page token, received from a previous list subscriptions call. |
 
 ### `patch`  ⚠️ write
 
@@ -93,14 +93,14 @@ gws events subscriptions patch --params '{"name": "subscriptions/SUBSCRIPTION_ID
 ```
 
 - HTTP: `PATCH v1/subscriptions/{subscriptionsId}`
-- Body `--json`: `Subscription` — `targetResource`, `createTime`, `etag`, `eventTypes`, `reconciling`, `uid`, `notificationEndpoint`, `authority`, …
+- Body `--json`: `Subscription` — `userAuthority`, `name`, `state`, `etag`, `payloadOptions`, `authority`, `ttl`, `targetResource`, …
 - Returns: `Operation`
 - Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.all.users.readstate.readonly` …
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. Resource name of the subscription. Format: `subscriptions/{subscription}` |
-| `updateMask` | query | string |  | Optional. The field to update. If omitted, updates any fields included in the request. You can update one of the following fields in a subscription: * `expire_time`: The timestamp when the subscription expires. * `ttl`:… |
+| `name` | path | string | ✓ | Identifier. Resource name of the subscription. |
+| `updateMask` | query | string |  | Optional. The field to update. |
 | `validateOnly` | query | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't update the subscription. |
 
 ### `reactivate`  ⚠️ write
@@ -118,4 +118,4 @@ gws events subscriptions reactivate --params '{"name": "subscriptions/SUBSCRIPTI
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription. Format: `subscriptions/{subscription}` |
+| `name` | path | string | ✓ | Required. Resource name of the subscription. |

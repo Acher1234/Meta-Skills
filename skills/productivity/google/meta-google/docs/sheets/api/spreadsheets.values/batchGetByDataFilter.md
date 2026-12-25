@@ -11,7 +11,7 @@ gws sheets spreadsheets values batchGetByDataFilter --params '{"spreadsheetId": 
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}/values:batchGetByDataFilter`
-- Body `--json`: `BatchGetValuesByDataFilterRequest` — `majorDimension`, `dataFilters`, `valueRenderOption`, `dateTimeRenderOption`
+- Body `--json`: `BatchGetValuesByDataFilterRequest` — `majorDimension`, `dataFilters`, `dateTimeRenderOption`, `valueRenderOption`
 - Returns: `BatchGetValuesByDataFilterResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

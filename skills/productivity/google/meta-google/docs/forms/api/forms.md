@@ -20,7 +20,7 @@ gws forms forms batchUpdate --params '{"formId": "FORM_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST v1/forms/{formId}:batchUpdate`
-- Body `--json`: `BatchUpdateFormRequest` — `writeControl`, `requests`, `includeFormInResponse`
+- Body `--json`: `BatchUpdateFormRequest` — `includeFormInResponse`, `requests`, `writeControl`
 - Returns: `BatchUpdateFormResponse`
 - Scopes: `drive`, `drive.file`, `forms.body`
 
@@ -37,13 +37,13 @@ gws forms forms create --json '{…}'
 ```
 
 - HTTP: `POST v1/forms`
-- Body `--json`: `Form` — `items`, `formId`, `settings`, `info`, `revisionId`, `responderUri`, `publishSettings`, `linkedSheetId`
+- Body `--json`: `Form` — `settings`, `revisionId`, `info`, `formId`, `items`, `publishSettings`, `linkedSheetId`, `responderUri`
 - Returns: `Form`
 - Scopes: `drive`, `drive.file`, `forms.body`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `unpublished` | query | boolean |  | Optional. Whether the form is unpublished. If set to `true`, the form doesn't accept responses. If set to `false` or unset, the form is published and accepts responses. |
+| `unpublished` | query | boolean |  | Optional. Whether the form is unpublished. |
 
 ### `get`
 
@@ -70,10 +70,10 @@ gws forms forms setPublishSettings --params '{"formId": "FORM_ID"}' --json '{…
 ```
 
 - HTTP: `POST v1/forms/{formId}:setPublishSettings`
-- Body `--json`: `SetPublishSettingsRequest` — `updateMask`, `publishSettings`
+- Body `--json`: `SetPublishSettingsRequest` — `publishSettings`, `updateMask`
 - Returns: `SetPublishSettingsResponse`
 - Scopes: `drive`, `drive.file`, `forms.body`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. The ID of the form. You can get the id from Form.form_id field. |
+| `formId` | path | string | ✓ | Required. The ID of the form. |

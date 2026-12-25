@@ -19,7 +19,7 @@ gws classroom courses studentGroups studentGroupMembers create --params '{"cours
 ```
 
 - HTTP: `POST v1/courses/{courseId}/studentGroups/{studentGroupId}/studentGroupMembers`
-- Body `--json`: `StudentGroupMember` — `studentGroupId`, `userId`, `courseId`
+- Body `--json`: `StudentGroupMember` — `userId`, `courseId`, `studentGroupId`
 - Returns: `StudentGroupMember`
 - Scopes: `classroom.rosters`
 

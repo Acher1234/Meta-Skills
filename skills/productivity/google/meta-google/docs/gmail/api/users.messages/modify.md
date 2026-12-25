@@ -11,7 +11,7 @@ gws gmail users messages modify --params '{"userId": "me", "id": "MESSAGE_ID"}' 
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/messages/{id}/modify`
-- Body `--json`: `ModifyMessageRequest` — `removeLabelIds`, `addClassificationLabels`, `removeClassificationLabelIds`, `addLabelIds`
+- Body `--json`: `ModifyMessageRequest` — `addClassificationLabels`, `removeLabelIds`, `addLabelIds`, `removeClassificationLabelIds`
 - Returns: `Message`
 - Scopes: `https://mail.google.com/`, `gmail.messages`, `gmail.messages.delete`, `gmail.messages.modify` …
 

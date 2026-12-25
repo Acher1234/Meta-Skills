@@ -19,7 +19,7 @@ gws classroom courses courseWork studentSubmissions list --params '{"courseId": 
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
 | `courseWorkId` | path | string | ✓ | Identifier of the student work to request. |
-| `late` | query | string |  | Requested lateness value. If specified, returned student submissions are restricted by the requested value. If unspecified, submissions are returned regardless of `late` value. One of: `LATE_VALUES_UNSPECIFIED`, `LATE_ONLY`, `NOT_LATE_ONLY`. |
+| `late` | query | string |  | Requested lateness value. If specified, returned student submissions are restricted by the requested value. One of: `LATE_VALUES_UNSPECIFIED`, `LATE_ONLY`, `NOT_LATE_ONLY`. |
 | `pageSize` | query | integer |  | Maximum number of items to return. |
 | `pageToken` | query | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
 | `states` | query | string[] |  | Requested submission states. One of: `SUBMISSION_STATE_UNSPECIFIED`, `NEW`, `CREATED`, `TURNED_IN`, `RETURNED`, `RECLAIMED_BY_STUDENT`. |

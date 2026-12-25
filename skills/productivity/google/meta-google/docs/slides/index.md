@@ -1,6 +1,6 @@
 # Google Slides — `gws slides`
 
-API `slides` `v1` · 5 methods in 2 resources · 0 helpers · Discovery revision `20261207`
+API `slides` `v1` · 5 methods in 2 resources · 0 helpers · Discovery revision `20261217`
 
 Presentations, pages (slides) and their elements. Like Docs, every edit is a `presentations batchUpdate` request.
 

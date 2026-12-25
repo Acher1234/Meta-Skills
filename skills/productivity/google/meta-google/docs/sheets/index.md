@@ -1,6 +1,6 @@
 # Google Sheets — `gws sheets`
 
-API `sheets` `v4` · 17 methods in 4 resources · 2 helpers · Discovery revision `20261207`
+API `sheets` `v4` · 17 methods in 4 resources · 2 helpers · Discovery revision `20261216`
 
 Spreadsheets, cell values and formatting. Ranges use A1 notation (`Sheet1!A1:C10`) — always single-quote JSON in bash because `!` triggers history expansion.
 

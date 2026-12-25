@@ -11,7 +11,7 @@ gws gmail users settings updateVacation --params '{"userId": "me"}' --json '{…
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/settings/vacation`
-- Body `--json`: `VacationSettings` — `restrictToContacts`, `startTime`, `enableAutoReply`, `restrictToDomain`, `responseBodyPlainText`, `responseBodyHtml`, `endTime`, `responseSubject`
+- Body `--json`: `VacationSettings` — `endTime`, `responseBodyPlainText`, `responseSubject`, `startTime`, `restrictToContacts`, `restrictToDomain`, `responseBodyHtml`, `enableAutoReply`
 - Returns: `VacationSettings`
 - Scopes: `gmail.settings.basic`
 

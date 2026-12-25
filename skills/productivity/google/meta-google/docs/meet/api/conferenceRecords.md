@@ -40,6 +40,6 @@ gws meet conferenceRecords list
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. The following are the filterable fields: * `space.meeting_code` * `space.name` * `start_time` * `end_time` For example, consider the following filters: * `spa… |
-| `pageSize` | query | integer |  | Optional. Maximum number of conference records to return. The service might return fewer than this value. If unspecified, at most 25 conference records are returned. The maximum value is 100; values above 100 are coerce… |
+| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. |
+| `pageSize` | query | integer |  | Optional. Maximum number of conference records to return. |
 | `pageToken` | query | string |  | Optional. Page token returned from previous List Call. |

@@ -48,8 +48,8 @@ gws classroom courses courseWork addOnAttachments studentSubmissions list --para
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
 | `itemId` | path | string | ✓ | Required. Identifier of the `CourseWork` under which the attachment is attached. |
 | `attachmentId` | path | string | ✓ | Required. Identifier of the add-on attachment. |
-| `pageSize` | query | integer |  | Optional. Maximum number of submissions to return. Zero or unspecified indicates that the server may assign a maximum. The server may return fewer than the specified number of results. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous `ListAddOnAttachmentStudentSubmissions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAddOnAttachmentStudentS… |
+| `pageSize` | query | integer |  | Optional. Maximum number of submissions to return. |
+| `pageToken` | query | string |  | Optional. A page token, received from a previous `ListAddOnAttachmentStudentSubmissions` call. |
 
 ### `patch`  ⚠️ write
 
@@ -60,7 +60,7 @@ gws classroom courses courseWork addOnAttachments studentSubmissions patch --par
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/courseWork/{itemId}/addOnAttachments/{attachmentId}/studentSubmissions/{submissionId}`
-- Body `--json`: `AddOnAttachmentStudentSubmission` — `postSubmissionState`, `pointsEarned`, `courseWorkSubmissionId`, `id`, `userId`
+- Body `--json`: `AddOnAttachmentStudentSubmission` — `postSubmissionState`, `courseWorkSubmissionId`, `pointsEarned`, `userId`, `id`
 - Returns: `AddOnAttachmentStudentSubmission`
 - Scopes: `classroom.addons.teacher`
 
@@ -71,4 +71,4 @@ gws classroom courses courseWork addOnAttachments studentSubmissions patch --par
 | `attachmentId` | path | string | ✓ | Required. Identifier of the attachment. |
 | `submissionId` | path | string | ✓ | Required. Identifier of the student's submission. |
 | `postId` | query | string |  | Optional. Deprecated, use `item_id` instead. |
-| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. The update fails if invalid fields are specified. If a field supports empty values, it can be cleared by specifying it in the update mask and not… |
+| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. |

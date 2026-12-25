@@ -27,22 +27,22 @@ gws admin-reports activities list --params '{"userKey": "USER_KEY", "application
 | `userKey` | path | string | ✓ | Represents the profile ID or the user email for which the data should be filtered. |
 | `applicationName` | path | string | ✓ | Application name for which the events are to be retrieved. |
 | `actorIpAddress` | query | string |  | The Internet Protocol (IP) Address of host where the event was performed. |
-| `agentInfoFilter` | query | string |  | Optional. Filters on agent info fields in the activity. This filter gets applied in conjunction(AND) with other filters. Example: "agentInfoFilter=agentId=\"agent-id\" AND agentName=\"agent-name\" AND agentOwnerEmail=\"… |
-| `applicationInfoFilter` | query | string |  | Optional. Used to filter on the `oAuthClientId` field present in `ApplicationInfo` message. **Usage** ``` GET...&applicationInfoFilter=oAuthClientId="clientId" GET...&applicationInfoFilter=oAuthClientId=%22clientId%22 `… |
+| `agentInfoFilter` | query | string |  | Optional. Filters on agent info fields in the activity. |
+| `applicationInfoFilter` | query | string |  | Optional. Used to filter on the `oAuthClientId` field present in `ApplicationInfo` message. |
 | `customerId` | query | string |  | The unique ID of the customer to retrieve data for. |
-| `deviceFilter` | query | string |  | Optional. Used to filter on the fields present in `UserDeviceInfo` message like `deviceId`, `deviceType`, and `deviceOsVersion`. **Usage** ``` GET...&deviceFilter=deviceId="123" GET...&deviceFilter=deviceType="ANDROID"… |
+| `deviceFilter` | query | string |  | Optional. Used to filter on the fields present in `UserDeviceInfo` message like `deviceId`, `deviceType`, and `deviceOsVersion`. |
 | `endTime` | query | string |  | Sets the end of the range of time shown in the report. |
 | `eventName` | query | string |  | The name of the event being queried by the API. |
 | `filters` | query | string |  | The `filters` query string is a comma-separated list composed of event parameters manipulated by relational operators. |
 | `groupIdFilter` | query | string |  | Comma separated group ids (obfuscated) on which user activities are filtered, i.e. |
-| `includeSensitiveData` | query | boolean |  | Optional. When set to `true`, this field allows sensitive user-generated content to be included in the returned audit logs. This parameter is supported only for Rules (DLP), Chat and Workspace Studio applications; using… |
+| `includeSensitiveData` | query | boolean |  | Optional. When set to `true`, this field allows sensitive user-generated content to be included in the returned audit logs. |
 | `maxResults` | query | integer |  | Determines how many activity records are shown on each response page. Default `1000`. |
-| `networkInfoFilter` | query | string |  | Optional. Used to filter on the `regionCode` field present in `NetworkInfo` message. **Usage** ``` GET...&networkInfoFilter=regionCode="IN" GET...&networkInfoFilter=regionCode=%22IN%22 ``` |
+| `networkInfoFilter` | query | string |  | Optional. Used to filter on the `regionCode` field present in `NetworkInfo` message. |
 | `orgUnitID` | query | string |  | ID of the organizational unit to report on. Default ``. |
 | `pageToken` | query | string |  | The token to specify next page. |
-| `resourceDetailsFilter` | query | string |  | Optional. The `resourceDetailsFilter` query string is an AND separated list composed of Resource Details fields manipulated by relational operators. Resource Details Filters are in the form `{resourceDetails.field1}{rel… |
+| `resourceDetailsFilter` | query | string |  | Optional. The `resourceDetailsFilter` query string is an AND separated list composed of Resource Details fields manipulated by relational operators. |
 | `startTime` | query | string |  | Sets the beginning of the range of time shown in the report. |
-| `statusFilter` | query | string |  | Optional. Used to filter on the `statusCode` field present in `Status` message. **Usage** ``` GET...&statusFilter=statusCode="200" GET...&statusFilter=statusCode=%22200%22 ``` |
+| `statusFilter` | query | string |  | Optional. Used to filter on the `statusCode` field present in `Status` message. |
 
 ### `watch`  ⚠️ write
 
@@ -53,7 +53,7 @@ gws admin-reports activities watch --params '{"userKey": "USER_KEY", "applicatio
 ```
 
 - HTTP: `POST admin/reports/v1/activity/users/{userKey}/applications/{applicationName}/watch`
-- Body `--json`: `Channel` — `payload`, `id`, `address`, `resourceId`, `params`, `expiration`, `token`, `kind`, …
+- Body `--json`: `Channel` — `params`, `payload`, `kind`, `type`, `token`, `id`, `resourceUri`, `expiration`, …
 - Returns: `Channel`
 - Paginated: add `--page-all` (NDJSON, one page per line)
 - Scopes: `admin.reports.audit.readonly`
@@ -67,8 +67,8 @@ gws admin-reports activities watch --params '{"userKey": "USER_KEY", "applicatio
 | `endTime` | query | string |  | Sets the end of the range of time shown in the report. |
 | `eventName` | query | string |  | The name of the event being queried by the API. |
 | `filters` | query | string |  | The `filters` query string is a comma-separated list composed of event parameters manipulated by relational operators. |
-| `groupIdFilter` | query | string |  | `Deprecated`. This field is deprecated and is no longer supported. Comma separated group ids (obfuscated) on which user activities are filtered, i.e. the response will contain activities for only those users that are a… |
+| `groupIdFilter` | query | string |  | `Deprecated`. This field is deprecated and is no longer supported. |
 | `maxResults` | query | integer |  | Determines how many activity records are shown on each response page. Default `1000`. |
-| `orgUnitID` | query | string |  | `Deprecated`. This field is deprecated and is no longer supported. ID of the organizational unit to report on. Activity records will be shown only for users who belong to the specified organizational unit. Data before D… Default ``. |
+| `orgUnitID` | query | string |  | `Deprecated`. This field is deprecated and is no longer supported. Default ``. |
 | `pageToken` | query | string |  | The token to specify next page. |
 | `startTime` | query | string |  | Sets the beginning of the range of time shown in the report. |

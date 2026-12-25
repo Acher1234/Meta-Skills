@@ -1,6 +1,6 @@
 # People (Contacts) — `gws people`
 
-API `people` `v1` · 24 methods in 5 resources · 0 helpers · Discovery revision `20261210`
+API `people` `v1` · 24 methods in 5 resources · 0 helpers · Discovery revision `20261220`
 
 Contacts, contact groups, the user's own profile and the domain directory. Always pass `personFields` / `readMask` (which fields to return). Resource names look like `people/c123…`; the user is `people/me`.
 

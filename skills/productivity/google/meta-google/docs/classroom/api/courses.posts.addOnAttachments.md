@@ -21,7 +21,7 @@ gws classroom courses posts addOnAttachments create --params '{"courseId": "COUR
 ```
 
 - HTTP: `POST v1/courses/{courseId}/posts/{postId}/addOnAttachments`
-- Body `--json`: `AddOnAttachment` — `title`, `dueDate`, `studentWorkReviewUri`, `courseId`, `teacherViewUri`, `copyHistory`, `postId`, `maxPoints`, …
+- Body `--json`: `AddOnAttachment` — `teacherViewUri`, `id`, `copyHistory`, `courseId`, `itemId`, `dueDate`, `title`, `studentWorkReviewUri`, …
 - Returns: `AddOnAttachment`
 - Scopes: `classroom.addons.teacher`
 
@@ -29,7 +29,7 @@ gws classroom courses posts addOnAttachments create --params '{"courseId": "COUR
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
 | `postId` | path | string | ✓ | Optional. Deprecated, use `item_id` instead. |
-| `addOnToken` | query | string |  | Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. This authorization token is required for in-Classroom attachment crea… |
+| `addOnToken` | query | string |  | Optional. Token that authorizes the request. |
 | `itemId` | query | string |  | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which to create the attachment. |
 
 ### `delete`  ⚠️ write
@@ -86,7 +86,7 @@ gws classroom courses posts addOnAttachments list --params '{"courseId": "COURSE
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `postId` | path | string | ✓ | Optional. Identifier of the post under the course whose attachments to enumerate. Deprecated, use `item_id` instead. |
+| `postId` | path | string | ✓ | Optional. Identifier of the post under the course whose attachments to enumerate. |
 | `itemId` | query | string |  | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` whose attachments should be enumerated. |
 | `pageSize` | query | integer |  | The maximum number of attachments to return. |
 | `pageToken` | query | string |  | A page token, received from a previous `ListAddOnAttachments` call. |
@@ -100,7 +100,7 @@ gws classroom courses posts addOnAttachments patch --params '{"courseId": "COURS
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/posts/{postId}/addOnAttachments/{attachmentId}`
-- Body `--json`: `AddOnAttachment` — `title`, `dueDate`, `studentWorkReviewUri`, `courseId`, `teacherViewUri`, `copyHistory`, `postId`, `maxPoints`, …
+- Body `--json`: `AddOnAttachment` — `teacherViewUri`, `id`, `copyHistory`, `courseId`, `itemId`, `dueDate`, `title`, `studentWorkReviewUri`, …
 - Returns: `AddOnAttachment`
 - Scopes: `classroom.addons.teacher`
 
@@ -110,4 +110,4 @@ gws classroom courses posts addOnAttachments patch --params '{"courseId": "COURS
 | `postId` | path | string | ✓ | Required. Identifier of the post under which the attachment is attached. |
 | `attachmentId` | path | string | ✓ | Required. Identifier of the attachment. |
 | `itemId` | query | string |  | Identifier of the post under which the attachment is attached. |
-| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. The update fails if invalid fields are specified. If a field supports empty values, it can be cleared by specifying it in the update mask and not… |
+| `updateMask` | query | string |  | Required. Mask that identifies which fields on the attachment to update. |

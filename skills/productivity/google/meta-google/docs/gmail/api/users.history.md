@@ -28,4 +28,4 @@ gws gmail users history list --params '{"userId": "me"}'
 | `labelId` | query | string |  | Only return messages with a label matching the ID. |
 | `maxResults` | query | integer |  | Maximum number of history records to return. Default `100`. |
 | `pageToken` | query | string |  | Page token to retrieve a specific page of results in the list. |
-| `startHistoryId` | query | string |  | Required. Returns history records after the specified `startHistoryId`. The supplied `startHistoryId` should be obtained from the `historyId` of a message, thread, or previous `list` response. History IDs increase chron… |
+| `startHistoryId` | query | string |  | Required. Returns history records after the specified `startHistoryId`. |

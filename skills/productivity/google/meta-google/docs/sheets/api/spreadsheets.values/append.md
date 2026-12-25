@@ -11,7 +11,7 @@ gws sheets spreadsheets values append --params '{"spreadsheetId": "SPREADSHEET_I
 ```
 
 - HTTP: `POST v4/spreadsheets/{spreadsheetId}/values/{range}:append`
-- Body `--json`: `ValueRange` — `values`, `range`, `majorDimension`
+- Body `--json`: `ValueRange` — `range`, `majorDimension`, `values`
 - Returns: `AppendValuesResponse`
 - Scopes: `drive`, `drive.file`, `spreadsheets`
 

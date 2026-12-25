@@ -21,7 +21,7 @@ gws gmail users settings cse identities create --params '{"userId": "me"}' --jso
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/settings/cse/identities`
-- Body `--json`: `CseIdentity` — `signAndEncryptKeyPairs`, `emailAddress`, `primaryKeyPairId`
+- Body `--json`: `CseIdentity` — `primaryKeyPairId`, `signAndEncryptKeyPairs`, `emailAddress`
 - Returns: `CseIdentity`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 
@@ -90,7 +90,7 @@ gws gmail users settings cse identities patch --params '{"userId": "me", "emailA
 ```
 
 - HTTP: `PATCH gmail/v1/users/{userId}/settings/cse/identities/{emailAddress}`
-- Body `--json`: `CseIdentity` — `signAndEncryptKeyPairs`, `emailAddress`, `primaryKeyPairId`
+- Body `--json`: `CseIdentity` — `primaryKeyPairId`, `signAndEncryptKeyPairs`, `emailAddress`
 - Returns: `CseIdentity`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 

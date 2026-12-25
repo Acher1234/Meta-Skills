@@ -21,13 +21,13 @@ gws drive teamdrives create --params '{"requestId": "REQUEST_ID"}' --json '{…}
 ```
 
 - HTTP: `POST teamdrives`
-- Body `--json`: `TeamDrive` — `colorRgb`, `restrictions`, `backgroundImageFile`, `kind`, `backgroundImageLink`, `name`, `id`, `orgUnitId`, …
+- Body `--json`: `TeamDrive` — `name`, `themeId`, `id`, `capabilities`, `backgroundImageLink`, `restrictions`, `colorRgb`, `createdTime`, …
 - Returns: `TeamDrive`
 - Scopes: `drive`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `requestId` | query | string | ✓ | Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a Team Drive. A repeated request by the same user and with the same request ID will avoid creating duplica… |
+| `requestId` | query | string | ✓ | Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a Team Drive. |
 
 ### `delete`  ⚠️ write
 
@@ -90,7 +90,7 @@ gws drive teamdrives update --params '{"teamDriveId": "TEAM_DRIVE_ID"}' --json '
 ```
 
 - HTTP: `PATCH teamdrives/{teamDriveId}`
-- Body `--json`: `TeamDrive` — `colorRgb`, `restrictions`, `backgroundImageFile`, `kind`, `backgroundImageLink`, `name`, `id`, `orgUnitId`, …
+- Body `--json`: `TeamDrive` — `name`, `themeId`, `id`, `capabilities`, `backgroundImageLink`, `restrictions`, `colorRgb`, `createdTime`, …
 - Returns: `TeamDrive`
 - Scopes: `drive`
 

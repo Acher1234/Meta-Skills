@@ -11,7 +11,7 @@ gws gmail users messages batchModify --params '{"userId": "me"}' --json '{…}'
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/messages/batchModify`
-- Body `--json`: `BatchModifyMessagesRequest` — `addClassificationLabels`, `addLabelIds`, `removeClassificationLabelIds`, `ids`, `removeLabelIds`
+- Body `--json`: `BatchModifyMessagesRequest` — `removeClassificationLabelIds`, `removeLabelIds`, `addLabelIds`, `addClassificationLabels`, `ids`
 - Scopes: `https://mail.google.com/`, `gmail.messages`, `gmail.messages.delete`, `gmail.messages.modify` …
 
 | Param | In | Type | Req | Description |

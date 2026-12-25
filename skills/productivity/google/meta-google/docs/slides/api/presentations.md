@@ -36,7 +36,7 @@ gws slides presentations create --json '{…}'
 ```
 
 - HTTP: `POST v1/presentations`
-- Body `--json`: `Presentation` — `revisionId`, `notesMaster`, `locale`, `masters`, `title`, `presentationId`, `pageSize`, `layouts`, …
+- Body `--json`: `Presentation` — `comments`, `commentsViewMode`, `locale`, `layouts`, `revisionId`, `presentationId`, `title`, `slides`, …
 - Returns: `Presentation`
 - Scopes: `drive`, `drive.file`, `presentations`
 

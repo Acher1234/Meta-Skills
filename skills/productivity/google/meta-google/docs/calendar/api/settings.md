@@ -54,7 +54,7 @@ gws calendar settings watch --json '{…}'
 ```
 
 - HTTP: `POST users/me/settings/watch`
-- Body `--json`: `Channel` — `id`, `kind`, `resourceUri`, `payload`, `resourceId`, `expiration`, `token`, `type`, …
+- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
 - Returns: `Channel`
 - Paginated: add `--page-all` (NDJSON, one page per line)
 - Scopes: `calendar`, `calendar.readonly`, `calendar.settings`, `calendar.settings.readonly`

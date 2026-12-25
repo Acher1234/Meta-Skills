@@ -7,7 +7,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`download`](#download) |  | Downloads media. Download is supported on the URI `/v1/media/{+name}?alt=media`. |
-| [`upload`](#upload) | ⚠️ | Uploads an attachment. For an example, see Upload media as a file attachment. Requires user authentication with one of… |
+| [`upload`](#upload) | ⚠️ | Uploads an attachment. For an example, see Upload media as a file attachment. |
 
 ### `download`
 
@@ -28,7 +28,7 @@ gws chat media download --params '{"resourceName": "RESOURCE_NAME_ID"}'
 
 ### `upload`  ⚠️ write
 
-Uploads an attachment. For an example, see Upload media as a file attachment. Requires user authentication with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.create` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only) You can upload attachments up to 200 MB. Certain file types are…
+Uploads an attachment. For an example, see Upload media as a file attachment.
 
 ```bash
 gws chat media upload --params '{"parent": "spaces/SPACE_ID"}' --json '{…}' [--upload FILE]
@@ -41,4 +41,4 @@ gws chat media upload --params '{"parent": "spaces/SPACE_ID"}' --json '{…}' [-
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. Resource name of the Chat space in which the attachment is uploaded. Format "spaces/{space}". |
+| `parent` | path | string | ✓ | Required. Resource name of the Chat space in which the attachment is uploaded. |

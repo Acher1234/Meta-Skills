@@ -7,7 +7,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`create`](#create) | ⚠️ | Creates a student group for a course. |
-| [`delete`](#delete) | ⚠️ | Deletes a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is… |
+| [`delete`](#delete) | ⚠️ | Deletes a student group. |
 | [`list`](#list) |  | Returns a list of groups in a course. |
 | [`patch`](#patch) | ⚠️ | Updates one or more fields in a student group. |
 
@@ -30,7 +30,7 @@ gws classroom courses studentGroups create --params '{"courseId": "COURSE_ID"}' 
 
 ### `delete`  ⚠️ write
 
-Deletes a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested student group or for access errors. * `NOT_FOUND` if the student group does not exist or the user does not have access to the student group.
+Deletes a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested student group or for access errors.
 
 ```bash
 gws classroom courses studentGroups delete --params '{"courseId": "COURSE_ID", "id": "STUDENT_GROUP_ID"}'
@@ -81,4 +81,4 @@ gws classroom courses studentGroups patch --params '{"courseId": "COURSE_ID", "i
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
 | `id` | path | string | ✓ | Required. Identifier of the student group. |
-| `updateMask` | query | string |  | Required. Mask that identifies which fields on the student group to update. This field is required to do an update. The update fails if invalid fields are specified. The following fields can be specified by teachers: *… |
+| `updateMask` | query | string |  | Required. Mask that identifies which fields on the student group to update. |

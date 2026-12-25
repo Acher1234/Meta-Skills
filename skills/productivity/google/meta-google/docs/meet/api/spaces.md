@@ -20,7 +20,7 @@ gws meet spaces create --json '{…}'
 ```
 
 - HTTP: `POST v2/spaces`
-- Body `--json`: `Space` — `name`, `config`, `activeConference`, `meetingCode`, `meetingUri`, `gatewaySipAccess`, `phoneAccess`
+- Body `--json`: `Space` — `phoneAccess`, `config`, `meetingUri`, `gatewaySipAccess`, `meetingCode`, `activeConference`, `name`
 - Returns: `Space`
 - Scopes: `meetings.space.created`
 
@@ -39,7 +39,7 @@ gws meet spaces endActiveConference --params '{"name": "spaces/SPACE_ID"}' --jso
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the space. Format: `spaces/{space}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFfuBOdN5z`. For more informa… |
+| `name` | path | string | ✓ | Required. Resource name of the space. |
 
 ### `get`
 
@@ -55,7 +55,7 @@ gws meet spaces get --params '{"name": "spaces/SPACE_ID"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the space. Format: `spaces/{space}` or `spaces/{meetingCode}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFf… |
+| `name` | path | string | ✓ | Required. Resource name of the space. |
 
 ### `patch`  ⚠️ write
 
@@ -66,11 +66,11 @@ gws meet spaces patch --params '{"name": "spaces/SPACE_ID"}' --json '{…}'
 ```
 
 - HTTP: `PATCH v2/spaces/{spacesId}`
-- Body `--json`: `Space` — `name`, `config`, `activeConference`, `meetingCode`, `meetingUri`, `gatewaySipAccess`, `phoneAccess`
+- Body `--json`: `Space` — `phoneAccess`, `config`, `meetingUri`, `gatewaySipAccess`, `meetingCode`, `activeConference`, `name`
 - Returns: `Space`
 - Scopes: `meetings.space.created`, `meetings.space.settings`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Immutable. Resource name of the space. Format: `spaces/{space}`. `{space}` is the resource identifier for the space. It's a unique, server-generated ID and is case sensitive. For example, `jQCFfuBOdN5z`. For more inform… |
-| `updateMask` | query | string |  | Optional. Field mask used to specify the fields to be updated in the space. If update_mask isn't provided(not set, set with empty paths, or only has "" as paths), it defaults to update all fields provided with values in… |
+| `name` | path | string | ✓ | Immutable. Resource name of the space. |
+| `updateMask` | query | string |  | Optional. Field mask used to specify the fields to be updated in the space. |

@@ -1,6 +1,6 @@
 # Google Meet — `gws meet`
 
-API `meet` `v2` · 24 methods in 9 resources · 0 helpers · Discovery revision `20261208`
+API `meet` `v2` · 24 methods in 9 resources · 0 helpers · Discovery revision `20261217`
 
 Meeting spaces (create a Meet link), past conference records, participants, recordings and transcripts.
 

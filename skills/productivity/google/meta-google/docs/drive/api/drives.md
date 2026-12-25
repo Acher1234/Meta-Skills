@@ -23,13 +23,13 @@ gws drive drives create --params '{"requestId": "REQUEST_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST drives`
-- Body `--json`: `Drive` — `kind`, `orgUnitId`, `restrictions`, `id`, `colorRgb`, `backgroundImageFile`, `backgroundImageLink`, `createdTime`, …
+- Body `--json`: `Drive` — `colorRgb`, `backgroundImageFile`, `orgUnitId`, `themeId`, `kind`, `capabilities`, `hidden`, `backgroundImageLink`, …
 - Returns: `Drive`
 - Scopes: `drive`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `requestId` | query | string | ✓ | Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a shared drive. A repeated request by the same user and with the same request ID will avoid creating dupli… |
+| `requestId` | query | string | ✓ | Required. An ID, such as a random UUID, which uniquely identifies this user's request for idempotent creation of a shared drive. |
 
 ### `delete`  ⚠️ write
 
@@ -126,7 +126,7 @@ gws drive drives update --params '{"driveId": "DRIVE_ID"}' --json '{…}'
 ```
 
 - HTTP: `PATCH drives/{driveId}`
-- Body `--json`: `Drive` — `kind`, `orgUnitId`, `restrictions`, `id`, `colorRgb`, `backgroundImageFile`, `backgroundImageLink`, `createdTime`, …
+- Body `--json`: `Drive` — `colorRgb`, `backgroundImageFile`, `orgUnitId`, `themeId`, `kind`, `capabilities`, `hidden`, `backgroundImageLink`, …
 - Returns: `Drive`
 - Scopes: `drive`
 

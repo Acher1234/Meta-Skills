@@ -18,7 +18,7 @@ gws classroom registrations create --json '{…}'
 ```
 
 - HTTP: `POST v1/registrations`
-- Body `--json`: `Registration` — `expiryTime`, `feed`, `cloudPubsubTopic`, `registrationId`
+- Body `--json`: `Registration` — `expiryTime`, `cloudPubsubTopic`, `registrationId`, `feed`
 - Returns: `Registration`
 - Scopes: `classroom.push-notifications`
 

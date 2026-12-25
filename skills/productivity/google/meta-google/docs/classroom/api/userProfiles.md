@@ -6,7 +6,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`get`](#get) |  | Returns a user profile. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is… |
+| [`get`](#get) |  | Returns a user profile. |
 
 ### `get`
 

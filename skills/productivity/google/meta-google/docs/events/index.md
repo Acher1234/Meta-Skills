@@ -1,6 +1,6 @@
 # Workspace Events — `gws events`
 
-API `workspaceevents` `v1` · 7 methods in 2 resources · 2 helpers · Discovery revision `20261209`
+API `workspaceevents` `v1` · 7 methods in 2 resources · 2 helpers · Discovery revision `20261221`
 
 Subscribe to changes in Chat, Meet or Drive resources and receive them through Pub/Sub. `+subscribe` streams events as NDJSON; `+renew` keeps subscriptions alive.
 

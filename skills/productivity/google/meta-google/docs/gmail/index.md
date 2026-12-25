@@ -1,6 +1,6 @@
 # Gmail — `gws gmail`
 
-API `gmail` `v1` · 79 methods in 15 resources · 7 helpers · Discovery revision `20261210`
+API `gmail` `v1` · 79 methods in 15 resources · 7 helpers · Discovery revision `20261214`
 
 Read, search, send and organize email: messages, threads, drafts, labels, filters, settings (vacation, forwarding, send-as, delegates). `userId` is almost always `me`.
 

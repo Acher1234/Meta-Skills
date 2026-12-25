@@ -11,7 +11,7 @@ gws gmail users settings updatePop --params '{"userId": "me"}' --json '{…}'
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/settings/pop`
-- Body `--json`: `PopSettings` — `disposition`, `accessWindow`
+- Body `--json`: `PopSettings` — `accessWindow`, `disposition`
 - Returns: `PopSettings`
 - Scopes: `gmail.settings.basic`
 

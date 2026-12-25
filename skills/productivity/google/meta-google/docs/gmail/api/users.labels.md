@@ -22,7 +22,7 @@ gws gmail users labels create --params '{"userId": "me"}' --json '{…}'
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/labels`
-- Body `--json`: `Label` — `type`, `messagesUnread`, `name`, `id`, `messagesTotal`, `color`, `threadsUnread`, `labelListVisibility`, …
+- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
 - Returns: `Label`
 - Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.labels.create`, `gmail.modify`
 
@@ -88,7 +88,7 @@ gws gmail users labels patch --params '{"userId": "me", "id": "LABEL_ID"}' --jso
 ```
 
 - HTTP: `PATCH gmail/v1/users/{userId}/labels/{id}`
-- Body `--json`: `Label` — `type`, `messagesUnread`, `name`, `id`, `messagesTotal`, `color`, `threadsUnread`, `labelListVisibility`, …
+- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
 - Returns: `Label`
 - Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.modify`
 
@@ -106,7 +106,7 @@ gws gmail users labels update --params '{"userId": "me", "id": "LABEL_ID"}' --js
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/labels/{id}`
-- Body `--json`: `Label` — `type`, `messagesUnread`, `name`, `id`, `messagesTotal`, `color`, `threadsUnread`, `labelListVisibility`, …
+- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
 - Returns: `Label`
 - Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.modify`
 

@@ -56,7 +56,7 @@ gws gmail users settings sendAs smimeInfo insert --params '{"userId": "me", "sen
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/settings/sendAs/{sendAsEmail}/smimeInfo`
-- Body `--json`: `SmimeInfo` — `id`, `encryptedKeyPassword`, `issuerCn`, `pem`, `isDefault`, `pkcs12`, `expiration`
+- Body `--json`: `SmimeInfo` — `pkcs12`, `issuerCn`, `encryptedKeyPassword`, `id`, `expiration`, `isDefault`, `pem`
 - Returns: `SmimeInfo`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 

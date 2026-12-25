@@ -21,7 +21,7 @@ gws script projects create --json '{…}'
 ```
 
 - HTTP: `POST v1/projects`
-- Body `--json`: `CreateProjectRequest` — `parentId`, `title`
+- Body `--json`: `CreateProjectRequest` — `title`, `parentId`
 - Returns: `Project`
 - Scopes: `script.projects`
 

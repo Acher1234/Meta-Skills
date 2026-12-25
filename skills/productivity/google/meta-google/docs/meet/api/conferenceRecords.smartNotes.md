@@ -23,7 +23,7 @@ gws meet conferenceRecords smartNotes get --params '{"name": "conferenceRecords/
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the smart note. Format: conferenceRecords/{conference_record}/smartNotes/{smart_note} |
+| `name` | path | string | ✓ | Required. Resource name of the smart note. |
 
 ### `list`
 
@@ -41,5 +41,5 @@ gws meet conferenceRecords smartNotes list --params '{"parent": "conferenceRecor
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `parent` | path | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
-| `pageSize` | query | integer |  | Optional. Maximum number of smart notes to return. The service might return fewer than this value. If unspecified, at most 10 smart notes are returned. The maximum value is 100; values above 100 are coerced to 100. Maxi… |
+| `pageSize` | query | integer |  | Optional. Maximum number of smart notes to return. |
 | `pageToken` | query | string |  | Optional. Page token returned from previous List Call. |

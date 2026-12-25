@@ -8,8 +8,8 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 |---|---|---|
 | [`create`](#create) | ⚠️ | Creates a comment on a file. |
 | [`delete`](#delete) | ⚠️ | Deletes a comment. For more information, see Manage comments and replies. |
-| [`get`](#get) |  | Gets a comment by ID. For more information, see Manage comments and replies. Required: The `fields` parameter must be s… |
-| [`list`](#list) |  | Lists a file's comments. For more information, see Manage comments and replies. Required: The `fields` parameter must b… |
+| [`get`](#get) |  | Gets a comment by ID. For more information, see Manage comments and replies. |
+| [`list`](#list) |  | Lists a file's comments. For more information, see Manage comments and replies. |
 | [`update`](#update) | ⚠️ | Updates a comment with patch semantics. |
 
 ### `create`  ⚠️ write
@@ -21,7 +21,7 @@ gws drive comments create --params '{"fileId": "FILE_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST files/{fileId}/comments`
-- Body `--json`: `Comment` — `deleted`, `createdTime`, `replies`, `quotedFileContent`, `modifiedTime`, `kind`, `author`, `id`, …
+- Body `--json`: `Comment` — `resolved`, `assigneeEmailAddress`, `id`, `deleted`, `content`, `author`, `quotedFileContent`, `modifiedTime`, …
 - Returns: `Comment`
 - Scopes: `drive`, `drive.file`
 
@@ -47,7 +47,7 @@ gws drive comments delete --params '{"fileId": "FILE_ID", "commentId": "COMMENT_
 
 ### `get`
 
-Gets a comment by ID. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
+Gets a comment by ID. For more information, see Manage comments and replies.
 
 ```bash
 gws drive comments get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}'
@@ -65,7 +65,7 @@ gws drive comments get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"
 
 ### `list`
 
-Lists a file's comments. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
+Lists a file's comments. For more information, see Manage comments and replies.
 
 ```bash
 gws drive comments list --params '{"fileId": "FILE_ID"}'
@@ -93,7 +93,7 @@ gws drive comments update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_
 ```
 
 - HTTP: `PATCH files/{fileId}/comments/{commentId}`
-- Body `--json`: `Comment` — `deleted`, `createdTime`, `replies`, `quotedFileContent`, `modifiedTime`, `kind`, `author`, `id`, …
+- Body `--json`: `Comment` — `resolved`, `assigneeEmailAddress`, `id`, `deleted`, `content`, `author`, `quotedFileContent`, `modifiedTime`, …
 - Returns: `Comment`
 - Scopes: `drive`, `drive.file`
 

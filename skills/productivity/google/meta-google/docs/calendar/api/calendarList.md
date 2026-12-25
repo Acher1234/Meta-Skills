@@ -27,7 +27,7 @@ gws calendar calendarList delete --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `get`
 
@@ -43,7 +43,7 @@ gws calendar calendarList get --params '{"calendarId": "primary"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `insert`  ⚠️ write
 
@@ -54,7 +54,7 @@ gws calendar calendarList insert --json '{…}'
 ```
 
 - HTTP: `POST users/me/calendarList`
-- Body `--json`: `CalendarListEntry` — `summary`, `description`, `selected`, `hidden`, `timeZone`, `etag`, `defaultReminders`, `location`, …
+- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
 - Returns: `CalendarListEntry`
 - Scopes: `calendar`, `calendar.calendarlist`
 
@@ -94,13 +94,13 @@ gws calendar calendarList patch --params '{"calendarId": "primary"}' --json '{�
 ```
 
 - HTTP: `PATCH users/me/calendarList/{calendarId}`
-- Body `--json`: `CalendarListEntry` — `summary`, `description`, `selected`, `hidden`, `timeZone`, `etag`, `defaultReminders`, `location`, …
+- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
 - Returns: `CalendarListEntry`
 - Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `colorRgbFormat` | query | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
 
 ### `update`  ⚠️ write
@@ -112,13 +112,13 @@ gws calendar calendarList update --params '{"calendarId": "primary"}' --json '{�
 ```
 
 - HTTP: `PUT users/me/calendarList/{calendarId}`
-- Body `--json`: `CalendarListEntry` — `summary`, `description`, `selected`, `hidden`, `timeZone`, `etag`, `defaultReminders`, `location`, …
+- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
 - Returns: `CalendarListEntry`
 - Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `colorRgbFormat` | query | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
 
 ### `watch`  ⚠️ write
@@ -130,7 +130,7 @@ gws calendar calendarList watch --json '{…}'
 ```
 
 - HTTP: `POST users/me/calendarList/watch`
-- Body `--json`: `Channel` — `id`, `kind`, `resourceUri`, `payload`, `resourceId`, `expiration`, `token`, `type`, …
+- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
 - Returns: `Channel`
 - Paginated: add `--page-all` (NDJSON, one page per line)
 - Scopes: `calendar`, `calendar.calendarlist`, `calendar.calendarlist.readonly`, `calendar.readonly`

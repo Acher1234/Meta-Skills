@@ -1,6 +1,6 @@
 # Google Chat — `gws chat`
 
-API `chat` `v1` · 64 methods in 17 resources · 1 helpers · Discovery revision `20261208`
+API `chat` `v1` · 64 methods in 17 resources · 1 helpers · Discovery revision `20261217`
 
 Spaces (rooms, group chats, DMs), messages, members, reactions, attachments. Names are full resource paths: `spaces/AAAA`, `spaces/AAAA/messages/BBBB`. Requires the Google Chat API enabled in the Cloud project.
 

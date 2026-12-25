@@ -6,14 +6,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`create`](#create) | ⚠️ | Create a new watch. If a watch ID is provided, it must be unused. For each invoking project, the per form limit is one… |
+| [`create`](#create) | ⚠️ | Create a new watch. If a watch ID is provided, it must be unused. |
 | [`delete`](#delete) | ⚠️ | Delete a watch. |
 | [`list`](#list) |  | Return a list of the watches owned by the invoking project. |
 | [`renew`](#renew) | ⚠️ | Renew an existing watch for seven days. |
 
 ### `create`  ⚠️ write
 
-Create a new watch. If a watch ID is provided, it must be unused. For each invoking project, the per form limit is one watch per Watch.EventType. A watch expires seven days after it is created (see Watch.expire_time).
+Create a new watch. If a watch ID is provided, it must be unused.
 
 ```bash
 gws forms forms watches create --params '{"formId": "FORM_ID"}' --json '{…}'

@@ -21,13 +21,13 @@ gws chat spaces streamMessages appendStreamMessageContent --params '{"name": "sp
 ```
 
 - HTTP: `POST v1/spaces/{spacesId}/streamMessages/{streamMessagesId}:appendStreamMessageContent`
-- Body `--json`: `AppendStreamMessageContentRequest` — `chunkToken`, `streamContentChunks`, `progressText`
+- Body `--json`: `AppendStreamMessageContentRequest` — `chunkToken`, `progressText`, `streamContentChunks`
 - Returns: `StreamMessage`
 - Scopes: `chat.bot`, `chat.messages`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the stream message to append content to. Format: `spaces/{space}/streamMessages/{stream_message}` |
+| `name` | path | string | ✓ | Required. The resource name of the stream message to append content to. |
 
 ### `commit`  ⚠️ write
 
@@ -38,13 +38,13 @@ gws chat spaces streamMessages commit --params '{"name": "spaces/SPACE_ID/stream
 ```
 
 - HTTP: `POST v1/spaces/{spacesId}/streamMessages/{streamMessagesId}:commit`
-- Body `--json`: `CommitStreamMessageRequest` — `streamContentChunks`, `chunkToken`
+- Body `--json`: `CommitStreamMessageRequest` — `chunkToken`, `streamContentChunks`
 - Returns: `CommitStreamMessageResponse`
 - Scopes: `chat.bot`, `chat.messages`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the stream message to commit. Format: `spaces/{space}/streamMessages/{stream_message}` |
+| `name` | path | string | ✓ | Required. The resource name of the stream message to commit. |
 
 ### `create`  ⚠️ write
 
@@ -55,13 +55,13 @@ gws chat spaces streamMessages create --params '{"parent": "spaces/SPACE_ID"}' -
 ```
 
 - HTTP: `POST v1/spaces/{spacesId}/streamMessages`
-- Body `--json`: `StreamMessage` — `streamContentChunks`, `referencedMessage`, `progressText`, `nextChunkToken`, `markupSyntax`, `name`
+- Body `--json`: `StreamMessage` — `streamContentChunks`, `referencedMessage`, `markupSyntax`, `progressText`, `name`, `nextChunkToken`
 - Returns: `StreamMessage`
 - Scopes: `chat.bot`, `chat.messages`, `chat.messages.create`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The resource name of the space where the stream message will be created. Format: `spaces/{space}` |
+| `parent` | path | string | ✓ | Required. The resource name of the space where the stream message will be created. |
 
 ### `delete`  ⚠️ write
 
@@ -77,7 +77,7 @@ gws chat spaces streamMessages delete --params '{"name": "spaces/SPACE_ID/stream
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the stream message to delete. Format: `spaces/{space}/streamMessages/{stream_message}` |
+| `name` | path | string | ✓ | Required. The resource name of the stream message to delete. |
 
 ### `patch`  ⚠️ write
 
@@ -88,11 +88,11 @@ gws chat spaces streamMessages patch --params '{"name": "spaces/SPACE_ID/streamM
 ```
 
 - HTTP: `PATCH v1/spaces/{spacesId}/streamMessages/{streamMessagesId}`
-- Body `--json`: `StreamMessage` — `streamContentChunks`, `referencedMessage`, `progressText`, `nextChunkToken`, `markupSyntax`, `name`
+- Body `--json`: `StreamMessage` — `streamContentChunks`, `referencedMessage`, `markupSyntax`, `progressText`, `name`, `nextChunkToken`
 - Returns: `StreamMessage`
 - Scopes: `chat.bot`, `chat.messages`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}` |
-| `updateMask` | query | string |  | Required. The field paths to update. Separate multiple values with commas. Currently supported field paths: - `progress_text` - `stream_content_chunks` |
+| `name` | path | string | ✓ | Identifier. Resource name of the stream message. |
+| `updateMask` | query | string |  | Required. The field paths to update. |

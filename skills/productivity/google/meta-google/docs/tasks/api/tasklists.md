@@ -53,7 +53,7 @@ gws tasks tasklists insert --json '{…}'
 ```
 
 - HTTP: `POST tasks/v1/users/@me/lists`
-- Body `--json`: `TaskList` — `kind`, `id`, `etag`, `selfLink`, `title`, `updated`
+- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
 - Returns: `TaskList`
 - Scopes: `tasks`
 
@@ -72,7 +72,7 @@ gws tasks tasklists list
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `maxResults` | query | integer |  | Optional. Maximum number of task lists returned on one page. The default is 1000 (max allowed: 1000). |
+| `maxResults` | query | integer |  | Optional. Maximum number of task lists returned on one page. |
 | `pageToken` | query | string |  | Optional. Token specifying the result page to return. |
 
 ### `patch`  ⚠️ write
@@ -84,7 +84,7 @@ gws tasks tasklists patch --params '{"tasklist": "@default"}' --json '{…}'
 ```
 
 - HTTP: `PATCH tasks/v1/users/@me/lists/{tasklist}`
-- Body `--json`: `TaskList` — `kind`, `id`, `etag`, `selfLink`, `title`, `updated`
+- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
 - Returns: `TaskList`
 - Scopes: `tasks`
 
@@ -101,7 +101,7 @@ gws tasks tasklists update --params '{"tasklist": "@default"}' --json '{…}'
 ```
 
 - HTTP: `PUT tasks/v1/users/@me/lists/{tasklist}`
-- Body `--json`: `TaskList` — `kind`, `id`, `etag`, `selfLink`, `title`, `updated`
+- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
 - Returns: `TaskList`
 - Scopes: `tasks`
 

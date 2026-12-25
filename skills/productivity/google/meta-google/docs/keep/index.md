@@ -1,6 +1,6 @@
 # Google Keep — `gws keep`
 
-API `keep` `v1` · 7 methods in 3 resources · 0 helpers · Discovery revision `20261207`
+API `keep` `v1` · 7 methods in 3 resources · 0 helpers · Discovery revision `20261216`
 
 Notes (text or checklist), attachments and note sharing. Workspace (business) accounts only.
 

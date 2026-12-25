@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `deleteContact`  ⚠️ write
 
-Delete a contact person. Any non-contact data will not be deleted. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
+Delete a contact person. Any non-contact data will not be deleted.
 
 ```bash
 gws people people deleteContact --params '{"resourceName": "people/PEOPLE_ID"}'

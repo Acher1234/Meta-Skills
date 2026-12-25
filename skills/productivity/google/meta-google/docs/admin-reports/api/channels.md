@@ -17,5 +17,5 @@ gws admin-reports channels stop --json '{…}'
 ```
 
 - HTTP: `POST admin/reports_v1/channels/stop`
-- Body `--json`: `Channel` — `payload`, `id`, `address`, `resourceId`, `params`, `expiration`, `token`, `kind`, …
+- Body `--json`: `Channel` — `params`, `payload`, `kind`, `type`, `token`, `id`, `resourceUri`, `expiration`, …
 - Scopes: `admin.reports.audit.readonly`

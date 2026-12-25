@@ -7,10 +7,10 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 | Method | Write | Summary |
 |---|---|---|
 | [`batchUpdate`](#batchupdate) | ⚠️ | Updates members of one space within a batch. |
-| [`create`](#create) | ⚠️ | Creates a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in S… |
+| [`create`](#create) | ⚠️ | Creates a member. For more information, see Manage meeting space members. |
 | [`delete`](#delete) | ⚠️ | Deletes the member who was previously assigned roles in the space. |
-| [`get`](#get) |  | Gets a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in Syst… |
-| [`list`](#list) |  | Lists members. For more information, see Manage meeting space members. This API supports the `fields` parameter in Syst… |
+| [`get`](#get) |  | Gets a member. For more information, see Manage meeting space members. |
+| [`list`](#list) |  | Lists members. For more information, see Manage meeting space members. |
 | [`patch`](#patch) | ⚠️ | Updates a member. For more information, see Manage meeting space members. |
 
 ### `batchUpdate`  ⚠️ write
@@ -22,24 +22,24 @@ gws meet spaces members batchUpdate --params '{"parent": "spaces/SPACE_ID"}' --j
 ```
 
 - HTTP: `POST v2/spaces/{spacesId}/members:batchUpdate`
-- Body `--json`: `BatchUpdateMembersRequest` — `requests`, `updateMask`
+- Body `--json`: `BatchUpdateMembersRequest` — `updateMask`, `requests`
 - Returns: `BatchUpdateMembersResponse`
 - Scopes: `meetings.space.created`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The parent resource shared by all Members being updated. Format: spaces/{space} |
+| `parent` | path | string | ✓ | Required. The parent resource shared by all Members being updated. |
 
 ### `create`  ⚠️ write
 
-Creates a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
+Creates a member. For more information, see Manage meeting space members.
 
 ```bash
 gws meet spaces members create --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST v2/spaces/{spacesId}/members`
-- Body `--json`: `Member` — `email`, `role`, `name`
+- Body `--json`: `Member` — `email`, `name`, `role`
 - Returns: `Member`
 - Scopes: `meetings.space.created`
 
@@ -65,7 +65,7 @@ gws meet spaces members delete --params '{"name": "spaces/SPACE_ID/members/MEMBE
 
 ### `get`
 
-Gets a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
+Gets a member. For more information, see Manage meeting space members.
 
 ```bash
 gws meet spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
@@ -81,7 +81,7 @@ gws meet spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_I
 
 ### `list`
 
-Lists members. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted this API response will default to "name,email,role,user".
+Lists members. For more information, see Manage meeting space members.
 
 ```bash
 gws meet spaces members list --params '{"parent": "spaces/SPACE_ID"}'
@@ -95,7 +95,7 @@ gws meet spaces members list --params '{"parent": "spaces/SPACE_ID"}'
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `parent` | path | string | ✓ | Required. Format: spaces/{space} |
-| `pageSize` | query | integer |  | Optional. Maximum number of members to return. The service might return fewer than this value. If unspecified or set to 0, at most 250 members are returned. The maximum value is 500; values above 500 are coerced to 500.… |
+| `pageSize` | query | integer |  | Optional. Maximum number of members to return. |
 | `pageToken` | query | string |  | Optional. Page token returned from previous List Call. |
 
 ### `patch`  ⚠️ write
@@ -107,11 +107,11 @@ gws meet spaces members patch --params '{"name": "spaces/SPACE_ID/members/MEMBER
 ```
 
 - HTTP: `PATCH v2/spaces/{spacesId}/members/{membersId}`
-- Body `--json`: `Member` — `email`, `role`, `name`
+- Body `--json`: `Member` — `email`, `name`, `role`
 - Returns: `Member`
 - Scopes: `meetings.space.created`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. Resource name of the member. Format: `spaces/{space}/members/{member}` |
-| `updateMask` | query | string |  | Optional. Field mask used to specify the fields to be updated in the member. If update_mask isn't provided(not set, set with empty paths, or only has "" as paths), it defaults to update all fields provided with values i… |
+| `name` | path | string | ✓ | Identifier. Resource name of the member. |
+| `updateMask` | query | string |  | Optional. Field mask used to specify the fields to be updated in the member. |

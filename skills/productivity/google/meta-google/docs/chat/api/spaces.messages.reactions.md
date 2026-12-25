@@ -19,13 +19,13 @@ gws chat spaces messages reactions create --params '{"parent": "spaces/SPACE_ID/
 ```
 
 - HTTP: `POST v1/spaces/{spacesId}/messages/{messagesId}/reactions`
-- Body `--json`: `Reaction` — `emoji`, `name`, `user`
+- Body `--json`: `Reaction` — `user`, `name`, `emoji`
 - Returns: `Reaction`
 - Scopes: `chat.bot`, `chat.import`, `chat.messages`, `chat.messages.reactions` …
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The message where the reaction is created. Format: `spaces/{space}/messages/{message}` |
+| `parent` | path | string | ✓ | Required. The message where the reaction is created. |
 
 ### `delete`  ⚠️ write
 
@@ -41,7 +41,7 @@ gws chat spaces messages reactions delete --params '{"name": "spaces/SPACE_ID/me
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Name of the reaction to delete. Format: `spaces/{space}/messages/{message}/reactions/{reaction}` |
+| `name` | path | string | ✓ | Required. Name of the reaction to delete. |
 
 ### `list`
 
@@ -58,7 +58,7 @@ gws chat spaces messages reactions list --params '{"parent": "spaces/SPACE_ID/me
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}` |
-| `filter` | query | string |  | Optional. A query filter. You can filter reactions by emoji (either `emoji.unicode` or `emoji.custom_emoji.uid`) and user (`user.name`). To filter reactions for multiple emojis or users, join similar fields with the `OR… |
-| `pageSize` | query | integer |  | Optional. The maximum number of reactions returned. The service can return fewer reactions than this value. If unspecified, the default value is 25. The maximum value is 200; values above 200 are changed to 200. |
-| `pageToken` | query | string |  | Optional. (If resuming from a previous query.) A page token received from a previous list reactions call. Provide this to retrieve the subsequent page. When paginating, the filter value should match the call that provid… |
+| `parent` | path | string | ✓ | Required. The message to list reactions for. |
+| `filter` | query | string |  | Optional. A query filter. You can filter reactions by emoji (either `emoji.unicode` or `emoji.custom_emoji.uid`) and user (`user.name`). |
+| `pageSize` | query | integer |  | Optional. The maximum number of reactions returned. |
+| `pageToken` | query | string |  | Optional. (If resuming from a previous query.) A page token received from a previous list reactions call. |

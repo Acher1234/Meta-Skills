@@ -17,4 +17,4 @@ gws chat spaces completeImport --params '{"name": "spaces/SPACE_ID"}' --json '{�
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the import mode space. Format: `spaces/{space}` |
+| `name` | path | string | ✓ | Required. Resource name of the import mode space. |

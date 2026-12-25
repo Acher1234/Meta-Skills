@@ -6,13 +6,13 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`delete`](#delete) | ⚠️ | Deletes a guardian. The guardian will no longer receive guardian notifications and the guardian will no longer be acces… |
+| [`delete`](#delete) | ⚠️ | Deletes a guardian. |
 | [`get`](#get) |  | Returns a specific guardian. |
 | [`list`](#list) |  | Returns a list of guardians that the requesting user is permitted to view, restricted to those that match the request. |
 
 ### `delete`  ⚠️ write
 
-Deletes a guardian. The guardian will no longer receive guardian notifications and the guardian will no longer be accessible via the API. This method returns the following error codes: * `PERMISSION_DENIED` if no user that matches the provided `student_id` is visible to the requesting user, if the requesting user is not permitted to manage guardians for the student identified by the `student_id`,…
+Deletes a guardian. The guardian will no longer receive guardian notifications and the guardian will no longer be accessible via the API.
 
 ```bash
 gws classroom userProfiles guardians delete --params '{"studentId": "STUDENT_ID", "guardianId": "GUARDIAN_ID"}'

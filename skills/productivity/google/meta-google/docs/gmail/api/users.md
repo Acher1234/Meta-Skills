@@ -50,7 +50,7 @@ gws gmail users watch --params '{"userId": "me"}' --json '{…}'
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/watch`
-- Body `--json`: `WatchRequest` — `labelIds`, `labelFilterBehavior`, `labelFilterAction`, `topicName`
+- Body `--json`: `WatchRequest` — `labelFilterAction`, `labelFilterBehavior`, `topicName`, `labelIds`
 - Returns: `WatchResponse`
 - Scopes: `https://mail.google.com/`, `gmail.metadata`, `gmail.modify`, `gmail.readonly`
 

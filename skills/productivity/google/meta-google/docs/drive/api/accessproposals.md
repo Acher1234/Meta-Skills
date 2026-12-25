@@ -55,7 +55,7 @@ gws drive accessproposals resolve --params '{"fileId": "FILE_ID", "proposalId": 
 ```
 
 - HTTP: `POST files/{fileId}/accessproposals/{proposalId}:resolve`
-- Body `--json`: `ResolveAccessProposalRequest` — `action`, `role`, `sendNotification`, `view`
+- Body `--json`: `ResolveAccessProposalRequest` — `role`, `view`, `action`, `sendNotification`
 - Scopes: `drive`, `drive.file`
 
 | Param | In | Type | Req | Description |

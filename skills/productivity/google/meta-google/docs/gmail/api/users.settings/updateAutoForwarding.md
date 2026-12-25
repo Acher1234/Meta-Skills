@@ -11,7 +11,7 @@ gws gmail users settings updateAutoForwarding --params '{"userId": "me"}' --json
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/settings/autoForwarding`
-- Body `--json`: `AutoForwarding` — `emailAddress`, `enabled`, `disposition`
+- Body `--json`: `AutoForwarding` — `disposition`, `enabled`, `emailAddress`
 - Returns: `AutoForwarding`
 - Scopes: `gmail.settings.sharing`
 

@@ -23,7 +23,7 @@ gws chat spaces spaceEvents get --params '{"name": "spaces/SPACE_ID/spaceEvents/
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the space event. Format: `spaces/{space}/spaceEvents/{spaceEvent}` |
+| `name` | path | string | ✓ | Required. The resource name of the space event. |
 
 ### `list`
 
@@ -40,7 +40,7 @@ gws chat spaces spaceEvents list --params '{"parent": "spaces/SPACE_ID"}'
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. Resource name of the Google Chat space where the events occurred. Format: `spaces/{space}`. |
-| `filter` | query | string |  | Required. A query filter. You must specify at least one event type (`event_type`) using the has `:` operator. To filter by multiple event types, use the `OR` operator. Omit batch event types in your filter. The request… |
-| `pageSize` | query | integer |  | Optional. The maximum number of space events returned. The service might return fewer than this value. Negative values return an `INVALID_ARGUMENT` error. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous list space events call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to list space events must match the call that provide… |
+| `parent` | path | string | ✓ | Required. Resource name of the Google Chat space where the events occurred. |
+| `filter` | query | string |  | Required. A query filter. You must specify at least one event type (`event_type`) using the has `:` operator. |
+| `pageSize` | query | integer |  | Optional. The maximum number of space events returned. |
+| `pageToken` | query | string |  | Optional. A page token, received from a previous list space events call. |

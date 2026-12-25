@@ -11,7 +11,7 @@ gws drive files copy --params '{"fileId": "FILE_ID"}' --json '{…}'
 ```
 
 - HTTP: `POST files/{fileId}/copy`
-- Body `--json`: `File` — `iconLink`, `contentHints`, `appProperties`, `writersCanShare`, `name`, `trashed`, `inheritedPermissionsDisabled`, `fileExtension`, …
+- Body `--json`: `File` — `quotaBytesUsed`, `copyRequiresWriterPermission`, `webContentLink`, `folderColorRgb`, `headRevisionId`, `thumbnailLink`, `sha1Checksum`, `name`, …
 - Returns: `File`
 - Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.photos.readonly`
 

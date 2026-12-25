@@ -17,6 +17,6 @@ gws calendar freebusy query --json '{…}'
 ```
 
 - HTTP: `POST freeBusy`
-- Body `--json`: `FreeBusyRequest` — `groupExpansionMax`, `calendarExpansionMax`, `timeMin`, `items`, `timeMax`, `timeZone`
+- Body `--json`: `FreeBusyRequest` — `groupExpansionMax`, `items`, `timeMax`, `calendarExpansionMax`, `timeZone`, `timeMin`
 - Returns: `FreeBusyResponse`
 - Scopes: `calendar`, `calendar.events.freebusy`, `calendar.freebusy`, `calendar.readonly`

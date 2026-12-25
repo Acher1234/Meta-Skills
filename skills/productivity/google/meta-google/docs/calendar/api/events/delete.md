@@ -15,7 +15,7 @@ gws calendar events delete --params '{"calendarId": "primary", "eventId": "EVENT
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. If you want to access the primary calendar of the currently logged in user, use the "primary" keyword. |
+| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 | `eventId` | path | string | ✓ | Event identifier. |
-| `sendNotifications` | query | boolean |  | Deprecated. Please use sendUpdates instead. Whether to send notifications about the deletion of the event. Note that some emails might still be sent even if you set the value to false. The default is false. |
+| `sendNotifications` | query | boolean |  | Deprecated. Please use sendUpdates instead. |
 | `sendUpdates` | query | string |  | Guests who should receive notifications about the deletion of the event. One of: `all`, `externalOnly`, `none`. |

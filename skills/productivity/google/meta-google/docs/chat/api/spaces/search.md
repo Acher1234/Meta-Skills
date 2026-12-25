@@ -17,8 +17,8 @@ gws chat spaces search
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `orderBy` | query | string |  | Optional. How the list of spaces is ordered. Supported attributes to order by are: - `membership_count.joined_direct_human_user_count` — Denotes the count of human users that have directly joined a space. - `last_active… |
+| `orderBy` | query | string |  | Optional. How the list of spaces is ordered. |
 | `pageSize` | query | integer |  | The maximum number of spaces to return. |
 | `pageToken` | query | string |  | A token, received from the previous search spaces call. |
-| `query` | query | string |  | Required. A search query. You can search by using the following parameters when `useAdminAccess` is set to `true`: - `create_time` - `customer` - `display_name` - `external_user_allowed` - `last_active_time` - `space_hi… |
+| `query` | query | string |  | Required. A search query. |
 | `useAdminAccess` | query | boolean |  | When `true`, the method runs using the user's Google Workspace administrator privileges. |

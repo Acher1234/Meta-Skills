@@ -41,6 +41,6 @@ gws meet conferenceRecords participants participantSessions list --params '{"par
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `parent` | path | string | ✓ | Required. Format: `conferenceRecords/{conference_record}/participants/{participant}` |
-| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. The following are the filterable fields: * `start_time` * `end_time` For example, `end_time IS NULL` returns active participant sessions in the conference rec… |
-| `pageSize` | query | integer |  | Optional. Maximum number of participant sessions to return. The service might return fewer than this value. If unspecified, at most 100 participants are returned. The maximum value is 250; values above 250 are coerced t… |
+| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. |
+| `pageSize` | query | integer |  | Optional. Maximum number of participant sessions to return. |
 | `pageToken` | query | string |  | Optional. Page token returned from previous List Call. |

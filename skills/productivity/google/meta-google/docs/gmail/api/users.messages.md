@@ -12,8 +12,8 @@ Split by method (one file each, too large for one file).
 | [`batchModify`](users.messages/batchModify.md) | ⚠️ | Modifies the labels and the Classification Label values on the specified messages. |
 | [`delete`](users.messages/delete.md) | ⚠️ | Immediately and permanently deletes the specified message. |
 | [`get`](users.messages/get.md) |  | Gets the specified message. |
-| [`import`](users.messages/import.md) | ⚠️ | Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to re… |
-| [`insert`](users.messages/insert.md) | ⚠️ | Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classifi… |
+| [`import`](users.messages/import.md) | ⚠️ | Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to… |
+| [`insert`](users.messages/insert.md) | ⚠️ | Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and… |
 | [`list`](users.messages/list.md) |  | Lists the messages in the user's mailbox. |
 | [`modify`](users.messages/modify.md) | ⚠️ | Modifies the labels and the Classification Label values on the specified message. |
 | [`send`](users.messages/send.md) | ⚠️ | Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers. |

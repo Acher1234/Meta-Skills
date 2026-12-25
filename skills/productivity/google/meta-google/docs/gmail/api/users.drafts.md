@@ -22,7 +22,7 @@ gws gmail users drafts create --params '{"userId": "me"}' --json '{…}' [--uplo
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/drafts`
-- Body `--json`: `Draft` — `message`, `id`
+- Body `--json`: `Draft` — `id`, `message`
 - Returns: `Draft`
 - Scopes: `https://mail.google.com/`, `gmail.addons.current.action.compose`, `gmail.compose`, `gmail.drafts` …
 
@@ -94,7 +94,7 @@ gws gmail users drafts send --params '{"userId": "me"}' --json '{…}' [--upload
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/drafts/send`
-- Body `--json`: `Draft` — `message`, `id`
+- Body `--json`: `Draft` — `id`, `message`
 - Returns: `Message`
 - Scopes: `https://mail.google.com/`, `gmail.compose`, `gmail.modify`
 
@@ -111,7 +111,7 @@ gws gmail users drafts update --params '{"userId": "me", "id": "DRAFT_ID"}' --js
 ```
 
 - HTTP: `PUT gmail/v1/users/{userId}/drafts/{id}`
-- Body `--json`: `Draft` — `message`, `id`
+- Body `--json`: `Draft` — `id`, `message`
 - Returns: `Draft`
 - Scopes: `https://mail.google.com/`, `gmail.compose`, `gmail.drafts`, `gmail.modify`
 

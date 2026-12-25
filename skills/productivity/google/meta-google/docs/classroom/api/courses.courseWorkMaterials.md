@@ -22,7 +22,7 @@ gws classroom courses courseWorkMaterials create --params '{"courseId": "COURSE_
 ```
 
 - HTTP: `POST v1/courses/{courseId}/courseWorkMaterials`
-- Body `--json`: `CourseWorkMaterial` — `topicId`, `creationTime`, `creatorUserId`, `description`, `title`, `courseId`, `updateTime`, `id`, …
+- Body `--json`: `CourseWorkMaterial` — `topicId`, `creatorUserId`, `state`, `courseId`, `scheduledTime`, `materials`, `id`, `assigneeMode`, …
 - Returns: `CourseWorkMaterial`
 - Scopes: `classroom.courseworkmaterials`
 
@@ -80,8 +80,8 @@ gws classroom courses courseWorkMaterials getAddOnContext --params '{"courseId":
 |---|---|---|---|---|
 | `courseId` | path | string | ✓ | Required. Identifier of the course. |
 | `itemId` | path | string | ✓ | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. |
-| `addOnToken` | query | string |  | Optional. Token that authorizes the request. The token is passed as a query parameter when the user is redirected from Classroom to the add-on's URL. The authorization token is required when neither of the following is… |
-| `attachmentId` | query | string |  | Optional. The identifier of the attachment. This field is required for all requests except when the user is in the Attachment Discovery iframe. |
+| `addOnToken` | query | string |  | Optional. Token that authorizes the request. |
+| `attachmentId` | query | string |  | Optional. The identifier of the attachment. |
 | `postId` | query | string |  | Optional. Deprecated, use `item_id` instead. |
 
 ### `list`
@@ -116,7 +116,7 @@ gws classroom courses courseWorkMaterials patch --params '{"courseId": "COURSE_I
 ```
 
 - HTTP: `PATCH v1/courses/{courseId}/courseWorkMaterials/{id}`
-- Body `--json`: `CourseWorkMaterial` — `topicId`, `creationTime`, `creatorUserId`, `description`, `title`, `courseId`, `updateTime`, `id`, …
+- Body `--json`: `CourseWorkMaterial` — `topicId`, `creatorUserId`, `state`, `courseId`, `scheduledTime`, `materials`, `id`, `assigneeMode`, …
 - Returns: `CourseWorkMaterial`
 - Scopes: `classroom.courseworkmaterials`
 

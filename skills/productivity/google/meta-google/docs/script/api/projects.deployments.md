@@ -21,7 +21,7 @@ gws script projects deployments create --params '{"scriptId": "SCRIPT_ID"}' --js
 ```
 
 - HTTP: `POST v1/projects/{scriptId}/deployments`
-- Body `--json`: `DeploymentConfig` — `scriptId`, `description`, `versionNumber`, `manifestFileName`
+- Body `--json`: `DeploymentConfig` — `description`, `scriptId`, `versionNumber`, `manifestFileName`
 - Returns: `Deployment`
 - Scopes: `script.deployments`
 

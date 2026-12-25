@@ -23,7 +23,7 @@ gws chat users spaces threads getThreadReadState --params '{"name": "users/USER_
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the thread read state to retrieve. Only supports getting read state for the calling user. To refer to the calling user, set one of the following: - The `me` alias. For example, `users/me/space… |
+| `name` | path | string | ✓ | Required. Resource name of the thread read state to retrieve. |
 
 ### `updateThreadReadState`  ⚠️ write
 
@@ -34,11 +34,11 @@ gws chat users spaces threads updateThreadReadState --params '{"name": "users/US
 ```
 
 - HTTP: `PATCH v1/users/{usersId}/spaces/{spacesId}/threads/{threadsId}/threadReadState`
-- Body `--json`: `ThreadReadState` — `name`, `lastReadTime`
+- Body `--json`: `ThreadReadState` — `lastReadTime`, `name`
 - Returns: `ThreadReadState`
 - Scopes: `chat.users.readstate`
 
 | Param | In | Type | Req | Description |
 |---|---|---|---|---|
 | `name` | path | string | ✓ | Resource name of the thread read state. |
-| `updateMask` | query | string |  | Required. The field paths to update. Currently supported field paths: - `last_read_time` When `last_read_time` is before the latest message create time, the thread appears as unread in the UI. To mark the thread as read… |
+| `updateMask` | query | string |  | Required. The field paths to update. |

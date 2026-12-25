@@ -19,7 +19,7 @@ gws script projects versions create --params '{"scriptId": "SCRIPT_ID"}' --json 
 ```
 
 - HTTP: `POST v1/projects/{scriptId}/versions`
-- Body `--json`: `Version` — `createTime`, `description`, `scriptId`, `versionNumber`
+- Body `--json`: `Version` — `scriptId`, `description`, `createTime`, `versionNumber`
 - Returns: `Version`
 - Scopes: `script.projects`
 

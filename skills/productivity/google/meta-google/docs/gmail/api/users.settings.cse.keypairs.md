@@ -6,7 +6,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 | Method | Write | Summary |
 |---|---|---|
-| [`create`](#create) | ⚠️ | Creates and uploads a client-side encryption S/MIME public key certificate chain and private key metadata for the authe… |
+| [`create`](#create) | ⚠️ | Creates and uploads a client-side encryption S/MIME public key certificate chain and private key metadata for the… |
 | [`disable`](#disable) | ⚠️ | Turns off a client-side encryption key pair. |
 | [`enable`](#enable) | ⚠️ | Turns on a client-side encryption key pair that was turned off. |
 | [`get`](#get) |  | Retrieves an existing client-side encryption key pair. |
@@ -22,7 +22,7 @@ gws gmail users settings cse keypairs create --params '{"userId": "me"}' --json 
 ```
 
 - HTTP: `POST gmail/v1/users/{userId}/settings/cse/keypairs`
-- Body `--json`: `CseKeyPair` — `pkcs7`, `privateKeyMetadata`, `pem`, `keyPairId`, `subjectEmailAddresses`, `enablementState`, `disableTime`
+- Body `--json`: `CseKeyPair` — `privateKeyMetadata`, `disableTime`, `enablementState`, `pem`, `pkcs7`, `subjectEmailAddresses`, `keyPairId`
 - Returns: `CseKeyPair`
 - Scopes: `gmail.settings.basic`, `gmail.settings.sharing`
 
