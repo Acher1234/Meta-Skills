@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `append`  ⚠️ write
 
-Appends values to a spreadsheet.
+Appends values to a spreadsheet. The input range is used to search for existing data and find a "table" within that range. Values will be appended to the next row of the table, starting with the first column of the table. See the guide and sample code for specific details of how tables are detected and data is appended. The caller must specify the spreadsheet ID, range, and a valueInputOption.
 
 ```bash
 gws sheets spreadsheets values append --params '{"spreadsheetId": "SPREADSHEET_ID", "range": "RANGE"}' --json '{…}'

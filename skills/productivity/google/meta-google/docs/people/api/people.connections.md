@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `list`
 
-Provides a list of the authenticated user's contacts.
+Provides a list of the authenticated user's contacts. Sync tokens expire 7 days after the full sync. A request with an expired sync token will get an error with an google.rpc.ErrorInfo with reason "EXPIRED_SYNC_TOKEN". In the case of such an error clients should make a full sync request without a `sync_token`. The first page of a full sync request has an additional quota.
 
 ```bash
 gws people people connections list --params '{"resourceName": "people/PEOPLE_ID"}'

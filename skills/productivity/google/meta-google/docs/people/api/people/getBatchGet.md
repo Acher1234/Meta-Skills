@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `getBatchGet`
 
-Provides information about a list of specific people by specifying a list of requested resource names.
+Provides information about a list of specific people by specifying a list of requested resource names. Use `people/me` to indicate the authenticated user. The request returns a 400 error if 'personFields' is not specified.
 
 ```bash
 gws people people getBatchGet

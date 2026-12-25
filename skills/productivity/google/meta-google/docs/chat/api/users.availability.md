@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Returns availability information for a human user in Google Chat.
+Returns availability information for a human user in Google Chat. For example, this can be used to check if a user is online or away, or to retrieve their custom status message. This method only retrieves the authenticated user's availability.
 
 ```bash
 gws chat users availability get --params '{"name": "users/USER_ID/availability"}'
@@ -30,7 +30,7 @@ gws chat users availability get --params '{"name": "users/USER_ID/availability"}
 
 ### `markAsActive`  ⚠️ write
 
-Marks user as `ACTIVE` in Google Chat.
+Marks user as `ACTIVE` in Google Chat. Sets the user's availability state to `ACTIVE`. The `ACTIVE` state lasts until the specified expiration, at which point the user's state becomes `AWAY`. Note that if the user is actively using Chat, the `ACTIVE` state duration may extend beyond the provided expiration. This method only updates the authenticated user's availability.
 
 ```bash
 gws chat users availability markAsActive --params '{"name": "users/USER_ID/availability"}' --json '{…}'
@@ -47,7 +47,7 @@ gws chat users availability markAsActive --params '{"name": "users/USER_ID/avail
 
 ### `markAsAway`  ⚠️ write
 
-Marks user as `AWAY` in Google Chat.
+Marks user as `AWAY` in Google Chat. Sets the user's state to away and is not affected by the user's activity. This method only updates the authenticated user's availability. Requires user authentication with authorization scope: - `https://www.googleapis.com/auth/chat.users.availability`
 
 ```bash
 gws chat users availability markAsAway --params '{"name": "users/USER_ID/availability"}' --json '{…}'
@@ -64,7 +64,7 @@ gws chat users availability markAsAway --params '{"name": "users/USER_ID/availab
 
 ### `markAsDoNotDisturb`  ⚠️ write
 
-Marks user as `DO_NOT_DISTURB` in Google Chat.
+Marks user as `DO_NOT_DISTURB` in Google Chat. Sets a user's availability state to `DO_NOT_DISTURB` until a specified expiration time. When in `DO_NOT_DISTURB`, users typically won't receive notifications. This method only updates the authenticated user's availability. Requires user authentication with authorization scope: - `https://www.googleapis.com/auth/chat.users.availability`
 
 ```bash
 gws chat users availability markAsDoNotDisturb --params '{"name": "users/USER_ID/availability"}' --json '{…}'
@@ -81,7 +81,7 @@ gws chat users availability markAsDoNotDisturb --params '{"name": "users/USER_ID
 
 ### `patch`  ⚠️ write
 
-Updates availability information for a human user.
+Updates availability information for a human user. Only the `custom_status` field can be updated through this method. This method only updates the authenticated user's availability. Requires user authentication with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.users.availability`
 
 ```bash
 gws chat users availability patch --params '{"name": "users/USER_ID/availability"}' --json '{…}'

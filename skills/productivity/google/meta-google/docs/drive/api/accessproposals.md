@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Retrieves an access proposal by ID.
+Retrieves an access proposal by ID. For more information, see Manage pending access proposals.
 
 ```bash
 gws drive accessproposals get --params '{"fileId": "FILE_ID", "proposalId": "PROPOSAL_ID"}'
@@ -29,7 +29,7 @@ gws drive accessproposals get --params '{"fileId": "FILE_ID", "proposalId": "PRO
 
 ### `list`
 
-List the access proposals on a file.
+List the access proposals on a file. For more information, see Manage pending access proposals. Note: Only approvers are able to list access proposals on a file. If the user isn't an approver, a 403 error is returned.
 
 ```bash
 gws drive accessproposals list --params '{"fileId": "FILE_ID"}'
@@ -48,7 +48,7 @@ gws drive accessproposals list --params '{"fileId": "FILE_ID"}'
 
 ### `resolve`  ⚠️ write
 
-Approves or denies an access proposal.
+Approves or denies an access proposal. For more information, see Manage pending access proposals.
 
 ```bash
 gws drive accessproposals resolve --params '{"fileId": "FILE_ID", "proposalId": "PROPOSAL_ID"}' --json '{…}'

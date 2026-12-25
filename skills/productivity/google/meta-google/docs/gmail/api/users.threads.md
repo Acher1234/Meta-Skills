@@ -15,7 +15,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `delete`  ⚠️ write
 
-Immediately and permanently deletes the specified thread.
+Immediately and permanently deletes the specified thread. Any messages that belong to the thread are also deleted. This operation cannot be undone. Prefer `threads.trash` instead. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads delete --params '{"userId": "me", "id": "THREAD_ID"}'
@@ -31,7 +31,7 @@ gws gmail users threads delete --params '{"userId": "me", "id": "THREAD_ID"}'
 
 ### `get`
 
-Gets the specified thread.
+Gets the specified thread. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads get --params '{"userId": "me", "id": "THREAD_ID"}'
@@ -50,7 +50,7 @@ gws gmail users threads get --params '{"userId": "me", "id": "THREAD_ID"}'
 
 ### `list`
 
-Lists the threads in the user's mailbox.
+Lists the threads in the user's mailbox. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads list --params '{"userId": "me"}'
@@ -72,7 +72,7 @@ gws gmail users threads list --params '{"userId": "me"}'
 
 ### `modify`  ⚠️ write
 
-Modifies the labels applied to the thread.
+Modifies the labels applied to the thread. This applies to all messages in the thread. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads modify --params '{"userId": "me", "id": "THREAD_ID"}' --json '{…}'
@@ -90,7 +90,7 @@ gws gmail users threads modify --params '{"userId": "me", "id": "THREAD_ID"}' --
 
 ### `trash`  ⚠️ write
 
-Moves the specified thread to the trash.
+Moves the specified thread to the trash. Any messages that belong to the thread are also moved to the trash. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads trash --params '{"userId": "me", "id": "THREAD_ID"}'
@@ -107,7 +107,7 @@ gws gmail users threads trash --params '{"userId": "me", "id": "THREAD_ID"}'
 
 ### `untrash`  ⚠️ write
 
-Removes the specified thread from the trash.
+Removes the specified thread from the trash. Any messages that belong to the thread are also removed from the trash. For more information, see Manage threads.
 
 ```bash
 gws gmail users threads untrash --params '{"userId": "me", "id": "THREAD_ID"}'

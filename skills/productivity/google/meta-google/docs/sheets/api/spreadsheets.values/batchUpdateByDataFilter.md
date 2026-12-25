@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `batchUpdateByDataFilter`  ⚠️ write
 
-Sets values in one or more ranges of a spreadsheet.
+Sets values in one or more ranges of a spreadsheet. For more information, see Read, write, and search metadata. The caller must specify the spreadsheet ID, a valueInputOption, and one or more DataFilterValueRanges.
 
 ```bash
 gws sheets spreadsheets values batchUpdateByDataFilter --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'

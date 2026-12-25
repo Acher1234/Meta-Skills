@@ -45,7 +45,7 @@ gws chat spaces messagePins delete --params '{"name": "spaces/SPACE_ID/messagePi
 
 ### `list`
 
-Lists message pins in a space.
+Lists message pins in a space. Users can pin important messages in spaces for easy access. For more information, see Pin or unpin a conversation in Google Chat.
 
 ```bash
 gws chat spaces messagePins list --params '{"parent": "spaces/SPACE_ID"}'

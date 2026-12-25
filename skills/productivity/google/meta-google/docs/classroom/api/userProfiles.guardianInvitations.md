@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student's guardian.
+Creates a guardian invitation, and sends an email to the guardian asking them to confirm that they are the student's guardian. Once the guardian accepts the invitation, their `state` will change to `COMPLETED` and they will start receiving guardian notifications. A `Guardian` resource will also be created to represent the active guardian.
 
 ```bash
 gws classroom userProfiles guardianInvitations create --params '{"studentId": "STUDENT_ID"}' --json '{…}'
@@ -30,7 +30,7 @@ gws classroom userProfiles guardianInvitations create --params '{"studentId": "S
 
 ### `get`
 
-Returns a specific guardian invitation.
+Returns a specific guardian invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view guardian invitations for the student identified by the `student_id`, if guardians are not enabled for the domain in question, or for other access errors.
 
 ```bash
 gws classroom userProfiles guardianInvitations get --params '{"studentId": "STUDENT_ID", "invitationId": "INVITATION_ID"}'
@@ -68,7 +68,7 @@ gws classroom userProfiles guardianInvitations list --params '{"studentId": "STU
 
 ### `patch`  ⚠️ write
 
-Modifies a guardian invitation.
+Modifies a guardian invitation. Currently, the only valid modification is to change the `state` from `PENDING` to `COMPLETE`. This has the effect of withdrawing the invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the current user does not have permission to manage guardians, if guardians are not enabled for the domain in question or for other access errors.
 
 ```bash
 gws classroom userProfiles guardianInvitations patch --params '{"studentId": "STUDENT_ID", "invitationId": "INVITATION_ID"}' --json '{…}'

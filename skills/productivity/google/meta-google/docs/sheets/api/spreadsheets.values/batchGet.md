@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `batchGet`
 
-Returns one or more ranges of values from a spreadsheet.
+Returns one or more ranges of values from a spreadsheet. The caller must specify the spreadsheet ID and one or more ranges.
 
 ```bash
 gws sheets spreadsheets values batchGet --params '{"spreadsheetId": "SPREADSHEET_ID"}'

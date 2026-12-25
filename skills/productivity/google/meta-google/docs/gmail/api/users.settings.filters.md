@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a filter. Note: you can only create a maximum of 1,000 filters.
+Creates a filter. Note: you can only create a maximum of 1,000 filters. For more information, see Manage Gmail filters.
 
 ```bash
 gws gmail users settings filters create --params '{"userId": "me"}' --json '{…}'
@@ -30,7 +30,7 @@ gws gmail users settings filters create --params '{"userId": "me"}' --json '{…
 
 ### `delete`  ⚠️ write
 
-Immediately and permanently deletes the specified filter.
+Immediately and permanently deletes the specified filter. For more information, see Manage Gmail filters.
 
 ```bash
 gws gmail users settings filters delete --params '{"userId": "me", "id": "FILTER_ID"}'
@@ -63,7 +63,7 @@ gws gmail users settings filters get --params '{"userId": "me", "id": "FILTER_ID
 
 ### `list`
 
-Lists the message filters of a Gmail user.
+Lists the message filters of a Gmail user. For more information, see Manage Gmail filters.
 
 ```bash
 gws gmail users settings filters list --params '{"userId": "me"}'

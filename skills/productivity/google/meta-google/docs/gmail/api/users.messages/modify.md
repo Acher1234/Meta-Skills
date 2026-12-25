@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `modify`  ⚠️ write
 
-Modifies the labels and the Classification Label values on the specified message.
+Modifies the labels and the Classification Label values on the specified message. For administrators modifying message for users in their organization, requests require authorization with a service account that has domain-wide delegation authority to impersonate users with the `https://www.googleapis.com/auth/gmail.modify.restricted` scope.
 
 ```bash
 gws gmail users messages modify --params '{"userId": "me", "id": "MESSAGE_ID"}' --json '{…}'

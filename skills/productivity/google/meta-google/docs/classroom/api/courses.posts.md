@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `getAddOnContext`
 
-Gets metadata for Classroom add-ons in the context of a specific post.
+Gets metadata for Classroom add-ons in the context of a specific post. To maintain the integrity of its own data and permissions model, an add-on should call this to validate query parameters and the requesting user's role whenever the add-on is opened in an iframe. This method returns the following error codes: * `PERMISSION_DENIED` for access errors.
 
 ```bash
 gws classroom courses posts getAddOnContext --params '{"courseId": "COURSE_ID", "postId": "POST_ID"}'

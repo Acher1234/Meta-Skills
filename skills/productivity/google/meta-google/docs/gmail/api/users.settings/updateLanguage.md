@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.settings](../users.settings.md) · syntax
 
 ### `updateLanguage`  ⚠️ write
 
-Updates language settings.
+Updates language settings. For more information, see Manage language settings. If successful, the return object contains the `displayLanguage` that was saved for the user, which may differ from the value passed into the request.
 
 ```bash
 gws gmail users settings updateLanguage --params '{"userId": "me"}' --json '{…}'

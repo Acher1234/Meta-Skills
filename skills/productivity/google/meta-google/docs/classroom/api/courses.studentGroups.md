@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a student group for a course.
+Creates a student group for a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create the student group or for access errors. * `NOT_FOUND` if the course does not exist or the requesting user doesn't have access to the course.
 
 ```bash
 gws classroom courses studentGroups create --params '{"courseId": "COURSE_ID"}' --json '{…}'
@@ -30,7 +30,7 @@ gws classroom courses studentGroups create --params '{"courseId": "COURSE_ID"}' 
 
 ### `delete`  ⚠️ write
 
-Deletes a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested student group or for access errors.
+Deletes a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested student group or for access errors. * `NOT_FOUND` if the student group does not exist or the user does not have access to the student group.
 
 ```bash
 gws classroom courses studentGroups delete --params '{"courseId": "COURSE_ID", "id": "STUDENT_GROUP_ID"}'
@@ -47,7 +47,7 @@ gws classroom courses studentGroups delete --params '{"courseId": "COURSE_ID", "
 
 ### `list`
 
-Returns a list of groups in a course.
+Returns a list of groups in a course. This method returns the following error codes: * `NOT_FOUND` if the course does not exist.
 
 ```bash
 gws classroom courses studentGroups list --params '{"courseId": "COURSE_ID"}'
@@ -66,7 +66,7 @@ gws classroom courses studentGroups list --params '{"courseId": "COURSE_ID"}'
 
 ### `patch`  ⚠️ write
 
-Updates one or more fields in a student group.
+Updates one or more fields in a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to modify the requested student group or for access errors. * `NOT_FOUND` if the student group does not exist or the user does not have access to the student group.
 
 ```bash
 gws classroom courses studentGroups patch --params '{"courseId": "COURSE_ID", "id": "STUDENT_GROUP_ID"}' --json '{…}'

@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `update`  ⚠️ write
 
-Sets values in a range of a spreadsheet.
+Sets values in a range of a spreadsheet. The caller must specify the spreadsheet ID, range, and a valueInputOption.
 
 ```bash
 gws sheets spreadsheets values update --params '{"spreadsheetId": "SPREADSHEET_ID", "range": "RANGE"}' --json '{…}'

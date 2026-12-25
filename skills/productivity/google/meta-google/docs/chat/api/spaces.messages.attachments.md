@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets the metadata of a message attachment.
+Gets the metadata of a message attachment. The attachment data is fetched using the media API. For an example, see Get metadata about a message attachment. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces messages attachments get --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID/attachments/ATTACHMENT_ID"}'

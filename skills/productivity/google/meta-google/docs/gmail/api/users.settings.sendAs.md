@@ -16,7 +16,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a custom "from" send-as alias.
+Creates a custom "from" send-as alias. If an SMTP MSA is specified, Gmail will attempt to connect to the SMTP service to validate the configuration before creating the alias.
 
 ```bash
 gws gmail users settings sendAs create --params '{"userId": "me"}' --json '{…}'
@@ -33,7 +33,7 @@ gws gmail users settings sendAs create --params '{"userId": "me"}' --json '{…}
 
 ### `delete`  ⚠️ write
 
-Deletes the specified send-as alias.
+Deletes the specified send-as alias. Revokes any verification that may have been required for using it. For more information, see Manage aliases and signatures with the Gmail API. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings sendAs delete --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}'
@@ -49,7 +49,7 @@ gws gmail users settings sendAs delete --params '{"userId": "me", "sendAsEmail":
 
 ### `get`
 
-Gets the specified send-as alias.
+Gets the specified send-as alias. Fails with an HTTP 404 error if the specified address is not a member of the collection. For more information, see Manage aliases and signatures with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs get --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}'
@@ -66,7 +66,7 @@ gws gmail users settings sendAs get --params '{"userId": "me", "sendAsEmail": "S
 
 ### `list`
 
-Lists the send-as aliases for the specified account.
+Lists the send-as aliases for the specified account. The result includes the primary send-as address associated with the account as well as any custom "from" aliases. For more information, see Manage aliases and signatures with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs list --params '{"userId": "me"}'
@@ -82,7 +82,7 @@ gws gmail users settings sendAs list --params '{"userId": "me"}'
 
 ### `patch`  ⚠️ write
 
-Patch the specified send-as alias.
+Patch the specified send-as alias. For more information, see Manage aliases and signatures with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs patch --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}' --json '{…}'
@@ -100,7 +100,7 @@ gws gmail users settings sendAs patch --params '{"userId": "me", "sendAsEmail": 
 
 ### `update`  ⚠️ write
 
-Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias.
+Updates a send-as alias. If a signature is provided, Gmail will sanitize the HTML before saving it with the alias. For more information, see Manage aliases and signatures with the Gmail API. Addresses other than the primary address for the account can only be updated by service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings sendAs update --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}' --json '{…}'
@@ -118,7 +118,7 @@ gws gmail users settings sendAs update --params '{"userId": "me", "sendAsEmail":
 
 ### `verify`  ⚠️ write
 
-Sends a verification email to the specified send-as alias address.
+Sends a verification email to the specified send-as alias address. The verification status must be `pending`. For more information, see Manage aliases and signatures with the Gmail API. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings sendAs verify --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}'

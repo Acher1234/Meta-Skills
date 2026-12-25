@@ -78,7 +78,7 @@ gws script projects getMetrics --params '{"scriptId": "SCRIPT_ID"}'
 
 ### `updateContent`  ⚠️ write
 
-Updates the content of the specified script project.
+Updates the content of the specified script project. This content is stored as the HEAD version, and is used when the script is executed as a trigger, in the script editor, in add-on preview mode, or as a web app or Apps Script API in development mode. This clears all the existing files in the project.
 
 ```bash
 gws script projects updateContent --params '{"scriptId": "SCRIPT_ID"}' --json '{…}'

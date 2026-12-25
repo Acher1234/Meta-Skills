@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `list`
 
-Lists the user's files. For more information, see Search for files and folders.
+Lists the user's files. For more information, see Search for files and folders. This method accepts the `q` parameter, which is a search query combining one or more search terms. This method returns *all* files by default, including trashed files. If you don't want trashed files to appear in the list, use the `trashed=false` query parameter to remove trashed files from the results.
 
 ```bash
 gws drive files list

@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course, create a topic in the requested course, or for access errors.
+Creates a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course, create a topic in the requested course, or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `ALREADY_EXISTS` if there exists a topic in the course with the same name.
 
 ```bash
 gws classroom courses topics create --params '{"courseId": "COURSE_ID"}' --json '{…}'
@@ -31,7 +31,7 @@ gws classroom courses topics create --params '{"courseId": "COURSE_ID"}' --json 
 
 ### `delete`  ⚠️ write
 
-Deletes a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not allowed to delete the requested topic or for access errors.
+Deletes a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not allowed to delete the requested topic or for access errors. * `FAILED_PRECONDITION` if the requested topic has already been deleted. * `NOT_FOUND` if no course or topic exists with the requested ID.
 
 ```bash
 gws classroom courses topics delete --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}'
@@ -48,7 +48,7 @@ gws classroom courses topics delete --params '{"courseId": "COURSE_ID", "id": "T
 
 ### `get`
 
-Returns a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or topic, or for access errors.
+Returns a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or topic, or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if the requested course or topic does not exist.
 
 ```bash
 gws classroom courses topics get --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}'
@@ -65,7 +65,7 @@ gws classroom courses topics get --params '{"courseId": "COURSE_ID", "id": "TOPI
 
 ### `list`
 
-Returns the list of topics that the requester is permitted to view.
+Returns the list of topics that the requester is permitted to view. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if the requested course does not exist.
 
 ```bash
 gws classroom courses topics list --params '{"courseId": "COURSE_ID"}'
@@ -84,7 +84,7 @@ gws classroom courses topics list --params '{"courseId": "COURSE_ID"}'
 
 ### `patch`  ⚠️ write
 
-Updates one or more fields of a topic.
+Updates one or more fields of a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting developer project did not create the corresponding topic or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `FAILED_PRECONDITION` if there exists a topic in the course with the same name. * `NOT_FOUND` if the requested course or topic does not exist
 
 ```bash
 gws classroom courses topics patch --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}' --json '{…}'

@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork](../courses.cours
 
 ### `get`
 
-Returns course work. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or course work, or for access errors.
+Returns course work. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or course work, or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if the requested course or course work does not exist.
 
 ```bash
 gws classroom courses courseWork get --params '{"courseId": "COURSE_ID", "id": "COURSE_WORK_ID"}'

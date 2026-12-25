@@ -15,7 +15,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `delete`  ⚠️ write
 
-Deletes the authenticated user's specified task list.
+Deletes the authenticated user's specified task list. If the list contains assigned tasks, both the assigned tasks and the original tasks in the assignment surface (Docs, Chat Spaces) are deleted. The user's default task list cannot be deleted.
 
 ```bash
 gws tasks tasklists delete --params '{"tasklist": "@default"}'
@@ -46,7 +46,7 @@ gws tasks tasklists get --params '{"tasklist": "@default"}'
 
 ### `insert`  ⚠️ write
 
-Creates a new task list and adds it to the authenticated user's task lists.
+Creates a new task list and adds it to the authenticated user's task lists. A user can have up to 2000 lists at a time.
 
 ```bash
 gws tasks tasklists insert --json '{…}'
@@ -59,7 +59,7 @@ gws tasks tasklists insert --json '{…}'
 
 ### `list`
 
-Returns all the authenticated user's task lists.
+Returns all the authenticated user's task lists. A user can have up to 2000 lists at a time.
 
 ```bash
 gws tasks tasklists list
@@ -77,7 +77,7 @@ gws tasks tasklists list
 
 ### `patch`  ⚠️ write
 
-Updates the authenticated user's specified task list.
+Updates the authenticated user's specified task list. This method supports patch semantics.
 
 ```bash
 gws tasks tasklists patch --params '{"tasklist": "@default"}' --json '{…}'

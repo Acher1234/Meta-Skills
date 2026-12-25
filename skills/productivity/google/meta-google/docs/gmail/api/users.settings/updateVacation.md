@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.settings](../users.settings.md) · syntax
 
 ### `updateVacation`  ⚠️ write
 
-Updates vacation responder settings.
+Updates vacation responder settings. For more information, see Manage vacation settings with the Gmail API.
 
 ```bash
 gws gmail users settings updateVacation --params '{"userId": "me"}' --json '{…}'

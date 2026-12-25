@@ -87,7 +87,7 @@ gws calendar calendarList list
 
 ### `patch`  ⚠️ write
 
-Updates an existing calendar on the user's calendar list.
+Updates an existing calendar on the user's calendar list. This method supports patch semantics.
 
 ```bash
 gws calendar calendarList patch --params '{"calendarId": "primary"}' --json '{…}'

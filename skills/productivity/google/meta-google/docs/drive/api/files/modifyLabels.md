@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `modifyLabels`  ⚠️ write
 
-Modifies the set of labels applied to a file.
+Modifies the set of labels applied to a file. For more information, see Set a label field on a file. Returns a list of the labels that were added or modified.
 
 ```bash
 gws drive files modifyLabels --params '{"fileId": "FILE_ID"}' --json '{…}'

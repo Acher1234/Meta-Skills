@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `delete`  ⚠️ write
 
-Permanently deletes a file owned by the user without moving it to the trash.
+Permanently deletes a file owned by the user without moving it to the trash. For more information, see Trash or delete files and folders. If the file belongs to a shared drive, the user must be an `organizer` on the parent folder. If the target is a folder, all descendants owned by the user are also deleted.
 
 ```bash
 gws drive files delete --params '{"fileId": "FILE_ID"}'

@@ -33,7 +33,7 @@ gws gmail users settings cse keypairs create --params '{"userId": "me"}' --json 
 
 ### `disable`  ⚠️ write
 
-Turns off a client-side encryption key pair.
+Turns off a client-side encryption key pair. The authenticated user can no longer use the key pair to decrypt incoming CSE message texts or sign outgoing CSE mail. To regain access, use the EnableCseKeyPair to turn on the key pair. After 30 days, you can permanently delete the key pair by using the ObliterateCseKeyPair method.
 
 ```bash
 gws gmail users settings cse keypairs disable --params '{"userId": "me", "keyPairId": "KEY_PAIR_ID"}' --json '{…}'
@@ -51,7 +51,7 @@ gws gmail users settings cse keypairs disable --params '{"userId": "me", "keyPai
 
 ### `enable`  ⚠️ write
 
-Turns on a client-side encryption key pair that was turned off.
+Turns on a client-side encryption key pair that was turned off. The key pair becomes active again for any associated client-side encryption identities.
 
 ```bash
 gws gmail users settings cse keypairs enable --params '{"userId": "me", "keyPairId": "KEY_PAIR_ID"}' --json '{…}'
@@ -69,7 +69,7 @@ gws gmail users settings cse keypairs enable --params '{"userId": "me", "keyPair
 
 ### `get`
 
-Retrieves an existing client-side encryption key pair.
+Retrieves an existing client-side encryption key pair. For administrators managing identities and keypairs for users in their organization, requests require authorization with a service account that has domain-wide delegation authority to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope.
 
 ```bash
 gws gmail users settings cse keypairs get --params '{"userId": "me", "keyPairId": "KEY_PAIR_ID"}'
@@ -86,7 +86,7 @@ gws gmail users settings cse keypairs get --params '{"userId": "me", "keyPairId"
 
 ### `list`
 
-Lists client-side encryption key pairs for an authenticated user.
+Lists client-side encryption key pairs for an authenticated user. For administrators managing identities and keypairs for users in their organization, requests require authorization with a service account that has domain-wide delegation authority to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope.
 
 ```bash
 gws gmail users settings cse keypairs list --params '{"userId": "me"}'
@@ -105,7 +105,7 @@ gws gmail users settings cse keypairs list --params '{"userId": "me"}'
 
 ### `obliterate`  ⚠️ write
 
-Deletes a client-side encryption key pair permanently and immediately.
+Deletes a client-side encryption key pair permanently and immediately. You can only permanently delete key pairs that have been turned off for more than 30 days. To turn off a key pair, use the DisableCseKeyPair method. Gmail can't restore or decrypt any messages that were encrypted by an obliterated key.
 
 ```bash
 gws gmail users settings cse keypairs obliterate --params '{"userId": "me", "keyPairId": "KEY_PAIR_ID"}' --json '{…}'

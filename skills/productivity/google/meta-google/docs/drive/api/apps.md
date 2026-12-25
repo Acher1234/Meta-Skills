@@ -27,7 +27,7 @@ gws drive apps get --params '{"appId": "APP_ID"}'
 
 ### `list`
 
-Lists a user's installed apps.
+Lists a user's installed apps. For more information, see Return user info.
 
 ```bash
 gws drive apps list

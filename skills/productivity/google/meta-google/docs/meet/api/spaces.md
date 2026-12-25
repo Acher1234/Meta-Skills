@@ -26,7 +26,7 @@ gws meet spaces create --json '{…}'
 
 ### `endActiveConference`  ⚠️ write
 
-Ends an active conference (if there's one).
+Ends an active conference (if there's one). For more information, see Manage meeting spaces.
 
 ```bash
 gws meet spaces endActiveConference --params '{"name": "spaces/SPACE_ID"}' --json '{…}'
@@ -43,7 +43,7 @@ gws meet spaces endActiveConference --params '{"name": "spaces/SPACE_ID"}' --jso
 
 ### `get`
 
-Gets details about a meeting space.
+Gets details about a meeting space. For more information, see Manage meeting spaces. For an example, see Get a meeting space.
 
 ```bash
 gws meet spaces get --params '{"name": "spaces/SPACE_ID"}'
@@ -59,7 +59,7 @@ gws meet spaces get --params '{"name": "spaces/SPACE_ID"}'
 
 ### `patch`  ⚠️ write
 
-Updates details about a meeting space.
+Updates details about a meeting space. For more information, see Manage meeting spaces.
 
 ```bash
 gws meet spaces patch --params '{"name": "spaces/SPACE_ID"}' --json '{…}'

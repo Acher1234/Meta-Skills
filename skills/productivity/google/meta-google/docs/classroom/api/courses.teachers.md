@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a teacher of a course.
+Creates a teacher of a course. Domain administrators are permitted to directly add users within their domain as teachers to courses within their domain. Non-admin users should send an Invitation instead. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create teachers in this course or for access errors.
 
 ```bash
 gws classroom courses teachers create --params '{"courseId": "COURSE_ID"}' --json '{…}'
@@ -30,7 +30,7 @@ gws classroom courses teachers create --params '{"courseId": "COURSE_ID"}' --jso
 
 ### `delete`  ⚠️ write
 
-Removes the specified teacher from the specified course.
+Removes the specified teacher from the specified course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete teachers of this course or for access errors. * `NOT_FOUND` if no teacher of this course has the requested ID or if the course does not exist.
 
 ```bash
 gws classroom courses teachers delete --params '{"courseId": "COURSE_ID", "userId": "USER_ID"}'
@@ -47,7 +47,7 @@ gws classroom courses teachers delete --params '{"courseId": "COURSE_ID", "userI
 
 ### `get`
 
-Returns a teacher of a course.
+Returns a teacher of a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view teachers of this course or for access errors. * `NOT_FOUND` if no teacher of this course has the requested ID or if the course does not exist.
 
 ```bash
 gws classroom courses teachers get --params '{"courseId": "COURSE_ID", "userId": "USER_ID"}'
@@ -64,7 +64,7 @@ gws classroom courses teachers get --params '{"courseId": "COURSE_ID", "userId":
 
 ### `list`
 
-Returns a list of teachers of this course that the requester is permitted to view.
+Returns a list of teachers of this course that the requester is permitted to view. This method returns the following error codes: * `NOT_FOUND` if the course does not exist. * `PERMISSION_DENIED` for access errors.
 
 ```bash
 gws classroom courses teachers list --params '{"courseId": "COURSE_ID"}'

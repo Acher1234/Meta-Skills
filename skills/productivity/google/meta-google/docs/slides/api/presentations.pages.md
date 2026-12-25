@@ -29,7 +29,7 @@ gws slides presentations pages get --params '{"presentationId": "PRESENTATION_ID
 
 ### `getThumbnail`
 
-Generates a thumbnail of the latest version of the specified page in the presentation and returns a URL to the thumbnail image.
+Generates a thumbnail of the latest version of the specified page in the presentation and returns a URL to the thumbnail image. This request counts as an expensive read request for quota purposes.
 
 ```bash
 gws slides presentations pages getThumbnail --params '{"presentationId": "PRESENTATION_ID", "pageObjectId": "PAGE_OBJECT_ID"}'

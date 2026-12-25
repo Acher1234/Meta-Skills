@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a section in Google Chat.
+Creates a section in Google Chat. Sections help users group conversations and customize the list of spaces displayed in Chat navigation panel. Only sections of type `CUSTOM_SECTION` can be created. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
 gws chat users sections create --params '{"parent": "users/USER_ID"}' --json '{…}'
@@ -31,7 +31,7 @@ gws chat users sections create --params '{"parent": "users/USER_ID"}' --json '{�
 
 ### `delete`  ⚠️ write
 
-Deletes a section of type `CUSTOM_SECTION`.
+Deletes a section of type `CUSTOM_SECTION`. If the section contains items, such as spaces, the items are moved to Google Chat's default sections and are not deleted. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
 gws chat users sections delete --params '{"name": "users/USER_ID/sections/SECTION_ID"}'
@@ -47,7 +47,7 @@ gws chat users sections delete --params '{"name": "users/USER_ID/sections/SECTIO
 
 ### `list`
 
-Lists sections available to the Chat user.
+Lists sections available to the Chat user. Sections help users group their conversations and customize the list of spaces displayed in Chat navigation panel. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections` - `https://www.googleapis.com/auth/chat.users.sections.readonly`
 
 ```bash
 gws chat users sections list --params '{"parent": "users/USER_ID"}'
@@ -66,7 +66,7 @@ gws chat users sections list --params '{"parent": "users/USER_ID"}'
 
 ### `patch`  ⚠️ write
 
-Updates a section. Only sections of type `CUSTOM_SECTION` can be updated.
+Updates a section. Only sections of type `CUSTOM_SECTION` can be updated. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
 gws chat users sections patch --params '{"name": "users/USER_ID/sections/SECTION_ID"}' --json '{…}'
@@ -84,7 +84,7 @@ gws chat users sections patch --params '{"name": "users/USER_ID/sections/SECTION
 
 ### `position`  ⚠️ write
 
-Changes the sort order of a section.
+Changes the sort order of a section. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
 gws chat users sections position --params '{"name": "users/USER_ID/sections/SECTION_ID"}' --json '{…}'

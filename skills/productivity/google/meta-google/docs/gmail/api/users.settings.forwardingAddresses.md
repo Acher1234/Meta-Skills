@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a forwarding address.
+Creates a forwarding address. If ownership verification is required, a message will be sent to the recipient and the resource's verification status will be set to `pending`; otherwise, the resource will be created with verification status set to `accepted`. For more information, see Manage email forwarding.
 
 ```bash
 gws gmail users settings forwardingAddresses create --params '{"userId": "me"}' --json '{…}'
@@ -30,7 +30,7 @@ gws gmail users settings forwardingAddresses create --params '{"userId": "me"}' 
 
 ### `delete`  ⚠️ write
 
-Deletes the specified forwarding address and revokes any verification that may have been required.
+Deletes the specified forwarding address and revokes any verification that may have been required. For more information, see Manage email forwarding. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings forwardingAddresses delete --params '{"userId": "me", "forwardingEmail": "FORWARDING_EMAIL"}'
@@ -46,7 +46,7 @@ gws gmail users settings forwardingAddresses delete --params '{"userId": "me", "
 
 ### `get`
 
-Gets the specified forwarding address.
+Gets the specified forwarding address. For more information, see Manage email forwarding.
 
 ```bash
 gws gmail users settings forwardingAddresses get --params '{"userId": "me", "forwardingEmail": "FORWARDING_EMAIL"}'
@@ -63,7 +63,7 @@ gws gmail users settings forwardingAddresses get --params '{"userId": "me", "for
 
 ### `list`
 
-Lists the forwarding addresses for the specified account.
+Lists the forwarding addresses for the specified account. For more information, see Manage email forwarding.
 
 ```bash
 gws gmail users settings forwardingAddresses list --params '{"userId": "me"}'

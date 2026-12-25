@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Returns a student submission for an add-on attachment.
+Returns a student submission for an add-on attachment. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses posts addOnAttachments studentSubmissions get --params '{"courseId": "COURSE_ID", "postId": "POST_ID", "attachmentId": "ATTACHMENT_ID", "submissionId": "SUBMISSION_ID"}'
@@ -31,7 +31,7 @@ gws classroom courses posts addOnAttachments studentSubmissions get --params '{"
 
 ### `patch`  ⚠️ write
 
-Updates data associated with an add-on attachment submission.
+Updates data associated with an add-on attachment submission. Requires the add-on to have been the original creator of the attachment and the attachment to have a positive `max_points` value set. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses posts addOnAttachments studentSubmissions patch --params '{"courseId": "COURSE_ID", "postId": "POST_ID", "attachmentId": "ATTACHMENT_ID", "submissionId": "SUBMISSION_ID"}' --json '{…}'

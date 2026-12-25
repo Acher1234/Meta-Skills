@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Create a new watch. If a watch ID is provided, it must be unused.
+Create a new watch. If a watch ID is provided, it must be unused. For each invoking project, the per form limit is one watch per Watch.EventType. A watch expires seven days after it is created (see Watch.expire_time).
 
 ```bash
 gws forms forms watches create --params '{"formId": "FORM_ID"}' --json '{…}'
@@ -47,7 +47,7 @@ gws forms forms watches delete --params '{"formId": "FORM_ID", "watchId": "WATCH
 
 ### `list`
 
-Return a list of the watches owned by the invoking project.
+Return a list of the watches owned by the invoking project. The maximum number of watches is two: For each invoker, the limit is one for each event type per form.
 
 ```bash
 gws forms forms watches list --params '{"formId": "FORM_ID"}'
@@ -63,7 +63,7 @@ gws forms forms watches list --params '{"formId": "FORM_ID"}'
 
 ### `renew`  ⚠️ write
 
-Renew an existing watch for seven days.
+Renew an existing watch for seven days. The state of the watch after renewal is `ACTIVE`, and the `expire_time` is seven days from the renewal. Renewing a watch in an error state (e.g. `SUSPENDED`) succeeds if the error is no longer present, but fail otherwise. After a watch has expired, RenewWatch returns `NOT_FOUND`.
 
 ```bash
 gws forms forms watches renew --params '{"formId": "FORM_ID", "watchId": "WATCH_ID"}' --json '{…}'

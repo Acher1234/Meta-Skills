@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `stop`  ⚠️ write
 
-Stops watching resources through this channel.
+Stops watching resources through this channel. For more information, see Notifications for resource changes.
 
 ```bash
 gws drive channels stop --json '{…}'

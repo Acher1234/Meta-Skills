@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `list`
 
-Lists spaces the caller is a member of.
+Lists spaces the caller is a member of. Group chats and DMs aren't listed until the first message is sent. For an example, see List spaces.
 
 ```bash
 gws chat spaces list

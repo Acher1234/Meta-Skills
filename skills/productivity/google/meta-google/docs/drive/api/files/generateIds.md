@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `generateIds`
 
-Generates a set of file IDs which can be provided in create or copy requests.
+Generates a set of file IDs which can be provided in create or copy requests. For more information, see Create and manage files.
 
 ```bash
 gws drive files generateIds

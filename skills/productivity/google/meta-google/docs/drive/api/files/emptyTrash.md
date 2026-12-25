@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `emptyTrash`  ⚠️ write
 
-Permanently deletes all of the user's trashed files.
+Permanently deletes all of the user's trashed files. For more information, see Trash or delete files and folders.
 
 ```bash
 gws drive files emptyTrash

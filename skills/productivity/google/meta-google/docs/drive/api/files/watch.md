@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `watch`  ⚠️ write
 
-Subscribes to changes to a file.
+Subscribes to changes to a file. For more information, see Notifications for resource changes.
 
 ```bash
 gws drive files watch --params '{"fileId": "FILE_ID"}' --json '{…}'

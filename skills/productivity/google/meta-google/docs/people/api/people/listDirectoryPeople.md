@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `listDirectoryPeople`
 
-Provides a list of domain profiles and domain contacts in the authenticated user's domain directory.
+Provides a list of domain profiles and domain contacts in the authenticated user's domain directory. When the `sync_token` is specified, resources deleted since the last sync will be returned as a person with `PersonMetadata.deleted` set to true. When the `page_token` or `sync_token` is specified, all other request parameters must match the first call.
 
 ```bash
 gws people people listDirectoryPeople

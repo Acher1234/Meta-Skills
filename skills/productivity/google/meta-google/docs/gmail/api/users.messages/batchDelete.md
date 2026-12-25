@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `batchDelete`  ⚠️ write
 
-Deletes many messages by message ID.
+Deletes many messages by message ID. Provides no guarantees that messages were not already deleted or even existed at all.
 
 ```bash
 gws gmail users messages batchDelete --params '{"userId": "me"}' --json '{…}'

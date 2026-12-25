@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a reaction and adds it to a message.
+Creates a reaction and adds it to a message. For an example, see Add a reaction to a message. Supports the following types of authentication: - App authentication in Developer Preview with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`.
 
 ```bash
 gws chat spaces messages reactions create --params '{"parent": "spaces/SPACE_ID/messages/MESSAGE_ID"}' --json '{…}'
@@ -29,7 +29,7 @@ gws chat spaces messages reactions create --params '{"parent": "spaces/SPACE_ID/
 
 ### `delete`  ⚠️ write
 
-Deletes a reaction to a message.
+Deletes a reaction to a message. For an example, see Delete a reaction. Supports the following types of authentication: - App authentication in Developer Preview with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`.
 
 ```bash
 gws chat spaces messages reactions delete --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID/reactions/REACTION_ID"}'
@@ -45,7 +45,7 @@ gws chat spaces messages reactions delete --params '{"name": "spaces/SPACE_ID/me
 
 ### `list`
 
-Lists reactions to a message.
+Lists reactions to a message. For an example, see List reactions for a message. Supports the following types of authentication: - App authentication in Developer Preview with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`.
 
 ```bash
 gws chat spaces messages reactions list --params '{"parent": "spaces/SPACE_ID/messages/MESSAGE_ID"}'

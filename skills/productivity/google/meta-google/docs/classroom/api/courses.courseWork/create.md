@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork](../courses.cours
 
 ### `create`  ⚠️ write
 
-Creates course work. The resulting course work (and corresponding student submissions) are associated with the Developer Console project of the OAuth client ID used to make the request.
+Creates course work. The resulting course work (and corresponding student submissions) are associated with the Developer Console project of the OAuth client ID used to make the request. Classroom API requests to modify course work and student submissions must be made with an OAuth client ID from the associated Developer Console project.
 
 ```bash
 gws classroom courses courseWork create --params '{"courseId": "COURSE_ID"}' --json '{…}'

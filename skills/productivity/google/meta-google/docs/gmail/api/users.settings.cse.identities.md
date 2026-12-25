@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates and configures a client-side encryption identity that's authorized to send mail from the user account.
+Creates and configures a client-side encryption identity that's authorized to send mail from the user account. Google publishes the S/MIME certificate to a shared domain-wide directory so that people within a Google Workspace organization can encrypt and send mail to the identity.
 
 ```bash
 gws gmail users settings cse identities create --params '{"userId": "me"}' --json '{…}'
@@ -31,7 +31,7 @@ gws gmail users settings cse identities create --params '{"userId": "me"}' --jso
 
 ### `delete`  ⚠️ write
 
-Deletes a client-side encryption identity.
+Deletes a client-side encryption identity. The authenticated user can no longer use the identity to send encrypted messages. You cannot restore the identity after you delete it. Instead, use the CreateCseIdentity method to create another identity with the same configuration.
 
 ```bash
 gws gmail users settings cse identities delete --params '{"userId": "me", "cseEmailAddress": "CSE_EMAIL_ADDRESS"}'
@@ -47,7 +47,7 @@ gws gmail users settings cse identities delete --params '{"userId": "me", "cseEm
 
 ### `get`
 
-Retrieves a client-side encryption identity configuration.
+Retrieves a client-side encryption identity configuration. For administrators managing identities and keypairs for users in their organization, requests require authorization with a service account that has domain-wide delegation authority to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope.
 
 ```bash
 gws gmail users settings cse identities get --params '{"userId": "me", "cseEmailAddress": "CSE_EMAIL_ADDRESS"}'
@@ -64,7 +64,7 @@ gws gmail users settings cse identities get --params '{"userId": "me", "cseEmail
 
 ### `list`
 
-Lists the client-side encrypted identities for an authenticated user.
+Lists the client-side encrypted identities for an authenticated user. For administrators managing identities and keypairs for users in their organization, requests require authorization with a service account that has domain-wide delegation authority to impersonate users with the `https://www.googleapis.com/auth/gmail.settings.basic` scope.
 
 ```bash
 gws gmail users settings cse identities list --params '{"userId": "me"}'
@@ -83,7 +83,7 @@ gws gmail users settings cse identities list --params '{"userId": "me"}'
 
 ### `patch`  ⚠️ write
 
-Associates a different key pair with an existing client-side encryption identity.
+Associates a different key pair with an existing client-side encryption identity. The updated key pair must validate against Google's S/MIME certificate profiles.
 
 ```bash
 gws gmail users settings cse identities patch --params '{"userId": "me", "emailAddress": "EMAIL_ADDRESS"}' --json '{…}'

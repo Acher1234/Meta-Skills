@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `list`
 
-Lists items in a section. Only spaces can be section items.
+Lists items in a section. Only spaces can be section items. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections` - `https://www.googleapis.com/auth/chat.users.sections.readonly`
 
 ```bash
 gws chat users sections items list --params '{"parent": "users/USER_ID/sections/SECTION_ID"}'
@@ -31,7 +31,7 @@ gws chat users sections items list --params '{"parent": "users/USER_ID/sections/
 
 ### `move`  ⚠️ write
 
-Moves an item from one section to another.
+Moves an item from one section to another. For example, if a section contains spaces, this method can be used to move a space to a different section. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
 gws chat users sections items move --params '{"name": "users/USER_ID/sections/SECTION_ID/items/ITEM_ID"}' --json '{…}'

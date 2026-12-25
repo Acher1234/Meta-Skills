@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces.messages](../spaces.messages.md) �
 
 ### `create`  ⚠️ write
 
-Creates a message in a Google Chat space.
+Creates a message in a Google Chat space. For an example, see Send a message.
 
 ```bash
 gws chat spaces messages create --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'

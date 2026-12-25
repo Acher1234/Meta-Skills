@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a student group member for a student group.
+Creates a student group member for a student group. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create the student group or member for access errors. * `NOT_FOUND` if the student group does not exist or the user does not have access to the student group. * `ALREADY_EXISTS` if the student group member already exists.
 
 ```bash
 gws classroom courses studentGroups studentGroupMembers create --params '{"courseId": "COURSE_ID", "studentGroupId": "STUDENT_GROUP_ID"}' --json '{…}'
@@ -30,7 +30,7 @@ gws classroom courses studentGroups studentGroupMembers create --params '{"cours
 
 ### `delete`  ⚠️ write
 
-Deletes a student group member.
+Deletes a student group member. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested student group member or for access errors. * `NOT_FOUND` if the student group member does not exist or the user does not have access to the student group.
 
 ```bash
 gws classroom courses studentGroups studentGroupMembers delete --params '{"courseId": "COURSE_ID", "studentGroupId": "STUDENT_GROUP_ID", "userId": "USER_ID"}'
@@ -48,7 +48,7 @@ gws classroom courses studentGroups studentGroupMembers delete --params '{"cours
 
 ### `list`
 
-Returns a list of students in a group.
+Returns a list of students in a group. This method returns the following error codes: * `NOT_FOUND` if the course or student group does not exist.
 
 ```bash
 gws classroom courses studentGroups studentGroupMembers list --params '{"courseId": "COURSE_ID", "studentGroupId": "STUDENT_GROUP_ID"}'

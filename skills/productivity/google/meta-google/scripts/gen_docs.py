@@ -52,13 +52,13 @@ def singular(name: str) -> str:
     return re.sub(r"ies$", "y", name) if name.endswith("ies") else re.sub(r"s$", "", name)
 
 
-def clean(text: str, limit: int = 220) -> str:
-    """First sentence(s) of a Discovery description (past 25 chars, within limit), never cut mid-sentence."""
+def clean(text: str, limit: int = 220, enough: int = 25) -> str:
+    """Whole sentences of a Discovery description until past `enough` chars, within limit."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text or "")
     text = re.sub(r"\s+", " ", text).strip().replace("|", "\\|")
     out = ""
     for sentence in re.findall(r".+?(?:[.!?](?=\s|$)|$)", text):
-        if len(out) > 25 or len(out) + len(sentence) > limit:
+        if len(out) > enough or len(out) + len(sentence) > limit:
             break
         out += sentence
     if out.strip():
@@ -133,7 +133,7 @@ def method_block(alias: str, path: list[str], name: str, method: dict, schemas: 
     if method.get("supportsMediaUpload"):
         cmd += " [--upload FILE]"
     lines = [f"### `{name}`" + ("  ⚠️ write" if is_write(name, method) else ""), "",
-             clean(method.get("description", ""), 400), "", "```bash", cmd, "```", "",
+             clean(method.get("description", ""), 400, 400), "", "```bash", cmd, "```", "",
              f"- HTTP: `{method.get('httpMethod')} {method.get('flatPath') or method.get('path')}`"]
     if body_ref:
         lines.append(f"- Body `--json`: `{body_ref}` — {schema_fields(schemas, body_ref)}")

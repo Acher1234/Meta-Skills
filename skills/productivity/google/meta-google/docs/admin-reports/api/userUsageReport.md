@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Retrieves a report which is a collection of properties and statistics for a set of users with the account.
+Retrieves a report which is a collection of properties and statistics for a set of users with the account. For more information, see the User Usage Report guide. For more information about the user report's parameters, see the Users Usage parameters reference guides.
 
 ```bash
 gws admin-reports userUsageReport get --params '{"userKey": "USER_KEY", "date": "(\\d){4}-(\\d){2}-(\\d){2}"}'

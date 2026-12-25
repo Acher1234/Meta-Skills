@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `updateContact`  ⚠️ write
 
-Update contact data for an existing contact person.
+Update contact data for an existing contact person. Any non-contact data will not be modified. Any non-contact data in the person to update will be ignored. All fields specified in the `update_mask` will be replaced. The server returns a 400 error if `person.metadata.sources` is not specified for the contact to be updated or if there is no contact source.
 
 ```bash
 gws people people updateContact --params '{"resourceName": "people/PEOPLE_ID"}' --json '{…}'

@@ -33,7 +33,7 @@ gws people contactGroups batchGet
 
 ### `create`  ⚠️ write
 
-Create a new contact group owned by the authenticated user.
+Create a new contact group owned by the authenticated user. Created contact group names must be unique to the users contact groups. Attempting to create a group with a duplicate name will return a HTTP 409 error. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
 gws people contactGroups create --json '{…}'
@@ -46,7 +46,7 @@ gws people contactGroups create --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Delete an existing contact group owned by the authenticated user by specifying a contact group resource name.
+Delete an existing contact group owned by the authenticated user by specifying a contact group resource name. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
 gws people contactGroups delete --params '{"resourceName": "contactGroups/CONTACT_GROUP_ID"}'
@@ -81,7 +81,7 @@ gws people contactGroups get --params '{"resourceName": "contactGroups/CONTACT_G
 
 ### `list`
 
-List all contact groups owned by the authenticated user.
+List all contact groups owned by the authenticated user. Members of the contact groups are not populated.
 
 ```bash
 gws people contactGroups list
@@ -101,7 +101,7 @@ gws people contactGroups list
 
 ### `update`  ⚠️ write
 
-Update the name of an existing contact group owned by the authenticated user.
+Update the name of an existing contact group owned by the authenticated user. Updated contact group names must be unique to the users contact groups. Attempting to create a group with a duplicate name will return a HTTP 409 error. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
 gws people contactGroups update --params '{"resourceName": "contactGroups/CONTACT_GROUP_ID"}' --json '{…}'

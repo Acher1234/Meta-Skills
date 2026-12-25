@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates an alias for a course.
+Creates an alias for a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create the alias or for access errors. * `NOT_FOUND` if the course does not exist. * `ALREADY_EXISTS` if the alias already exists.
 
 ```bash
 gws classroom courses aliases create --params '{"courseId": "COURSE_ID"}' --json '{…}'
@@ -29,7 +29,7 @@ gws classroom courses aliases create --params '{"courseId": "COURSE_ID"}' --json
 
 ### `delete`  ⚠️ write
 
-Deletes an alias of a course.
+Deletes an alias of a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to remove the alias or for access errors. * `NOT_FOUND` if the alias does not exist.
 
 ```bash
 gws classroom courses aliases delete --params '{"courseId": "COURSE_ID", "alias": "ALIAS"}'
@@ -46,7 +46,7 @@ gws classroom courses aliases delete --params '{"courseId": "COURSE_ID", "alias"
 
 ### `list`
 
-Returns a list of aliases for a course.
+Returns a list of aliases for a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the course or for access errors. * `NOT_FOUND` if the course does not exist.
 
 ```bash
 gws classroom courses aliases list --params '{"courseId": "COURSE_ID"}'

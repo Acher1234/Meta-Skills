@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `findDirectMessage`
 
-Returns the existing direct message with the specified user.
+Returns the existing direct message with the specified user. If no direct message space is found, returns a `404 NOT_FOUND` error. For an example, see Find a direct message. With app authentication, returns the direct message space between the specified user and the calling Chat app. With user authentication, returns the direct message space between the specified user and the authenticated user.
 
 ```bash
 gws chat spaces findDirectMessage

@@ -28,7 +28,7 @@ gws gmail users getProfile --params '{"userId": "me"}'
 
 ### `stop`  ⚠️ write
 
-Turn off push notification delivery for the given user mailbox.
+Turn off push notification delivery for the given user mailbox. For more information, see Configure push notifications in Gmail API.
 
 ```bash
 gws gmail users stop --params '{"userId": "me"}'
@@ -43,7 +43,7 @@ gws gmail users stop --params '{"userId": "me"}'
 
 ### `watch`  ⚠️ write
 
-Set up or update a push notification watch on the given user mailbox.
+Set up or update a push notification watch on the given user mailbox. For more information, see Configure push notifications in Gmail API.
 
 ```bash
 gws gmail users watch --params '{"userId": "me"}' --json '{…}'

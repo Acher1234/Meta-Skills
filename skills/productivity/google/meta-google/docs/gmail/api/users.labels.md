@@ -32,7 +32,7 @@ gws gmail users labels create --params '{"userId": "me"}' --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to.
+Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to. For more information, see Manage labels.
 
 ```bash
 gws gmail users labels delete --params '{"userId": "me", "id": "LABEL_ID"}'
@@ -65,7 +65,7 @@ gws gmail users labels get --params '{"userId": "me", "id": "LABEL_ID"}'
 
 ### `list`
 
-Lists all labels in the user's mailbox.
+Lists all labels in the user's mailbox. For more information, see Manage labels.
 
 ```bash
 gws gmail users labels list --params '{"userId": "me"}'
@@ -81,7 +81,7 @@ gws gmail users labels list --params '{"userId": "me"}'
 
 ### `patch`  ⚠️ write
 
-Patch the specified label.
+Patch the specified label. For more information, see Manage labels.
 
 ```bash
 gws gmail users labels patch --params '{"userId": "me", "id": "LABEL_ID"}' --json '{…}'
@@ -99,7 +99,7 @@ gws gmail users labels patch --params '{"userId": "me", "id": "LABEL_ID"}' --jso
 
 ### `update`  ⚠️ write
 
-Updates the specified label.
+Updates the specified label. For more information, see Manage labels.
 
 ```bash
 gws gmail users labels update --params '{"userId": "me", "id": "LABEL_ID"}' --json '{…}'

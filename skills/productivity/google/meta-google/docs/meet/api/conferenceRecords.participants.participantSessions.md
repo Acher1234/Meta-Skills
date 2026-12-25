@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets a participant session by participant session ID.
+Gets a participant session by participant session ID. For more information, see Work with participants.
 
 ```bash
 gws meet conferenceRecords participants participantSessions get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID/participants/PARTICIPANT_ID/participantSessions/PARTICIPANT_SESSION_ID"}'
@@ -27,7 +27,7 @@ gws meet conferenceRecords participants participantSessions get --params '{"name
 
 ### `list`
 
-Lists the participant sessions of a participant in a conference record.
+Lists the participant sessions of a participant in a conference record. By default, ordered by join time and in descending order. This API supports `fields` as standard parameters like every other API. However, when the `fields` request parameter is omitted this API defaults to `'participantsessions/*, next_page_token'`. For more information, see Work with participants.
 
 ```bash
 gws meet conferenceRecords participants participantSessions list --params '{"parent": "conferenceRecords/CONFERENCE_RECORD_ID/participants/PARTICIPANT_ID"}'

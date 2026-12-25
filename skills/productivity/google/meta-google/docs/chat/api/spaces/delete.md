@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `delete`  ⚠️ write
 
-Deletes a named space. Always performs a cascading delete, which means that the space's child resources—like messages posted in the space and memberships in the space—are also deleted.
+Deletes a named space. Always performs a cascading delete, which means that the space's child resources—like messages posted in the space and memberships in the space—are also deleted. For an example, see Delete a space.
 
 ```bash
 gws chat spaces delete --params '{"name": "spaces/SPACE_ID"}'

@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Returns an event from a Google Chat space.
+Returns an event from a Google Chat space. The event payload contains the most recent version of the resource that changed. For example, if you request an event about a new message but the message was later updated, the server returns the updated `Message` resource in the event payload.
 
 ```bash
 gws chat spaces spaceEvents get --params '{"name": "spaces/SPACE_ID/spaceEvents/SPACE_EVENT_ID"}'
@@ -27,7 +27,7 @@ gws chat spaces spaceEvents get --params '{"name": "spaces/SPACE_ID/spaceEvents/
 
 ### `list`
 
-Lists events from a Google Chat space.
+Lists events from a Google Chat space. For each event, the payload contains the most recent version of the Chat resource. For example, if you list events about new space members, the server returns `Membership` resources that contain the latest membership details. If new members were removed during the requested period, the event payload contains an empty `Membership` resource.
 
 ```bash
 gws chat spaces spaceEvents list --params '{"parent": "spaces/SPACE_ID"}'

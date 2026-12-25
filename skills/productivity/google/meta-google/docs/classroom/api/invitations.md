@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `accept`  ⚠️ write
 
-Accepts an invitation, removing it and adding the invited user to the teachers or students (as appropriate) of the specified course.
+Accepts an invitation, removing it and adding the invited user to the teachers or students (as appropriate) of the specified course. Only the invited user may accept an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to accept the requested invitation or for access errors.
 
 ```bash
 gws classroom invitations accept --params '{"id": "INVITATION_ID"}'
@@ -30,7 +30,7 @@ gws classroom invitations accept --params '{"id": "INVITATION_ID"}'
 
 ### `create`  ⚠️ write
 
-Creates an invitation. Only one invitation for a user and course may exist at a time.
+Creates an invitation. Only one invitation for a user and course may exist at a time. Delete and re-create an invitation to make changes. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create invitations for this course or for access errors. * `NOT_FOUND` if the course or the user does not exist.
 
 ```bash
 gws classroom invitations create --json '{…}'
@@ -43,7 +43,7 @@ gws classroom invitations create --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Deletes an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested invitation or for access errors.
+Deletes an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete the requested invitation or for access errors. * `NOT_FOUND` if no invitation exists with the requested ID.
 
 ```bash
 gws classroom invitations delete --params '{"id": "INVITATION_ID"}'
@@ -59,7 +59,7 @@ gws classroom invitations delete --params '{"id": "INVITATION_ID"}'
 
 ### `get`
 
-Returns an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view the requested invitation or for access errors.
+Returns an invitation. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view the requested invitation or for access errors. * `NOT_FOUND` if no invitation exists with the requested ID.
 
 ```bash
 gws classroom invitations get --params '{"id": "INVITATION_ID"}'
@@ -75,7 +75,7 @@ gws classroom invitations get --params '{"id": "INVITATION_ID"}'
 
 ### `list`
 
-Returns a list of invitations that the requesting user is permitted to view, restricted to those that match the list request.
+Returns a list of invitations that the requesting user is permitted to view, restricted to those that match the list request. *Note:* At least one of `user_id` or `course_id` must be supplied. Both fields can be supplied. This method returns the following error codes: * `PERMISSION_DENIED` for access errors.
 
 ```bash
 gws classroom invitations list

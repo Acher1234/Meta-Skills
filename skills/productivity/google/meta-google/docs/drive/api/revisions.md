@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `delete`  ⚠️ write
 
-Permanently deletes a file version.
+Permanently deletes a file version. You can only delete revisions for files with binary content in Google Drive, like images or videos. Revisions for other files, like Google Docs or Sheets, and the last remaining file version can't be deleted. For more information, see Manage file revisions.
 
 ```bash
 gws drive revisions delete --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}'
@@ -29,7 +29,7 @@ gws drive revisions delete --params '{"fileId": "FILE_ID", "revisionId": "REVISI
 
 ### `get`
 
-Gets a revision's metadata or content by ID.
+Gets a revision's metadata or content by ID. For more information, see Manage file revisions.
 
 ```bash
 gws drive revisions get --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}'
@@ -48,7 +48,7 @@ gws drive revisions get --params '{"fileId": "FILE_ID", "revisionId": "REVISION_
 
 ### `list`
 
-Lists a file's revisions. For more information, see Manage file revisions.
+Lists a file's revisions. For more information, see Manage file revisions. **Important:** The list of revisions returned by this method might be incomplete for files with a large revision history, including frequently edited Google Docs, Sheets, and Slides. Older revisions might be omitted from the response, meaning the first revision returned may not be the oldest existing revision.
 
 ```bash
 gws drive revisions list --params '{"fileId": "FILE_ID"}'
@@ -67,7 +67,7 @@ gws drive revisions list --params '{"fileId": "FILE_ID"}'
 
 ### `update`  ⚠️ write
 
-Updates a revision with patch semantics.
+Updates a revision with patch semantics. For more information, see Manage file revisions.
 
 ```bash
 gws drive revisions update --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}' --json '{…}'

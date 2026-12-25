@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `list`
 
-Retrieves a list of activities for a specific customer's account and application such as the Admin console application or the Google Drive application.
+Retrieves a list of activities for a specific customer's account and application such as the Admin console application or the Google Drive application. For more information, see the guides for administrator and Google Drive activity reports. For more information about the activity report's parameters, see the activity parameters reference guides.
 
 ```bash
 gws admin-reports activities list --params '{"userKey": "USER_KEY", "applicationName": "(access_evaluation)|(access_transparency)|(admin)|(admin_data_action)|(assignments)|(calendar)|(chat)|(chrome)|(classroom)|(cloud_search)|(contacts)|(context_aware_access)|(data_studio)|(data_migration)|(directory_sync)|(drive)|(gcp)|(gmail)|(gplus)|(graduation)|(groups)|(groups_enterprise)|(jamboard)|(keep)|(ldap)|(login)|(meet)|(meet_hardware)|(mobile)|(profile)|(rules)|(saml)|(token)|(user_accounts)|(vault)|(gemini_in_workspace_apps)|(tasks)|(takeout)|(voice)|(chrome_sync)|(workspace_studio)|(gemini_notebook)"}'
@@ -46,7 +46,7 @@ gws admin-reports activities list --params '{"userKey": "USER_KEY", "application
 
 ### `watch`  ⚠️ write
 
-Start receiving notifications for account activities.
+Start receiving notifications for account activities. For more information, see Receiving Push Notifications.
 
 ```bash
 gws admin-reports activities watch --params '{"userKey": "USER_KEY", "applicationName": "(access_transparency)|(admin)|(calendar)|(chat)|(chrome)|(classroom)|(context_aware_access)|(data_studio)|(drive)|(gcp)|(gplus)|(groups)|(groups_enterprise)|(jamboard)|(keep)|(login)|(meet)|(mobile)|(rules)|(saml)|(token)|(user_accounts)"}' --json '{…}'

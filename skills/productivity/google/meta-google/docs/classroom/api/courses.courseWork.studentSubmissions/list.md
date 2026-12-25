@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork.studentSubmission
 
 ### `list`
 
-Returns a list of student submissions that the requester is permitted to view, factoring in the OAuth scopes of the request.
+Returns a list of student submissions that the requester is permitted to view, factoring in the OAuth scopes of the request. A hyphen (`-`) may be specified as the `course_work_id` to include student submissions for multiple course work items. Course students may only view their own work. Course teachers and domain administrators may view all student submissions.
 
 ```bash
 gws classroom courses courseWork studentSubmissions list --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID"}'

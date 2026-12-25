@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `batchClearByDataFilter`  ⚠️ write
 
-Clears one or more ranges of values from a spreadsheet.
+Clears one or more ranges of values from a spreadsheet. For more information, see Read, write, and search metadata. The caller must specify the spreadsheet ID and one or more DataFilters. Ranges matching any of the specified data filters will be cleared. Only values are cleared -- all other properties of the cell (such as formatting, data validation, etc.) are kept.
 
 ```bash
 gws sheets spreadsheets values batchClearByDataFilter --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'

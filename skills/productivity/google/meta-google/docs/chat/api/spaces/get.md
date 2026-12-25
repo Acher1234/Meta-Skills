@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `get`
 
-Returns details about a space.
+Returns details about a space. For an example, see Get details about a space.
 
 ```bash
 gws chat spaces get --params '{"name": "spaces/SPACE_ID"}'

@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets the space notification setting.
+Gets the space notification setting. For an example, see Get the caller's space notification setting. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.spacesettings`
 
 ```bash
 gws chat users spaces spaceNotificationSetting get --params '{"name": "users/USER_ID/spaces/SPACE_ID/spaceNotificationSetting"}'
@@ -27,7 +27,7 @@ gws chat users spaces spaceNotificationSetting get --params '{"name": "users/USE
 
 ### `patch`  ⚠️ write
 
-Updates the space notification setting.
+Updates the space notification setting. For an example, see Update the caller's space notification setting. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.spacesettings`
 
 ```bash
 gws chat users spaces spaceNotificationSetting patch --params '{"name": "users/USER_ID/spaces/SPACE_ID/spaceNotificationSetting"}' --json '{…}'

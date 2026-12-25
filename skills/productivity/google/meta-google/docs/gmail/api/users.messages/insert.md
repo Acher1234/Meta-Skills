@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `insert`  ⚠️ write
 
-Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classification.
+Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classification. Does not send a message. For more information, see Create and send email messages.
 
 ```bash
 gws gmail users messages insert --params '{"userId": "me"}' --json '{…}' [--upload FILE]

@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets a transcript by transcript ID.
+Gets a transcript by transcript ID. For more information, see Work with artifacts.
 
 ```bash
 gws meet conferenceRecords transcripts get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID/transcripts/TRANSCRIPT_ID"}'
@@ -27,7 +27,7 @@ gws meet conferenceRecords transcripts get --params '{"name": "conferenceRecords
 
 ### `list`
 
-Lists the set of transcripts from the conference record.
+Lists the set of transcripts from the conference record. By default, ordered by start time and in ascending order. For more information, see Work with artifacts.
 
 ```bash
 gws meet conferenceRecords transcripts list --params '{"parent": "conferenceRecords/CONFERENCE_RECORD_ID"}'

@@ -29,7 +29,7 @@ gws people otherContacts copyOtherContactToMyContactsGroup --params '{"resourceN
 
 ### `list`
 
-List all "Other contacts", that is contacts that are not in a contact group.
+List all "Other contacts", that is contacts that are not in a contact group. "Other contacts" are typically auto created contacts from interactions. Sync tokens expire 7 days after the full sync. A request with an expired sync token will get an error with an google.rpc.ErrorInfo with reason "EXPIRED_SYNC_TOKEN".
 
 ```bash
 gws people otherContacts list
@@ -51,7 +51,7 @@ gws people otherContacts list
 
 ### `search`
 
-Provides a list of contacts in the authenticated user's other contacts that matches the search query.
+Provides a list of contacts in the authenticated user's other contacts that matches the search query. The query matches on a contact's `names`, `emailAddresses`, and `phoneNumbers` fields that are from the OTHER_CONTACT source. **IMPORTANT**: Before searching, clients should send a warmup request with an empty query to update the cache.
 
 ```bash
 gws people otherContacts search

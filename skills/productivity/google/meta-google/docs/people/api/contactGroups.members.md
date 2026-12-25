@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `modify`  ⚠️ write
 
-Modify the members of a contact group owned by the authenticated user.
+Modify the members of a contact group owned by the authenticated user. The only system contact groups that can have members added are `contactGroups/myContacts` and `contactGroups/starred`. Other system contact groups are deprecated and can only have contacts removed.
 
 ```bash
 gws people contactGroups members modify --params '{"resourceName": "contactGroups/CONTACT_GROUP_ID"}' --json '{…}'

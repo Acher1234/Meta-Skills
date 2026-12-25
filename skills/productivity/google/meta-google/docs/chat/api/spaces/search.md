@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `search`
 
-Returns a list of spaces in a Google Workspace organization.
+Returns a list of spaces in a Google Workspace organization. For an example, see Search for and manage spaces. When `use_admin_access` is set to `false`, the results are limited to spaces where the calling user is a joined member. To search with administrator privileges, set `use_admin_access` to `true`.
 
 ```bash
 gws chat spaces search

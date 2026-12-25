@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork](../courses.cours
 
 ### `list`
 
-Returns a list of course work that the requester is permitted to view.
+Returns a list of course work that the requester is permitted to view. Course students may only view `PUBLISHED` course work. Course teachers and domain administrators may view all course work. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course or for access errors.
 
 ```bash
 gws classroom courses courseWork list --params '{"courseId": "COURSE_ID"}'

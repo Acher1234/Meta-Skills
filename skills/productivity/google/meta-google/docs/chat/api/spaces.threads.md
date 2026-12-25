@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets details about a thread in a 1:1 App DM space.
+Gets details about a thread in a 1:1 App DM space. Supports the following types of authentication: - App authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
 
 ```bash
 gws chat spaces threads get --params '{"name": "spaces/SPACE_ID/threads/THREAD_ID"}'
@@ -28,7 +28,7 @@ gws chat spaces threads get --params '{"name": "spaces/SPACE_ID/threads/THREAD_I
 
 ### `list`
 
-Lists threads in a 1:1 App DM space.
+Lists threads in a 1:1 App DM space. Supports the following types of authentication: - App authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
 
 ```bash
 gws chat spaces threads list --params '{"parent": "spaces/SPACE_ID"}'
@@ -47,7 +47,7 @@ gws chat spaces threads list --params '{"parent": "spaces/SPACE_ID"}'
 
 ### `patch`  ⚠️ write
 
-Updates a thread in a 1:1 App DM space.
+Updates a thread in a 1:1 App DM space. Supports the following types of authentication: - App authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
 
 ```bash
 gws chat spaces threads patch --params '{"name": "spaces/SPACE_ID/threads/THREAD_ID"}' --json '{…}'

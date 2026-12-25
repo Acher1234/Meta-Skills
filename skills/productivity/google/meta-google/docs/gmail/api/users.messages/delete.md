@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `delete`  ⚠️ write
 
-Immediately and permanently deletes the specified message.
+Immediately and permanently deletes the specified message. This operation cannot be undone. Prefer `messages.trash` instead.
 
 ```bash
 gws gmail users messages delete --params '{"userId": "me", "id": "MESSAGE_ID"}'

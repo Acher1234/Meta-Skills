@@ -4,7 +4,7 @@ Google Calendar API `v3`. Resource index: [events](../events.md) · syntax and f
 
 ### `move`  ⚠️ write
 
-Moves an event to another calendar, i.e.
+Moves an event to another calendar, i.e. changes an event's organizer. Note that only default events can be moved; birthday, focusTime, fromGmail, outOfOffice and workingLocation events cannot be moved.
 
 ```bash
 gws calendar events move --params '{"calendarId": "primary", "eventId": "EVENT_ID", "destination": "DESTINATION"}'

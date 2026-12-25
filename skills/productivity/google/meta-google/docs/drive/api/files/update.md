@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `update`  ⚠️ write
 
-Updates a file's metadata, content, or both.
+Updates a file's metadata, content, or both. When calling this method, only populate fields in the request that you want to modify. When updating fields, some fields might be changed automatically, such as `modifiedDate`. This method supports patch semantics.
 
 ```bash
 gws drive files update --params '{"fileId": "FILE_ID"}' --json '{…}' [--upload FILE]

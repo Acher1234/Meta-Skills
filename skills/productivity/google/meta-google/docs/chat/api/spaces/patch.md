@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `patch`  ⚠️ write
 
-Updates a space. For an example, see Update a space.
+Updates a space. For an example, see Update a space. If you're updating the `displayName` field and receive the error message `ALREADY_EXISTS`, try a different display name.. An existing space within the Google Workspace organization might already use this display name.
 
 ```bash
 gws chat spaces patch --params '{"name": "spaces/SPACE_ID"}' --json '{…}'

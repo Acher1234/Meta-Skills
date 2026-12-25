@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.settings](../users.settings.md) · syntax
 
 ### `getVacation`
 
-Gets vacation responder settings.
+Gets vacation responder settings. For more information, see Manage vacation settings with the Gmail API.
 
 ```bash
 gws gmail users settings getVacation --params '{"userId": "me"}'

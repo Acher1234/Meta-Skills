@@ -30,7 +30,7 @@ gws forms forms batchUpdate --params '{"formId": "FORM_ID"}' --json '{…}'
 
 ### `create`  ⚠️ write
 
-Create a new form using the title given in the provided form message in the request.
+Create a new form using the title given in the provided form message in the request. *Important:* Only the form.info.title and form.info.document_title fields are copied to the new form. All other fields including the form description, items and settings are disallowed.
 
 ```bash
 gws forms forms create --json '{…}'
@@ -63,7 +63,7 @@ gws forms forms get --params '{"formId": "FORM_ID"}'
 
 ### `setPublishSettings`  ⚠️ write
 
-Updates the publish settings of a form.
+Updates the publish settings of a form. Legacy forms aren't supported because they don't have the `publish_settings` field.
 
 ```bash
 gws forms forms setPublishSettings --params '{"formId": "FORM_ID"}' --json '{…}'

@@ -16,7 +16,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `clear`  ⚠️ write
 
-Clears a primary calendar.
+Clears a primary calendar. This operation deletes all events associated with the primary calendar of an account.
 
 ```bash
 gws calendar calendars clear --params '{"calendarId": "primary"}'
@@ -31,7 +31,7 @@ gws calendar calendars clear --params '{"calendarId": "primary"}'
 
 ### `delete`  ⚠️ write
 
-Deletes a secondary calendar.
+Deletes a secondary calendar. Use calendars.clear for clearing all events on primary calendars.
 
 ```bash
 gws calendar calendars delete --params '{"calendarId": "primary"}'
@@ -62,7 +62,7 @@ gws calendar calendars get --params '{"calendarId": "primary"}'
 
 ### `insert`  ⚠️ write
 
-Creates a secondary calendar.
+Creates a secondary calendar. The authenticated user for the request is made the data owner of the new calendar. Note: We recommend to authenticate as the intended data owner of the calendar. You can use domain-wide delegation of authority to allow applications to act on behalf of a specific user. Don't use a service account for authentication.
 
 ```bash
 gws calendar calendars insert --json '{…}'
@@ -75,7 +75,7 @@ gws calendar calendars insert --json '{…}'
 
 ### `patch`  ⚠️ write
 
-Updates metadata for a calendar.
+Updates metadata for a calendar. This method supports patch semantics.
 
 ```bash
 gws calendar calendars patch --params '{"calendarId": "primary"}' --json '{…}'
@@ -92,7 +92,7 @@ gws calendar calendars patch --params '{"calendarId": "primary"}' --json '{…}'
 
 ### `transferOwnership`  ⚠️ write
 
-Transfers a secondary calendar between users within a Google Workspace organization.
+Transfers a secondary calendar between users within a Google Workspace organization. Requires user authentication with Manage Calendars administrator privilege, and one of the following authorization scopes: - https://www.googleapis.com/auth/calendar - https://www.googleapis.com/auth/calendar.calendars In the request, set useAdminAccess to true.
 
 ```bash
 gws calendar calendars transferOwnership --params '{"calendarId": "primary", "newDataOwner": "NEW_DATA_OWNER", "useAdminAccess": true}'

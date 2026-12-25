@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `listLabels`
 
-Lists the labels on a file.
+Lists the labels on a file. For more information, see List labels on a file.
 
 ```bash
 gws drive files listLabels --params '{"fileId": "FILE_ID"}'

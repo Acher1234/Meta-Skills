@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `list`
 
-Lists the messages in the user's mailbox.
+Lists the messages in the user's mailbox. For more information, see List Gmail messages.
 
 ```bash
 gws gmail users messages list --params '{"userId": "me"}'

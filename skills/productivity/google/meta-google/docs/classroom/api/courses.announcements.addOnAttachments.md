@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates an add-on attachment under a post.
+Creates an add-on attachment under a post. Requires the add-on to have permission to create new attachments on the post. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses announcements addOnAttachments create --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID"}' --json '{…}'
@@ -34,7 +34,7 @@ gws classroom courses announcements addOnAttachments create --params '{"courseId
 
 ### `delete`  ⚠️ write
 
-Deletes an add-on attachment.
+Deletes an add-on attachment. Requires the add-on to have been the original creator of the attachment. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses announcements addOnAttachments delete --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID", "attachmentId": "ATTACHMENT_ID"}'
@@ -53,7 +53,7 @@ gws classroom courses announcements addOnAttachments delete --params '{"courseId
 
 ### `get`
 
-Returns an add-on attachment.
+Returns an add-on attachment. Requires the add-on requesting the attachment to be the original creator of the attachment. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses announcements addOnAttachments get --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID", "attachmentId": "ATTACHMENT_ID"}'
@@ -72,7 +72,7 @@ gws classroom courses announcements addOnAttachments get --params '{"courseId": 
 
 ### `list`
 
-Returns all attachments created by an add-on under the post.
+Returns all attachments created by an add-on under the post. Requires the add-on to have active attachments on the post or have permission to create new attachments on the post. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses announcements addOnAttachments list --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID"}'
@@ -93,7 +93,7 @@ gws classroom courses announcements addOnAttachments list --params '{"courseId":
 
 ### `patch`  ⚠️ write
 
-Updates an add-on attachment.
+Updates an add-on attachment. Requires the add-on to have been the original creator of the attachment. This method returns the following error codes: * `PERMISSION_DENIED` for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if one of the identified resources does not exist.
 
 ```bash
 gws classroom courses announcements addOnAttachments patch --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID", "attachmentId": "ATTACHMENT_ID"}' --json '{…}'

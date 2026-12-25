@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a membership for the calling Chat app, a user, or a Google Group.
+Creates a membership for the calling Chat app, a user, or a Google Group. Creating memberships for other Chat apps isn't supported. When creating a membership, if the specified member has their auto-accept policy turned off, then they're invited, and must accept the space invitation before joining. Otherwise, creating a membership adds the member directly to the specified space.
 
 ```bash
 gws chat spaces members create --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'
@@ -49,7 +49,7 @@ gws chat spaces members delete --params '{"name": "spaces/SPACE_ID/members/MEMBE
 
 ### `get`
 
-Returns details about a membership.
+Returns details about a membership. For an example, see Get details about a user's or Google Chat app's membership.
 
 ```bash
 gws chat spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
@@ -66,7 +66,7 @@ gws chat spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_I
 
 ### `list`
 
-Lists memberships in a space.
+Lists memberships in a space. For an example, see List users and Google Chat apps in a space. Listing memberships with app authentication lists memberships in spaces that the Chat app has access to, but excludes Chat app memberships, including its own. Listing memberships with User authentication lists memberships in spaces that the authenticated user has access to.
 
 ```bash
 gws chat spaces members list --params '{"parent": "spaces/SPACE_ID"}'

@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a reply to a comment.
+Creates a reply to a comment. For more information, see Manage comments and replies.
 
 ```bash
 gws drive replies create --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}' --json '{…}'
@@ -68,7 +68,7 @@ gws drive replies get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID",
 
 ### `list`
 
-Lists a comment's replies.
+Lists a comment's replies. For more information, see Manage comments and replies.
 
 ```bash
 gws drive replies list --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}'
@@ -89,7 +89,7 @@ gws drive replies list --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"
 
 ### `update`  ⚠️ write
 
-Updates a reply with patch semantics.
+Updates a reply with patch semantics. For more information, see Manage comments and replies.
 
 ```bash
 gws drive replies update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID", "replyId": "REPLY_ID"}' --json '{…}'

@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `list`
 
-Lists the history of all changes to the given mailbox.
+Lists the history of all changes to the given mailbox. History results are returned in chronological order (increasing `historyId`). For more information, see Synchronize clients with Gmail.
 
 ```bash
 gws gmail users history list --params '{"userId": "me"}'

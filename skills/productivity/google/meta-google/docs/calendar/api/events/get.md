@@ -4,7 +4,7 @@ Google Calendar API `v3`. Resource index: [events](../events.md) · syntax and f
 
 ### `get`
 
-Returns an event based on its Google Calendar ID.
+Returns an event based on its Google Calendar ID. To retrieve an event using its iCalendar ID, call the events.list method using the iCalUID parameter.
 
 ```bash
 gws calendar events get --params '{"calendarId": "primary", "eventId": "EVENT_ID"}'

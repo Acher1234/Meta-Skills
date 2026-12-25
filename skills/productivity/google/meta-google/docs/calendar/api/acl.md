@@ -88,7 +88,7 @@ gws calendar acl list --params '{"calendarId": "primary"}'
 
 ### `patch`  ⚠️ write
 
-Updates an access control rule.
+Updates an access control rule. This method supports patch semantics.
 
 ```bash
 gws calendar acl patch --params '{"calendarId": "primary", "ruleId": "RULE_ID"}' --json '{…}'

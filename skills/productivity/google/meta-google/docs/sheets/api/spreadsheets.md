@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `batchUpdate`  ⚠️ write
 
-Applies one or more updates to the spreadsheet.
+Applies one or more updates to the spreadsheet. Each request is validated before being applied. If any request is not valid then the entire request will fail and nothing will be applied. Some requests have replies to give you some information about how they are applied. The replies will mirror the requests.
 
 ```bash
 gws sheets spreadsheets batchUpdate --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'
@@ -43,7 +43,7 @@ gws sheets spreadsheets create --json '{…}'
 
 ### `get`
 
-Returns the spreadsheet at the given ID.
+Returns the spreadsheet at the given ID. The caller must specify the spreadsheet ID. By default, data within grids is not returned. You can include grid data in one of 2 ways: * Specify a field mask listing your desired fields using the `fields` URL parameter in HTTP * Set the includeGridData URL parameter to true.
 
 ```bash
 gws sheets spreadsheets get --params '{"spreadsheetId": "SPREADSHEET_ID"}'
@@ -63,7 +63,7 @@ gws sheets spreadsheets get --params '{"spreadsheetId": "SPREADSHEET_ID"}'
 
 ### `getByDataFilter`  ⚠️ write
 
-Returns the spreadsheet at the given ID.
+Returns the spreadsheet at the given ID. The caller must specify the spreadsheet ID. For more information, see Read, write, and search metadata. This method differs from GetSpreadsheet in that it allows selecting which subsets of spreadsheet data to return by specifying a dataFilters parameter. Multiple DataFilters can be specified.
 
 ```bash
 gws sheets spreadsheets getByDataFilter --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'

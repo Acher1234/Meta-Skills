@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `get`
 
-Provides information about a person by specifying a resource name.
+Provides information about a person by specifying a resource name. Use `people/me` to indicate the authenticated user. The request returns a 400 error if 'personFields' is not specified.
 
 ```bash
 gws people people get --params '{"resourceName": "people/PEOPLE_ID"}'

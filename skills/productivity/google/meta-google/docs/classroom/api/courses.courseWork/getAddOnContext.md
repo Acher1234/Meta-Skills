@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork](../courses.cours
 
 ### `getAddOnContext`
 
-Gets metadata for Classroom add-ons in the context of a specific post.
+Gets metadata for Classroom add-ons in the context of a specific post. To maintain the integrity of its own data and permissions model, an add-on should call this to validate query parameters and the requesting user's role whenever the add-on is opened in an iframe. This method returns the following error codes: * `PERMISSION_DENIED` for access errors.
 
 ```bash
 gws classroom courses courseWork getAddOnContext --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID"}'

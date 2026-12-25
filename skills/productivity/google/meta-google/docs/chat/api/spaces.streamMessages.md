@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `appendStreamMessageContent`  ⚠️ write
 
-Appends content chunks to an existing stream message in a Google Chat space.
+Appends content chunks to an existing stream message in a Google Chat space. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces streamMessages appendStreamMessageContent --params '{"name": "spaces/SPACE_ID/streamMessages/STREAM_MESSAGE_ID"}' --json '{…}'
@@ -31,7 +31,7 @@ gws chat spaces streamMessages appendStreamMessageContent --params '{"name": "sp
 
 ### `commit`  ⚠️ write
 
-Commits an active stream message into a finalized message in a Google Chat space.
+Commits an active stream message into a finalized message in a Google Chat space. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces streamMessages commit --params '{"name": "spaces/SPACE_ID/streamMessages/STREAM_MESSAGE_ID"}' --json '{…}'
@@ -48,7 +48,7 @@ gws chat spaces streamMessages commit --params '{"name": "spaces/SPACE_ID/stream
 
 ### `create`  ⚠️ write
 
-Initiates a new stream message in a Google Chat space.
+Initiates a new stream message in a Google Chat space. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces streamMessages create --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'
@@ -65,7 +65,7 @@ gws chat spaces streamMessages create --params '{"parent": "spaces/SPACE_ID"}' -
 
 ### `delete`  ⚠️ write
 
-Deletes an active stream message in a Google Chat space.
+Deletes an active stream message in a Google Chat space. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces streamMessages delete --params '{"name": "spaces/SPACE_ID/streamMessages/STREAM_MESSAGE_ID"}'
@@ -81,7 +81,7 @@ gws chat spaces streamMessages delete --params '{"name": "spaces/SPACE_ID/stream
 
 ### `patch`  ⚠️ write
 
-Updates fields in an active stream message in a Google Chat space.
+Updates fields in an active stream message in a Google Chat space. Requires app authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
 
 ```bash
 gws chat spaces streamMessages patch --params '{"name": "spaces/SPACE_ID/streamMessages/STREAM_MESSAGE_ID"}' --json '{…}'

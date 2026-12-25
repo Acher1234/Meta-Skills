@@ -15,7 +15,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a Google Workspace subscription.
+Creates a Google Workspace subscription. To learn how to use this method, see Create a Google Workspace subscription. For a subscription on a Chat target resource, you can create a subscription as: - A Chat app subscribing to space events where the app is a member by specifying an authorization scope that begins with `chat.app` and getting one-time administrator approval.
 
 ```bash
 gws events subscriptions create --json '{…}'
@@ -32,7 +32,7 @@ gws events subscriptions create --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Deletes a Google Workspace subscription.
+Deletes a Google Workspace subscription. To learn how to use this method, see Delete a Google Workspace subscription.
 
 ```bash
 gws events subscriptions delete --params '{"name": "subscriptions/SUBSCRIPTION_ID"}'
@@ -51,7 +51,7 @@ gws events subscriptions delete --params '{"name": "subscriptions/SUBSCRIPTION_I
 
 ### `get`
 
-Gets details about a Google Workspace subscription.
+Gets details about a Google Workspace subscription. To learn how to use this method, see Get details about a Google Workspace subscription.
 
 ```bash
 gws events subscriptions get --params '{"name": "subscriptions/SUBSCRIPTION_ID"}'
@@ -67,7 +67,7 @@ gws events subscriptions get --params '{"name": "subscriptions/SUBSCRIPTION_ID"}
 
 ### `list`
 
-Lists Google Workspace subscriptions.
+Lists Google Workspace subscriptions. To learn how to use this method, see List Google Workspace subscriptions.
 
 ```bash
 gws events subscriptions list
@@ -86,7 +86,7 @@ gws events subscriptions list
 
 ### `patch`  ⚠️ write
 
-Updates or renews a Google Workspace subscription.
+Updates or renews a Google Workspace subscription. To learn how to use this method, see Update or renew a Google Workspace subscription. For a subscription on a Chat target resource, you can update a subscription as: - A Chat app subscribing to space events where the app is a member by specifying an authorization scope that begins with `chat.app` and getting one-time administrator approval.
 
 ```bash
 gws events subscriptions patch --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{…}'
@@ -105,7 +105,7 @@ gws events subscriptions patch --params '{"name": "subscriptions/SUBSCRIPTION_ID
 
 ### `reactivate`  ⚠️ write
 
-Reactivates a suspended Google Workspace subscription.
+Reactivates a suspended Google Workspace subscription. This method resets your subscription's `State` field to `ACTIVE`. Before you use this method, you must fix the error that suspended the subscription. This method will ignore or reject any subscription that isn't currently in a suspended state. To learn how to use this method, see Reactivate a Google Workspace subscription.
 
 ```bash
 gws events subscriptions reactivate --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{…}'

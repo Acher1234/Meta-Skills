@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces.messages](../spaces.messages.md) �
 
 ### `update`  ⚠️ write
 
-Updates a message. There's a difference between the `patch` and `update` methods.
+Updates a message. There's a difference between the `patch` and `update` methods. The `patch` method uses a `patch` request while the `update` method uses a `put` request. We recommend using the `patch` method. For an example, see Update a message.
 
 ```bash
 gws chat spaces messages update --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID"}' --json '{…}'

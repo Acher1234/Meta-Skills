@@ -29,7 +29,7 @@ gws classroom userProfiles guardians delete --params '{"studentId": "STUDENT_ID"
 
 ### `get`
 
-Returns a specific guardian.
+Returns a specific guardian. This method returns the following error codes: * `PERMISSION_DENIED` if no user that matches the provided `student_id` is visible to the requesting user, if the requesting user is not permitted to view guardian information for the student identified by the `student_id`, if guardians are not enabled for the domain in question, or for other access errors.
 
 ```bash
 gws classroom userProfiles guardians get --params '{"studentId": "STUDENT_ID", "guardianId": "GUARDIAN_ID"}'
@@ -46,7 +46,7 @@ gws classroom userProfiles guardians get --params '{"studentId": "STUDENT_ID", "
 
 ### `list`
 
-Returns a list of guardians that the requesting user is permitted to view, restricted to those that match the request.
+Returns a list of guardians that the requesting user is permitted to view, restricted to those that match the request. To list guardians for any student that the requesting user may view guardians for, use the literal character `-` for the student ID.
 
 ```bash
 gws classroom userProfiles guardians list --params '{"studentId": "STUDENT_ID"}'

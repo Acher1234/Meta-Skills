@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a custom emoji. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization.
+Creates a custom emoji. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization. For more information, see Learn about custom emojis in Google Chat and Manage custom emoji permissions. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.customemojis`
 
 ```bash
 gws chat customEmojis create --json '{…}'
@@ -26,7 +26,7 @@ gws chat customEmojis create --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Deletes a custom emoji. By default, users can only delete custom emoji they created.
+Deletes a custom emoji. By default, users can only delete custom emoji they created. Emoji managers assigned by the administrator can delete any custom emoji in the organization. See Learn about custom emojis in Google Chat. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization.
 
 ```bash
 gws chat customEmojis delete --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
@@ -42,7 +42,7 @@ gws chat customEmojis delete --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
 
 ### `get`
 
-Returns details about a custom emoji.
+Returns details about a custom emoji. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization. For more information, see Learn about custom emojis in Google Chat and Manage custom emoji permissions.
 
 ```bash
 gws chat customEmojis get --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
@@ -58,7 +58,7 @@ gws chat customEmojis get --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
 
 ### `list`
 
-Lists custom emojis visible to the authenticated user.
+Lists custom emojis visible to the authenticated user. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization. For more information, see Learn about custom emojis in Google Chat and Manage custom emoji permissions.
 
 ```bash
 gws chat customEmojis list

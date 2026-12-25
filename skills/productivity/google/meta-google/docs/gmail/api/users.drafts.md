@@ -15,7 +15,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a draft with the `DRAFT` label.
+Creates a draft with the `DRAFT` label. For more information, see Create and send draft emails.
 
 ```bash
 gws gmail users drafts create --params '{"userId": "me"}' --json '{…}' [--upload FILE]
@@ -32,7 +32,7 @@ gws gmail users drafts create --params '{"userId": "me"}' --json '{…}' [--uplo
 
 ### `delete`  ⚠️ write
 
-Immediately and permanently deletes the specified draft.
+Immediately and permanently deletes the specified draft. Does not simply trash it. For more information, see Create and send draft emails.
 
 ```bash
 gws gmail users drafts delete --params '{"userId": "me", "id": "DRAFT_ID"}'
@@ -66,7 +66,7 @@ gws gmail users drafts get --params '{"userId": "me", "id": "DRAFT_ID"}'
 
 ### `list`
 
-Lists the drafts in the user's mailbox.
+Lists the drafts in the user's mailbox. For more information, see Create and send draft emails.
 
 ```bash
 gws gmail users drafts list --params '{"userId": "me"}'
@@ -87,7 +87,7 @@ gws gmail users drafts list --params '{"userId": "me"}'
 
 ### `send`  ⚠️ write
 
-Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers.
+Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers. For more information, see Create and send draft emails.
 
 ```bash
 gws gmail users drafts send --params '{"userId": "me"}' --json '{…}' [--upload FILE]
@@ -104,7 +104,7 @@ gws gmail users drafts send --params '{"userId": "me"}' --json '{…}' [--upload
 
 ### `update`  ⚠️ write
 
-Replaces a draft's content.
+Replaces a draft's content. For more information, see Create and send draft emails.
 
 ```bash
 gws gmail users drafts update --params '{"userId": "me", "id": "DRAFT_ID"}' --json '{…}' [--upload FILE]

@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets a conference record by conference ID.
+Gets a conference record by conference ID. For more information, see Work with conferences.
 
 ```bash
 gws meet conferenceRecords get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID"}'
@@ -27,7 +27,7 @@ gws meet conferenceRecords get --params '{"name": "conferenceRecords/CONFERENCE_
 
 ### `list`
 
-Lists the conference records.
+Lists the conference records. By default, ordered by start time and in descending order. For more information, see Work with conferences.
 
 ```bash
 gws meet conferenceRecords list

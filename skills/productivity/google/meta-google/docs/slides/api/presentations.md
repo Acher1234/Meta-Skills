@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `batchUpdate`  ⚠️ write
 
-Applies one or more updates to the presentation.
+Applies one or more updates to the presentation. Each request is validated before being applied. If any request is not valid, then the entire request will fail and nothing will be applied. Some requests have replies to give you some information about how they are applied. Other requests do not need to return information; these each return an empty reply.
 
 ```bash
 gws slides presentations batchUpdate --params '{"presentationId": "PRESENTATION_ID"}' --json '{…}'
@@ -29,7 +29,7 @@ gws slides presentations batchUpdate --params '{"presentationId": "PRESENTATION_
 
 ### `create`  ⚠️ write
 
-Creates a blank presentation using the title given in the request.
+Creates a blank presentation using the title given in the request. If a `presentationId` is provided, it is used as the ID of the new presentation. Otherwise, a new ID is generated. Other fields in the request, including any provided content, are ignored. Returns the created presentation.
 
 ```bash
 gws slides presentations create --json '{…}'

@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.settings](../users.settings.md) · syntax
 
 ### `getAutoForwarding`
 
-Gets the auto-forwarding setting for the specified account.
+Gets the auto-forwarding setting for the specified account. For more information, see Manage email forwarding.
 
 ```bash
 gws gmail users settings getAutoForwarding --params '{"userId": "me"}'

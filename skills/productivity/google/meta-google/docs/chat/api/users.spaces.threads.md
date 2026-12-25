@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `getThreadReadState`
 
-Returns details about a user's read state within a thread, used to identify read and unread messages.
+Returns details about a user's read state within a thread, used to identify read and unread messages. For an example, see Get details about a user's thread read state. Requires user authentication with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.users.readstate.readonly` - `https://www.googleapis.com/auth/chat.users.readstate`
 
 ```bash
 gws chat users spaces threads getThreadReadState --params '{"name": "users/USER_ID/spaces/SPACE_ID/threads/THREAD_ID/threadReadState"}'
@@ -27,7 +27,7 @@ gws chat users spaces threads getThreadReadState --params '{"name": "users/USER_
 
 ### `updateThreadReadState`  ⚠️ write
 
-Updates a user's read state within a thread, used to identify read and unread messages.
+Updates a user's read state within a thread, used to identify read and unread messages. For an example, see Update a user's thread read state. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.readstate`
 
 ```bash
 gws chat users spaces threads updateThreadReadState --params '{"name": "users/USER_ID/spaces/SPACE_ID/threads/THREAD_ID/threadReadState"}' --json '{…}'

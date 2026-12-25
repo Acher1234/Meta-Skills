@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 
 ### `create`  ⚠️ write
 
-Creates a space. Can be used to create a named space, or a group chat in `Import mode`.
+Creates a space. Can be used to create a named space, or a group chat in `Import mode`. For an example, see Create a space.
 
 ```bash
 gws chat spaces create --json '{…}'

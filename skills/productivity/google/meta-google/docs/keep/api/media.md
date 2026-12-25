@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `download`
 
-Gets an attachment. To download attachment media via REST requires the alt=media query parameter.
+Gets an attachment. To download attachment media via REST requires the alt=media query parameter. Returns a 400 bad request error if attachment media is not available in the requested MIME type.
 
 ```bash
 gws keep media download --params '{"name": "notes/NOTE_ID/attachments/ATTACHMENT_ID"}'

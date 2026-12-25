@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces.messages](../spaces.messages.md) Â
 
 ### `list`
 
-Lists messages in a space that the caller is a member of, including messages from blocked members and spaces.
+Lists messages in a space that the caller is a member of, including messages from blocked members and spaces. System messages, like those announcing new space members, aren't included. If you list messages from a space with no messages, the response is an empty object. When using a REST/HTTP interface, the response contains an empty JSON object, `{}`. For an example, see List messages.
 
 ```bash
 gws chat spaces messages list --params '{"parent": "spaces/SPACE_ID"}'

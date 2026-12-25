@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork.studentSubmission
 
 ### `patch`  ⚠️ write
 
-Updates one or more fields of a student submission.
+Updates one or more fields of a student submission. See google.classroom.v1.StudentSubmission for details of which fields may be updated and who may change them. This request must be made by the Developer Console project of the OAuth client ID used to create the corresponding course work item or an add-on attachment with Grade Sync enabled on the corresponding course work item.
 
 ```bash
 gws classroom courses courseWork studentSubmissions patch --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "STUDENT_SUBMISSION_ID"}' --json '{…}'

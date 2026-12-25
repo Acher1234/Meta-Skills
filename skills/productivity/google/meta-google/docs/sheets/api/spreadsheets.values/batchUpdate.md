@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `batchUpdate`  ⚠️ write
 
-Sets values in one or more ranges of a spreadsheet.
+Sets values in one or more ranges of a spreadsheet. The caller must specify the spreadsheet ID, a valueInputOption, and one or more ValueRanges.
 
 ```bash
 gws sheets spreadsheets values batchUpdate --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'

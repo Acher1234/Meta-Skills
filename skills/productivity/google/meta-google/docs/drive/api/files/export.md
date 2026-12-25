@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `export`
 
-Exports a Google Workspace document to the requested MIME type and returns exported byte content.
+Exports a Google Workspace document to the requested MIME type and returns exported byte content. For more information, see Download and export files. Note that the exported content is limited to 10 MB.
 
 ```bash
 gws drive files export --params '{"fileId": "FILE_ID", "mimeType": "MIME_TYPE"}'

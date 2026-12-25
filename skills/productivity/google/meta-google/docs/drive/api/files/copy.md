@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `copy`  ⚠️ write
 
-Creates a copy of a file and applies any requested updates with patch semantics.
+Creates a copy of a file and applies any requested updates with patch semantics. For more information, see Create and manage files.
 
 ```bash
 gws drive files copy --params '{"fileId": "FILE_ID"}' --json '{…}'

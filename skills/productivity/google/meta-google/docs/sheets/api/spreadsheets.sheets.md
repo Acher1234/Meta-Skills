@@ -10,7 +10,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `copyTo`  ⚠️ write
 
-Copies a single sheet from a spreadsheet to another spreadsheet.
+Copies a single sheet from a spreadsheet to another spreadsheet. Returns the properties of the newly created sheet.
 
 ```bash
 gws sheets spreadsheets sheets copyTo --params '{"spreadsheetId": "SPREADSHEET_ID", "sheetId": 10}' --json '{…}'

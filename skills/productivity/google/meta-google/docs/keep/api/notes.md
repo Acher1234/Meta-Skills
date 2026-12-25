@@ -26,7 +26,7 @@ gws keep notes create --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Deletes a note. Caller must have the `OWNER` role on the note to delete.
+Deletes a note. Caller must have the `OWNER` role on the note to delete. Deleting a note removes the resource immediately and cannot be undone. Any collaborators will lose access to the note.
 
 ```bash
 gws keep notes delete --params '{"name": "notes/NOTE_ID"}'
@@ -58,7 +58,7 @@ gws keep notes get --params '{"name": "notes/NOTE_ID"}'
 
 ### `list`
 
-Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items.
+Lists notes. Every list call returns a page of results with `page_size` as the upper bound of returned items. A `page_size` of zero allows the server to choose the upper bound. The ListNotesResponse contains at most `page_size` entries. If there are more things left to list, it provides a `next_page_token` value.
 
 ```bash
 gws keep notes list

@@ -11,7 +11,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `get`
 
-Gets smart notes by smart note ID.
+Gets smart notes by smart note ID. For more information, see Work with artifacts.
 
 ```bash
 gws meet conferenceRecords smartNotes get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID/smartNotes/SMART_NOTE_ID"}'
@@ -27,7 +27,7 @@ gws meet conferenceRecords smartNotes get --params '{"name": "conferenceRecords/
 
 ### `list`
 
-Lists the set of smart notes from the conference record.
+Lists the set of smart notes from the conference record. By default, ordered by start time and in ascending order. For more information, see Work with artifacts.
 
 ```bash
 gws meet conferenceRecords smartNotes list --params '{"parent": "conferenceRecords/CONFERENCE_RECORD_ID"}'

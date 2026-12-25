@@ -4,7 +4,7 @@ Google Chat API `v1`. Resource index: [spaces.messages](../spaces.messages.md) Â
 
 ### `get`
 
-Returns details about a message.
+Returns details about a message. For an example, see Get details about a message.
 
 ```bash
 gws chat spaces messages get --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID"}'

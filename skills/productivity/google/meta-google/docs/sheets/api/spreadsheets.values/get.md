@@ -4,7 +4,7 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 
 ### `get`
 
-Returns a range of values from a spreadsheet.
+Returns a range of values from a spreadsheet. The caller must specify the spreadsheet ID and a range.
 
 ```bash
 gws sheets spreadsheets values get --params '{"spreadsheetId": "SPREADSHEET_ID", "range": "RANGE"}'

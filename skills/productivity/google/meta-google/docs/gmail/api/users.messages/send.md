@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `send`  ⚠️ write
 
-Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers.
+Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers. For more information, see Create and send email messages.
 
 ```bash
 gws gmail users messages send --params '{"userId": "me"}' --json '{…}' [--upload FILE]

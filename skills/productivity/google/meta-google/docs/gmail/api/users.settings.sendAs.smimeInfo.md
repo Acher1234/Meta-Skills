@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `delete`  ⚠️ write
 
-Deletes the specified S/MIME config for the specified send-as alias.
+Deletes the specified S/MIME config for the specified send-as alias. For more information, see Manage S/MIME certificates with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs smimeInfo delete --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL", "id": "SMIME_INFO_ID"}'
@@ -31,7 +31,7 @@ gws gmail users settings sendAs smimeInfo delete --params '{"userId": "me", "sen
 
 ### `get`
 
-Gets the specified S/MIME config for the specified send-as alias.
+Gets the specified S/MIME config for the specified send-as alias. For more information, see Manage S/MIME certificates with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs smimeInfo get --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL", "id": "SMIME_INFO_ID"}'
@@ -49,7 +49,7 @@ gws gmail users settings sendAs smimeInfo get --params '{"userId": "me", "sendAs
 
 ### `insert`  ⚠️ write
 
-Insert (upload) the given S/MIME config for the specified send-as alias.
+Insert (upload) the given S/MIME config for the specified send-as alias. Note that `pkcs12` format is required for the key. For more information, see Manage S/MIME certificates with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs smimeInfo insert --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}' --json '{…}'
@@ -67,7 +67,7 @@ gws gmail users settings sendAs smimeInfo insert --params '{"userId": "me", "sen
 
 ### `list`
 
-Lists S/MIME configs for the specified send-as alias.
+Lists S/MIME configs for the specified send-as alias. For more information, see Manage S/MIME certificates with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs smimeInfo list --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL"}'
@@ -84,7 +84,7 @@ gws gmail users settings sendAs smimeInfo list --params '{"userId": "me", "sendA
 
 ### `setDefault`  ⚠️ write
 
-Sets the default S/MIME config for the specified send-as alias.
+Sets the default S/MIME config for the specified send-as alias. For more information, see Manage S/MIME certificates with the Gmail API.
 
 ```bash
 gws gmail users settings sendAs smimeInfo setDefault --params '{"userId": "me", "sendAsEmail": "SEND_AS_EMAIL", "id": "SMIME_INFO_ID"}'

@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork.studentSubmission
 
 ### `modifyAttachments`  ⚠️ write
 
-Modifies attachments of student submission.
+Modifies attachments of student submission. Attachments may only be added to student submissions belonging to course work objects with a `workType` of `ASSIGNMENT`. This request must be made by the Developer Console project of the OAuth client ID used to create the corresponding course work item or an add-on attachment on the corresponding course work item.
 
 ```bash
 gws classroom courses courseWork studentSubmissions modifyAttachments --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "STUDENT_SUBMISSION_ID"}' --json '{…}'

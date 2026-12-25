@@ -4,7 +4,7 @@ Gmail API `v1`. Resource index: [users.messages](../users.messages.md) · syntax
 
 ### `import`  ⚠️ write
 
-Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP.
+Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP. This method doesn't perform SPF checks, so it might not work for some spam messages, such as those attempting to perform domain spoofing. This method does not send a message. Note that the maximum size of the message is 150 MB.
 
 ```bash
 gws gmail users messages import --params '{"userId": "me"}' --json '{…}' [--upload FILE]

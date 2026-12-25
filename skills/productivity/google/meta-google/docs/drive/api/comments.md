@@ -14,7 +14,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Creates a comment on a file.
+Creates a comment on a file. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
 
 ```bash
 gws drive comments create --params '{"fileId": "FILE_ID"}' --json '{…}'
@@ -47,7 +47,7 @@ gws drive comments delete --params '{"fileId": "FILE_ID", "commentId": "COMMENT_
 
 ### `get`
 
-Gets a comment by ID. For more information, see Manage comments and replies.
+Gets a comment by ID. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
 
 ```bash
 gws drive comments get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}'
@@ -65,7 +65,7 @@ gws drive comments get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"
 
 ### `list`
 
-Lists a file's comments. For more information, see Manage comments and replies.
+Lists a file's comments. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
 
 ```bash
 gws drive comments list --params '{"fileId": "FILE_ID"}'
@@ -86,7 +86,7 @@ gws drive comments list --params '{"fileId": "FILE_ID"}'
 
 ### `update`  ⚠️ write
 
-Updates a comment with patch semantics.
+Updates a comment with patch semantics. For more information, see Manage comments and replies. Required: The `fields` parameter must be set. To return the exact fields you need, see Return specific fields.
 
 ```bash
 gws drive comments update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}' --json '{…}'

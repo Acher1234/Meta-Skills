@@ -33,7 +33,7 @@ gws drive drives create --params '{"requestId": "REQUEST_ID"}' --json '{…}'
 
 ### `delete`  ⚠️ write
 
-Permanently deletes a shared drive for which the user is an `organizer`.
+Permanently deletes a shared drive for which the user is an `organizer`. The shared drive cannot contain any untrashed items. For more information, see Manage shared drives.
 
 ```bash
 gws drive drives delete --params '{"driveId": "DRIVE_ID"}'
@@ -50,7 +50,7 @@ gws drive drives delete --params '{"driveId": "DRIVE_ID"}'
 
 ### `get`
 
-Gets a shared drive's metadata by ID.
+Gets a shared drive's metadata by ID. For more information, see Manage shared drives.
 
 ```bash
 gws drive drives get --params '{"driveId": "DRIVE_ID"}'
@@ -67,7 +67,7 @@ gws drive drives get --params '{"driveId": "DRIVE_ID"}'
 
 ### `hide`  ⚠️ write
 
-Hides a shared drive from the default view.
+Hides a shared drive from the default view. For more information, see Manage shared drives.
 
 ```bash
 gws drive drives hide --params '{"driveId": "DRIVE_ID"}'
@@ -83,7 +83,7 @@ gws drive drives hide --params '{"driveId": "DRIVE_ID"}'
 
 ### `list`
 
-Lists the user's shared drives.
+Lists the user's shared drives. This method accepts the `q` parameter, which is a search query combining one or more search terms. For more information, see the Search for shared drives guide.
 
 ```bash
 gws drive drives list
@@ -103,7 +103,7 @@ gws drive drives list
 
 ### `unhide`  ⚠️ write
 
-Restores a shared drive to the default view.
+Restores a shared drive to the default view. For more information, see Manage shared drives.
 
 ```bash
 gws drive drives unhide --params '{"driveId": "DRIVE_ID"}'
@@ -119,7 +119,7 @@ gws drive drives unhide --params '{"driveId": "DRIVE_ID"}'
 
 ### `update`  ⚠️ write
 
-Updates the metadata for a shared drive.
+Updates the metadata for a shared drive. For more information, see Manage shared drives.
 
 ```bash
 gws drive drives update --params '{"driveId": "DRIVE_ID"}' --json '{…}'

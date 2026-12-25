@@ -4,7 +4,7 @@ Google Classroom API `v1`. Resource index: [courses.courseWork.studentSubmission
 
 ### `get`
 
-Returns a student submission.
+Returns a student submission. * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course, course work, or student submission or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `NOT_FOUND` if the requested course, course work, or student submission does not exist.
 
 ```bash
 gws classroom courses courseWork studentSubmissions get --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "STUDENT_SUBMISSION_ID"}'

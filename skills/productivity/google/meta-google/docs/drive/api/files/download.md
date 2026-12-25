@@ -4,7 +4,7 @@ Google Drive API `v3`. Resource index: [files](../files.md) · syntax and flags:
 
 ### `download`  ⚠️ write
 
-Downloads the content of a file.
+Downloads the content of a file. For more information, see Download and export files. Operations are valid for 24 hours from the time of creation.
 
 ```bash
 gws drive files download --params '{"fileId": "FILE_ID"}'

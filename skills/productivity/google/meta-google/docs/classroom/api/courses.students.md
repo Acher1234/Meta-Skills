@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Adds a user as a student of a course.
+Adds a user as a student of a course. Domain administrators are permitted to directly add users within their domain as students to courses within their domain. Students are permitted to add themselves to a course using an enrollment code.
 
 ```bash
 gws classroom courses students create --params '{"courseId": "COURSE_ID"}' --json '{…}'
@@ -31,7 +31,7 @@ gws classroom courses students create --params '{"courseId": "COURSE_ID"}' --jso
 
 ### `delete`  ⚠️ write
 
-Deletes a student of a course.
+Deletes a student of a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to delete students of this course or for access errors. * `NOT_FOUND` if no student of this course has the requested ID or if the course does not exist.
 
 ```bash
 gws classroom courses students delete --params '{"courseId": "COURSE_ID", "userId": "USER_ID"}'
@@ -48,7 +48,7 @@ gws classroom courses students delete --params '{"courseId": "COURSE_ID", "userI
 
 ### `get`
 
-Returns a student of a course.
+Returns a student of a course. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to view students of this course or for access errors. * `NOT_FOUND` if no student of this course has the requested ID or if the course does not exist.
 
 ```bash
 gws classroom courses students get --params '{"courseId": "COURSE_ID", "userId": "USER_ID"}'
@@ -65,7 +65,7 @@ gws classroom courses students get --params '{"courseId": "COURSE_ID", "userId":
 
 ### `list`
 
-Returns a list of students of this course that the requester is permitted to view.
+Returns a list of students of this course that the requester is permitted to view. This method returns the following error codes: * `NOT_FOUND` if the course does not exist. * `PERMISSION_DENIED` for access errors.
 
 ```bash
 gws classroom courses students list --params '{"courseId": "COURSE_ID"}'

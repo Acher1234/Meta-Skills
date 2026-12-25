@@ -13,7 +13,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `create`  ⚠️ write
 
-Adds a delegate with its verification status set directly to `accepted`, without sending any verification email.
+Adds a delegate with its verification status set directly to `accepted`, without sending any verification email. The delegate user must be a member of the same Google Workspace organization as the delegator user. For more information, see Manage delegates. Gmail imposes limitations on the number of delegates and delegators each user in a Google Workspace organization can have.
 
 ```bash
 gws gmail users settings delegates create --params '{"userId": "me"}' --json '{…}'
@@ -30,7 +30,7 @@ gws gmail users settings delegates create --params '{"userId": "me"}' --json '{�
 
 ### `delete`  ⚠️ write
 
-Removes the specified delegate (which can be of any verification status), and revokes any verification that may have been required for using it.
+Removes the specified delegate (which can be of any verification status), and revokes any verification that may have been required for using it. For more information, see Manage delegates. A delegate user must be referred to by their primary email address, and not an email alias. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings delegates delete --params '{"userId": "me", "delegateEmail": "DELEGATE_EMAIL"}'
@@ -46,7 +46,7 @@ gws gmail users settings delegates delete --params '{"userId": "me", "delegateEm
 
 ### `get`
 
-Gets the specified delegate.
+Gets the specified delegate. For more information, see Manage delegates. A delegate user must be referred to by their primary email address, and not an email alias. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings delegates get --params '{"userId": "me", "delegateEmail": "DELEGATE_EMAIL"}'
@@ -63,7 +63,7 @@ gws gmail users settings delegates get --params '{"userId": "me", "delegateEmail
 
 ### `list`
 
-Lists the delegates for the specified account.
+Lists the delegates for the specified account. For more information, see Manage delegates. This method is only available to service account clients that have been delegated domain-wide authority.
 
 ```bash
 gws gmail users settings delegates list --params '{"userId": "me"}'

@@ -12,7 +12,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `getStartPageToken`
 
-Gets the starting pageToken for listing future changes.
+Gets the starting pageToken for listing future changes. For more information, see Retrieve changes.
 
 ```bash
 gws drive changes getStartPageToken
@@ -31,7 +31,7 @@ gws drive changes getStartPageToken
 
 ### `list`
 
-Lists the changes for a user or shared drive.
+Lists the changes for a user or shared drive. For more information, see Retrieve changes.
 
 ```bash
 gws drive changes list --params '{"pageToken": "PAGE_TOKEN"}'
@@ -61,7 +61,7 @@ gws drive changes list --params '{"pageToken": "PAGE_TOKEN"}'
 
 ### `watch`  ⚠️ write
 
-Subscribes to changes for a user.
+Subscribes to changes for a user. For more information, see Notifications for resource changes.
 
 ```bash
 gws drive changes watch --params '{"pageToken": "PAGE_TOKEN"}' --json '{…}'

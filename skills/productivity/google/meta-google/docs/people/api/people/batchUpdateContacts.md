@@ -4,7 +4,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 
 ### `batchUpdateContacts`  ⚠️ write
 
-Update a batch of contacts and return a map of resource names to PersonResponses for the updated contacts.
+Update a batch of contacts and return a map of resource names to PersonResponses for the updated contacts. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
 gws people people batchUpdateContacts --json '{…}'

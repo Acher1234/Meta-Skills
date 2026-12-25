@@ -15,7 +15,7 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 
 ### `batchUpdate`  ⚠️ write
 
-Updates members of one space within a batch.
+Updates members of one space within a batch. For more information, see Manage meeting space members.
 
 ```bash
 gws meet spaces members batchUpdate --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'
@@ -32,7 +32,7 @@ gws meet spaces members batchUpdate --params '{"parent": "spaces/SPACE_ID"}' --j
 
 ### `create`  ⚠️ write
 
-Creates a member. For more information, see Manage meeting space members.
+Creates a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
 
 ```bash
 gws meet spaces members create --params '{"parent": "spaces/SPACE_ID"}' --json '{…}'
@@ -49,7 +49,7 @@ gws meet spaces members create --params '{"parent": "spaces/SPACE_ID"}' --json '
 
 ### `delete`  ⚠️ write
 
-Deletes the member who was previously assigned roles in the space.
+Deletes the member who was previously assigned roles in the space. For more information, see Manage meeting space members.
 
 ```bash
 gws meet spaces members delete --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
@@ -65,7 +65,7 @@ gws meet spaces members delete --params '{"name": "spaces/SPACE_ID/members/MEMBE
 
 ### `get`
 
-Gets a member. For more information, see Manage meeting space members.
+Gets a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
 
 ```bash
 gws meet spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
@@ -81,7 +81,7 @@ gws meet spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_I
 
 ### `list`
 
-Lists members. For more information, see Manage meeting space members.
+Lists members. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted this API response will default to "name,email,role,user".
 
 ```bash
 gws meet spaces members list --params '{"parent": "spaces/SPACE_ID"}'
