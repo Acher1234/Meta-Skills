@@ -10,12 +10,10 @@ Generates a set of file IDs which can be provided in create or copy requests. Fo
 gws drive files generateIds
 ```
 
-- HTTP: `GET files/generateIds`
-- Returns: `GeneratedIds`
-- Scopes: `drive`, `drive.appdata`, `drive.file`
+- Output: `{"space":"…","ids":["…"]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `count` | query | integer |  | The number of IDs to return. Default `10`. |
-| `space` | query | string |  | The space in which the IDs can be used to create files. Default `drive`. |
-| `type` | query | string |  | The type of items which the IDs can be used for. Default `files`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `count` | integer |  | The number of IDs to return. Default `10`. |
+| `space` | string |  | The space in which the IDs can be used to create files. Default `drive`. |
+| `type` | string |  | The type of items which the IDs can be used for. Default `files`. |

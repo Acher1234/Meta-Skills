@@ -10,16 +10,14 @@ Gets a file's metadata or content by ID. For more information, see Search for fi
 gws drive files get --params '{"fileId": "FILE_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}`
-- Returns: `File`
+- Output: `{"id":"…","name":"…","description":"…","quotaBytesUsed":"1","copyRequiresWriterPermission":true}`
 - Binary content: add `"alt": "media"` and `-o FILE`
-- Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.meet.readonly` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `acknowledgeAbuse` | query | boolean |  | Whether the user is acknowledging the risk of downloading known malware or other abusive files. Default `false`. |
-| `includeLabels` | query | string |  | A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. |
-| `includePermissionsForView` | query | string |  | Specifies which additional view's permissions to include in the response. |
-| `supportsAllDrives` | query | boolean |  | Whether the requesting application supports both My Drives and shared drives. Default `false`. |
-| `supportsTeamDrives` | query | boolean |  | Deprecated: Use `supportsAllDrives` instead. Default `false`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `acknowledgeAbuse` | boolean |  | Whether the user is acknowledging the risk of downloading known malware or other abusive files. Default `false`. |
+| `includeLabels` | string |  | A comma-separated list of IDs of labels to include in the `labelInfo` part of the response. |
+| `includePermissionsForView` | string |  | Specifies which additional view's permissions to include in the response. |
+| `supportsAllDrives` | boolean |  | Whether the requesting application supports both My Drives and shared drives. Default `false`. |
+| `supportsTeamDrives` | boolean |  | Deprecated: Use `supportsAllDrives` instead. Default `false`. |

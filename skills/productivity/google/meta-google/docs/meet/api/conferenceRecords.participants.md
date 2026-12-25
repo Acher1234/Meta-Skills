@@ -2,7 +2,7 @@
 
 Google Meet API `v2` — resource `conferenceRecords.participants`. Back to [meet](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema meet.conferenceRecords.participants.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema meet.conferenceRecords.participants.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,13 +17,11 @@ Gets a participant by participant ID. For more information, see Work with partic
 gws meet conferenceRecords participants get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID/participants/PARTICIPANT_ID"}'
 ```
 
-- HTTP: `GET v2/conferenceRecords/{conferenceRecordsId}/participants/{participantsId}`
-- Returns: `Participant`
-- Scopes: `meetings.space.created`, `meetings.space.readonly`
+- Output: `{"name":"…","latestEndTime":"2026-01-01T09:00:00Z","earliestStartTime":"2026-01-01T09:00:00Z","signedinUser":{"displayName":"…","user":"…"},"anonymousUser":{"displayName":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the participant. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the participant. |
 
 ### `list`
 
@@ -33,14 +31,12 @@ Lists the participants in a conference record. By default, ordered by join time 
 gws meet conferenceRecords participants list --params '{"parent": "conferenceRecords/CONFERENCE_RECORD_ID"}'
 ```
 
-- HTTP: `GET v2/conferenceRecords/{conferenceRecordsId}/participants`
-- Returns: `ListParticipantsResponse`
+- Output: `{"totalSize":1,"participants":[{"name":"…","latestEndTime":"2026-01-01T09:00:00Z","earliestStartTime":"2026-01-01T09:00:00Z"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `meetings.space.created`, `meetings.space.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
-| `filter` | query | string |  | Optional. User specified filtering condition in EBNF format. |
-| `pageSize` | query | integer |  | Maximum number of participants to return. |
-| `pageToken` | query | string |  | Page token returned from previous List Call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
+| `filter` | string |  | Optional. User specified filtering condition in EBNF format. |
+| `pageSize` | integer |  | Maximum number of participants to return. |
+| `pageToken` | string |  | Page token returned from previous List Call. |

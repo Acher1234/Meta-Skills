@@ -10,13 +10,11 @@ Provides a list of contacts in the authenticated user's grouped contacts that ma
 gws people people searchContacts
 ```
 
-- HTTP: `GET v1/people:searchContacts`
-- Returns: `SearchResponse`
-- Scopes: `contacts`, `contacts.readonly`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `pageSize` | query | integer |  | Optional. The number of results to return. |
-| `query` | query | string |  | Required. The plain-text query for the request. |
-| `readMask` | query | string |  | Required. A field mask to restrict which fields on each person are returned. |
-| `sources` | query | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `pageSize` | integer |  | Optional. The number of results to return. |
+| `query` | string |  | Required. The plain-text query for the request. |
+| `readMask` | string |  | Required. A field mask to restrict which fields on each person are returned. |
+| `sources` | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |

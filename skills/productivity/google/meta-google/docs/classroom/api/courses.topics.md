@@ -2,7 +2,7 @@
 
 Google Classroom API `v1` — resource `courses.topics`. Back to [classroom](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema classroom.courses.topics.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema classroom.courses.topics.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,17 +17,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to access the requested course, create a topic in the requested course, or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `ALREADY_EXISTS` if there exists a topic in the course with the same name.
 
 ```bash
-gws classroom courses topics create --params '{"courseId": "COURSE_ID"}' --json '{…}'
+gws classroom courses topics create --params '{"courseId": "COURSE_ID"}' --json '{"name":"…"}'
 ```
 
-- HTTP: `POST v1/courses/{courseId}/topics`
-- Body `--json`: `Topic` — `courseId`, `name`, `updateTime`, `topicId`
-- Returns: `Topic`
-- Scopes: `classroom.topics`
+- Output: `{"name":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","topicId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
 
 ### `delete`  ⚠️ write
 
@@ -37,14 +34,12 @@ Deletes a topic. This method returns the following error codes: * `PERMISSION_DE
 gws classroom courses topics delete --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}'
 ```
 
-- HTTP: `DELETE v1/courses/{courseId}/topics/{id}`
-- Returns: `Empty`
-- Scopes: `classroom.topics`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the topic to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the topic to delete. |
 
 ### `get`
 
@@ -54,14 +49,12 @@ Returns a topic. This method returns the following error codes: * `PERMISSION_DE
 gws classroom courses topics get --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/topics/{id}`
-- Returns: `Topic`
-- Scopes: `classroom.topics`, `classroom.topics.readonly`
+- Output: `{"name":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","topicId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. |
-| `id` | path | string | ✓ | Identifier of the topic. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. |
+| `id` | string | ✓ | Identifier of the topic. |
 
 ### `list`
 
@@ -71,32 +64,27 @@ Returns the list of topics that the requester is permitted to view. This method 
 gws classroom courses topics list --params '{"courseId": "COURSE_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/topics`
-- Returns: `ListTopicResponse`
+- Output: `{"topic":[{"name":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `classroom.topics`, `classroom.topics.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `pageSize` | query | integer |  | Maximum number of items to return. |
-| `pageToken` | query | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `pageSize` | integer |  | Maximum number of items to return. |
+| `pageToken` | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
 
 ### `patch`  ⚠️ write
 
 Updates one or more fields of a topic. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting developer project did not create the corresponding topic or for access errors. * `INVALID_ARGUMENT` if the request is malformed. * `FAILED_PRECONDITION` if there exists a topic in the course with the same name. * `NOT_FOUND` if the requested course or topic does not exist
 
 ```bash
-gws classroom courses topics patch --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}' --json '{…}'
+gws classroom courses topics patch --params '{"courseId": "COURSE_ID", "id": "TOPIC_ID"}' --json '{"name":"…"}'
 ```
 
-- HTTP: `PATCH v1/courses/{courseId}/topics/{id}`
-- Body `--json`: `Topic` — `courseId`, `name`, `updateTime`, `topicId`
-- Returns: `Topic`
-- Scopes: `classroom.topics`
+- Output: `{"name":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","topicId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the topic. |
-| `updateMask` | query | string |  | Mask that identifies which fields on the topic to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the topic. |
+| `updateMask` | string |  | Mask that identifies which fields on the topic to update. |

@@ -7,14 +7,11 @@ Google Classroom API `v1`. Resource index: [courses.courseWork](../courses.cours
 Creates course work. The resulting course work (and corresponding student submissions) are associated with the Developer Console project of the OAuth client ID used to make the request. Classroom API requests to modify course work and student submissions must be made with an OAuth client ID from the associated Developer Console project.
 
 ```bash
-gws classroom courses courseWork create --params '{"courseId": "COURSE_ID"}' --json '{…}'
+gws classroom courses courseWork create --params '{"courseId": "COURSE_ID"}' --json '{"title":"…","description":"…","gradeCategory":{"name":"…","defaultGradeDenominator":1,"weight":1},"state":"PUBLISHED","maxPoints":1}'
 ```
 
-- HTTP: `POST v1/courses/{courseId}/courseWork`
-- Body `--json`: `CourseWork` — `gradeCategory`, `assignment`, `state`, `maxPoints`, `updateTime`, `alternateLink`, `creationTime`, `materials`, …
-- Returns: `CourseWork`
-- Scopes: `classroom.coursework.students`
+- Output: `{"id":"…","title":"…","description":"…","gradeCategory":{"id":"…","name":"…","defaultGradeDenominator":1},"state":"PUBLISHED"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |

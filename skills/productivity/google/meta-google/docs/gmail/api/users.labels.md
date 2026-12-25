@@ -2,7 +2,7 @@
 
 Gmail API `v1` — resource `users.labels`. Back to [gmail](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema gmail.users.labels.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema gmail.users.labels.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -18,17 +18,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a label. For more information, see Manage labels.
 
 ```bash
-gws gmail users labels create --params '{"userId": "me"}' --json '{…}'
+gws gmail users labels create --params '{"userId": "me"}' --json '{"name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1,"messagesUnread":1}'
 ```
 
-- HTTP: `POST gmail/v1/users/{userId}/labels`
-- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
-- Returns: `Label`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.labels.create`, `gmail.modify`
+- Output: `{"id":"…","name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
 
 ### `delete`  ⚠️ write
 
@@ -38,13 +35,11 @@ Immediately and permanently deletes the specified label and removes it from any 
 gws gmail users labels delete --params '{"userId": "me", "id": "LABEL_ID"}'
 ```
 
-- HTTP: `DELETE gmail/v1/users/{userId}/labels/{id}`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.modify`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `id` | path | string | ✓ | The ID of the label to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `id` | string | ✓ | The ID of the label to delete. |
 
 ### `get`
 
@@ -54,14 +49,12 @@ Gets the specified label. For more information, see Manage labels.
 gws gmail users labels get --params '{"userId": "me", "id": "LABEL_ID"}'
 ```
 
-- HTTP: `GET gmail/v1/users/{userId}/labels/{id}`
-- Returns: `Label`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.labels.readonly`, `gmail.metadata` …
+- Output: `{"id":"…","name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `id` | path | string | ✓ | The ID of the label to retrieve. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `id` | string | ✓ | The ID of the label to retrieve. |
 
 ### `list`
 
@@ -71,46 +64,38 @@ Lists all labels in the user's mailbox. For more information, see Manage labels.
 gws gmail users labels list --params '{"userId": "me"}'
 ```
 
-- HTTP: `GET gmail/v1/users/{userId}/labels`
-- Returns: `ListLabelsResponse`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.labels.readonly`, `gmail.metadata` …
+- Output: `{"labels":[{"id":"…","name":"…","type":"system"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
 
 ### `patch`  ⚠️ write
 
 Patch the specified label. For more information, see Manage labels.
 
 ```bash
-gws gmail users labels patch --params '{"userId": "me", "id": "LABEL_ID"}' --json '{…}'
+gws gmail users labels patch --params '{"userId": "me", "id": "LABEL_ID"}' --json '{"name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1,"messagesUnread":1}'
 ```
 
-- HTTP: `PATCH gmail/v1/users/{userId}/labels/{id}`
-- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
-- Returns: `Label`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.modify`
+- Output: `{"id":"…","name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `id` | path | string | ✓ | The ID of the label to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `id` | string | ✓ | The ID of the label to update. |
 
 ### `update`  ⚠️ write
 
 Updates the specified label. For more information, see Manage labels.
 
 ```bash
-gws gmail users labels update --params '{"userId": "me", "id": "LABEL_ID"}' --json '{…}'
+gws gmail users labels update --params '{"userId": "me", "id": "LABEL_ID"}' --json '{"name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1,"messagesUnread":1}'
 ```
 
-- HTTP: `PUT gmail/v1/users/{userId}/labels/{id}`
-- Body `--json`: `Label` — `color`, `id`, `messagesTotal`, `messagesUnread`, `labelListVisibility`, `threadsUnread`, `messageListVisibility`, `name`, …
-- Returns: `Label`
-- Scopes: `https://mail.google.com/`, `gmail.labels`, `gmail.modify`
+- Output: `{"id":"…","name":"…","type":"system","color":{"textColor":"…","backgroundColor":"…"},"messagesTotal":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `id` | path | string | ✓ | The ID of the label to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `id` | string | ✓ | The ID of the label to update. |

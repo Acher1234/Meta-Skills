@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `calendarList`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.calendarList.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.calendarList.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -22,12 +22,10 @@ Removes a calendar from the user's calendar list.
 gws calendar calendarList delete --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `DELETE users/me/calendarList/{calendarId}`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `get`
 
@@ -37,30 +35,25 @@ Returns a calendar from the user's calendar list.
 gws calendar calendarList get --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `GET users/me/calendarList/{calendarId}`
-- Returns: `CalendarListEntry`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`, `calendar.calendarlist.readonly` …
+- Output: `{"id":"…","summary":"…","description":"…","backgroundColor":"…","colorId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `insert`  ⚠️ write
 
 Inserts an existing calendar into the user's calendar list.
 
 ```bash
-gws calendar calendarList insert --json '{…}'
+gws calendar calendarList insert --json '{"summary":"…","description":"…","backgroundColor":"…","location":"…","selected":true}'
 ```
 
-- HTTP: `POST users/me/calendarList`
-- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
-- Returns: `CalendarListEntry`
-- Scopes: `calendar`, `calendar.calendarlist`
+- Output: `{"id":"…","summary":"…","description":"…","backgroundColor":"…","colorId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `colorRgbFormat` | query | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `colorRgbFormat` | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
 
 ### `list`
 
@@ -70,77 +63,66 @@ Returns the calendars on the user's calendar list.
 gws calendar calendarList list
 ```
 
-- HTTP: `GET users/me/calendarList`
-- Returns: `CalendarList`
+- Output: `{"nextSyncToken":"…","items":[{"id":"…","summary":"…","description":"…"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.calendarlist`, `calendar.calendarlist.readonly`, `calendar.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `minAccessRole` | query | string |  | The minimum access role for the user in the returned entries. One of: `freeBusyReader`, `owner`, `reader`, `writer`, `writerWithoutPrivateAccess`. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `showDeleted` | query | boolean |  | Whether to include deleted calendar list entries in the result. |
-| `showHidden` | query | boolean |  | Whether to show hidden entries. |
-| `showOwnOrganizationOnly` | query | boolean |  | Whether to show only entries for calendars from the organization. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `minAccessRole` | string |  | The minimum access role for the user in the returned entries. One of: `freeBusyReader`, `owner`, `reader`, `writer`, `writerWithoutPrivateAccess`. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `showDeleted` | boolean |  | Whether to include deleted calendar list entries in the result. |
+| `showHidden` | boolean |  | Whether to show hidden entries. |
+| `showOwnOrganizationOnly` | boolean |  | Whether to show only entries for calendars from the organization. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
 
 ### `patch`  ⚠️ write
 
 Updates an existing calendar on the user's calendar list. This method supports patch semantics.
 
 ```bash
-gws calendar calendarList patch --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar calendarList patch --params '{"calendarId": "primary"}' --json '{"summary":"…","description":"…","backgroundColor":"…","location":"…","selected":true}'
 ```
 
-- HTTP: `PATCH users/me/calendarList/{calendarId}`
-- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
-- Returns: `CalendarListEntry`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`
+- Output: `{"id":"…","summary":"…","description":"…","backgroundColor":"…","colorId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `colorRgbFormat` | query | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `colorRgbFormat` | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
 
 ### `update`  ⚠️ write
 
 Updates an existing calendar on the user's calendar list.
 
 ```bash
-gws calendar calendarList update --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar calendarList update --params '{"calendarId": "primary"}' --json '{"summary":"…","description":"…","backgroundColor":"…","location":"…","selected":true}'
 ```
 
-- HTTP: `PUT users/me/calendarList/{calendarId}`
-- Body `--json`: `CalendarListEntry` — `backgroundColor`, `colorId`, `id`, `location`, `selected`, `conferenceProperties`, `accessRole`, `kind`, …
-- Returns: `CalendarListEntry`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`
+- Output: `{"id":"…","summary":"…","description":"…","backgroundColor":"…","colorId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `colorRgbFormat` | query | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `colorRgbFormat` | boolean |  | Whether to use the foregroundColor and backgroundColor fields to write the calendar colors (RGB). |
 
 ### `watch`  ⚠️ write
 
 Watch for changes to CalendarList resources.
 
 ```bash
-gws calendar calendarList watch --json '{…}'
+gws calendar calendarList watch --json '{"type":"…","address":"…","resourceUri":"…","token":"…","expiration":"1"}'
 ```
 
-- HTTP: `POST users/me/calendarList/watch`
-- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
-- Returns: `Channel`
+- Output: `{"id":"…","type":"…","address":"…","resourceId":"…","resourceUri":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.calendarlist`, `calendar.calendarlist.readonly`, `calendar.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `minAccessRole` | query | string |  | The minimum access role for the user in the returned entries. One of: `freeBusyReader`, `owner`, `reader`, `writer`, `writerWithoutPrivateAccess`. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `showDeleted` | query | boolean |  | Whether to include deleted calendar list entries in the result. |
-| `showHidden` | query | boolean |  | Whether to show hidden entries. |
-| `showOwnOrganizationOnly` | query | boolean |  | Whether to show only entries for calendars from the organization. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `minAccessRole` | string |  | The minimum access role for the user in the returned entries. One of: `freeBusyReader`, `owner`, `reader`, `writer`, `writerWithoutPrivateAccess`. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `showDeleted` | boolean |  | Whether to include deleted calendar list entries in the result. |
+| `showHidden` | boolean |  | Whether to show hidden entries. |
+| `showOwnOrganizationOnly` | boolean |  | Whether to show only entries for calendars from the organization. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |

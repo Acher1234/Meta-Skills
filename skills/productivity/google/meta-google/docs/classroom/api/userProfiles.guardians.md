@@ -2,7 +2,7 @@
 
 Google Classroom API `v1` — resource `userProfiles.guardians`. Back to [classroom](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema classroom.userProfiles.guardians.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema classroom.userProfiles.guardians.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -18,14 +18,12 @@ Deletes a guardian. The guardian will no longer receive guardian notifications a
 gws classroom userProfiles guardians delete --params '{"studentId": "STUDENT_ID", "guardianId": "GUARDIAN_ID"}'
 ```
 
-- HTTP: `DELETE v1/userProfiles/{studentId}/guardians/{guardianId}`
-- Returns: `Empty`
-- Scopes: `classroom.guardianlinks.students`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `studentId` | path | string | ✓ | The student whose guardian is to be deleted. |
-| `guardianId` | path | string | ✓ | The `id` field from a `Guardian`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `studentId` | string | ✓ | The student whose guardian is to be deleted. |
+| `guardianId` | string | ✓ | The `id` field from a `Guardian`. |
 
 ### `get`
 
@@ -35,14 +33,12 @@ Returns a specific guardian. This method returns the following error codes: * `P
 gws classroom userProfiles guardians get --params '{"studentId": "STUDENT_ID", "guardianId": "GUARDIAN_ID"}'
 ```
 
-- HTTP: `GET v1/userProfiles/{studentId}/guardians/{guardianId}`
-- Returns: `Guardian`
-- Scopes: `classroom.guardianlinks.me.readonly`, `classroom.guardianlinks.students`, `classroom.guardianlinks.students.readonly`
+- Output: `{"guardianId":"…","invitedEmailAddress":"…","guardianProfile":{"id":"…","emailAddress":"…","verifiedTeacher":true},"studentId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `studentId` | path | string | ✓ | The student whose guardian is being requested. |
-| `guardianId` | path | string | ✓ | The `id` field from a `Guardian`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `studentId` | string | ✓ | The student whose guardian is being requested. |
+| `guardianId` | string | ✓ | The `id` field from a `Guardian`. |
 
 ### `list`
 
@@ -52,14 +48,12 @@ Returns a list of guardians that the requesting user is permitted to view, restr
 gws classroom userProfiles guardians list --params '{"studentId": "STUDENT_ID"}'
 ```
 
-- HTTP: `GET v1/userProfiles/{studentId}/guardians`
-- Returns: `ListGuardiansResponse`
+- Output: `{"guardians":[{"guardianId":"…","invitedEmailAddress":"…","studentId":"…"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `classroom.guardianlinks.me.readonly`, `classroom.guardianlinks.students`, `classroom.guardianlinks.students.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `studentId` | path | string | ✓ | Filter results by the student who the guardian is linked to. |
-| `invitedEmailAddress` | query | string |  | Filter results by the email address that the original invitation was sent to, resulting in this guardian link. |
-| `pageSize` | query | integer |  | Maximum number of items to return. |
-| `pageToken` | query | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `studentId` | string | ✓ | Filter results by the student who the guardian is linked to. |
+| `invitedEmailAddress` | string |  | Filter results by the email address that the original invitation was sent to, resulting in this guardian link. |
+| `pageSize` | integer |  | Maximum number of items to return. |
+| `pageToken` | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |

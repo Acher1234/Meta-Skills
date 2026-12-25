@@ -10,11 +10,9 @@ Returns course work. This method returns the following error codes: * `PERMISSIO
 gws classroom courses courseWork get --params '{"courseId": "COURSE_ID", "id": "COURSE_WORK_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/courseWork/{id}`
-- Returns: `CourseWork`
-- Scopes: `classroom.coursework.me`, `classroom.coursework.me.readonly`, `classroom.coursework.students`, `classroom.coursework.students.readonly`
+- Output: `{"id":"…","title":"…","description":"…","gradeCategory":{"id":"…","name":"…","defaultGradeDenominator":1},"state":"PUBLISHED"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the course work. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the course work. |

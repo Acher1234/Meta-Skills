@@ -10,13 +10,11 @@ Lists the labels on a file. For more information, see List labels on a file.
 gws drive files listLabels --params '{"fileId": "FILE_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/listLabels`
-- Returns: `LabelList`
+- Output: `{"nextPageToken":"…","labels":[{"id":"…","revisionId":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `drive`, `drive.file`, `drive.meet.readonly`, `drive.metadata` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID for the file. |
-| `maxResults` | query | integer |  | The maximum number of labels to return per page. Default `100`. |
-| `pageToken` | query | string |  | The token for continuing a previous list request on the next page. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID for the file. |
+| `maxResults` | integer |  | The maximum number of labels to return per page. Default `100`. |
+| `pageToken` | string |  | The token for continuing a previous list request on the next page. |

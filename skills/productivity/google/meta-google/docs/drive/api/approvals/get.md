@@ -10,11 +10,9 @@ Gets an approval by ID. For more information, see Manage approvals.
 gws drive approvals get --params '{"fileId": "FILE_ID", "approvalId": "APPROVAL_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/approvals/{approvalId}`
-- Returns: `Approval`
-- Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.metadata` …
+- Output: `{"completeTime":"2026-01-01T09:00:00Z","reviewerResponses":[{"response":"NO_RESPONSE"}],"approvalId":"…","modifyTime":"2026-01-01T09:00:00Z","createTime":"2026-01-01T09:00:00Z"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | Required. The ID of the file that the approval is on. |
-| `approvalId` | path | string | ✓ | Required. The ID of the approval. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | Required. The ID of the file that the approval is on. |
+| `approvalId` | string | ✓ | Required. The ID of the approval. |

@@ -10,11 +10,9 @@ Moves the specified message to the trash.
 gws gmail users messages trash --params '{"userId": "me", "id": "MESSAGE_ID"}'
 ```
 
-- HTTP: `POST gmail/v1/users/{userId}/messages/{id}/trash`
-- Returns: `Message`
-- Scopes: `https://mail.google.com/`, `gmail.messages`, `gmail.messages.delete`, `gmail.modify`
+- Output: `{"id":"…","raw":"…","sizeEstimate":1,"labelIds":["…"],"historyId":"1"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `id` | path | string | ✓ | The ID of the message to Trash. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `id` | string | ✓ | The ID of the message to Trash. |

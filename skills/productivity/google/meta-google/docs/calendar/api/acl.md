@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `acl`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.acl.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.acl.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -22,13 +22,11 @@ Deletes an access control rule.
 gws calendar acl delete --params '{"calendarId": "primary", "ruleId": "RULE_ID"}'
 ```
 
-- HTTP: `DELETE calendars/{calendarId}/acl/{ruleId}`
-- Scopes: `calendar`, `calendar.acls`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `ruleId` | path | string | ✓ | ACL rule identifier. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `ruleId` | string | ✓ | ACL rule identifier. |
 
 ### `get`
 
@@ -38,32 +36,27 @@ Returns an access control rule.
 gws calendar acl get --params '{"calendarId": "primary", "ruleId": "RULE_ID"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}/acl/{ruleId}`
-- Returns: `AclRule`
-- Scopes: `calendar`, `calendar.acls`, `calendar.acls.readonly`, `calendar.readonly`
+- Output: `{"id":"…","role":"…","scope":{"type":"…","value":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `ruleId` | path | string | ✓ | ACL rule identifier. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `ruleId` | string | ✓ | ACL rule identifier. |
 
 ### `insert`  ⚠️ write
 
 Creates an access control rule.
 
 ```bash
-gws calendar acl insert --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar acl insert --params '{"calendarId": "primary"}' --json '{"role":"…","scope":{"type":"…","value":"…"}}'
 ```
 
-- HTTP: `POST calendars/{calendarId}/acl`
-- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
-- Returns: `AclRule`
-- Scopes: `calendar`, `calendar.acls`
+- Output: `{"id":"…","role":"…","scope":{"type":"…","value":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `sendNotifications` | boolean |  | Whether to send notifications about the calendar sharing change. |
 
 ### `list`
 
@@ -73,75 +66,64 @@ Returns the rules in the access control list for the calendar.
 gws calendar acl list --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}/acl`
-- Returns: `Acl`
+- Output: `{"nextPageToken":"…","items":[{"id":"…","role":"…"}],"nextSyncToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.acls`, `calendar.acls.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `showDeleted` | query | boolean |  | Whether to include deleted ACLs in the result. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `showDeleted` | boolean |  | Whether to include deleted ACLs in the result. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
 
 ### `patch`  ⚠️ write
 
 Updates an access control rule. This method supports patch semantics.
 
 ```bash
-gws calendar acl patch --params '{"calendarId": "primary", "ruleId": "RULE_ID"}' --json '{…}'
+gws calendar acl patch --params '{"calendarId": "primary", "ruleId": "RULE_ID"}' --json '{"role":"…","scope":{"type":"…","value":"…"}}'
 ```
 
-- HTTP: `PATCH calendars/{calendarId}/acl/{ruleId}`
-- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
-- Returns: `AclRule`
-- Scopes: `calendar`, `calendar.acls`
+- Output: `{"id":"…","role":"…","scope":{"type":"…","value":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `ruleId` | path | string | ✓ | ACL rule identifier. |
-| `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `ruleId` | string | ✓ | ACL rule identifier. |
+| `sendNotifications` | boolean |  | Whether to send notifications about the calendar sharing change. |
 
 ### `update`  ⚠️ write
 
 Updates an access control rule.
 
 ```bash
-gws calendar acl update --params '{"calendarId": "primary", "ruleId": "RULE_ID"}' --json '{…}'
+gws calendar acl update --params '{"calendarId": "primary", "ruleId": "RULE_ID"}' --json '{"role":"…","scope":{"type":"…","value":"…"}}'
 ```
 
-- HTTP: `PUT calendars/{calendarId}/acl/{ruleId}`
-- Body `--json`: `AclRule` — `etag`, `id`, `scope`, `role`, `kind`
-- Returns: `AclRule`
-- Scopes: `calendar`, `calendar.acls`
+- Output: `{"id":"…","role":"…","scope":{"type":"…","value":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `ruleId` | path | string | ✓ | ACL rule identifier. |
-| `sendNotifications` | query | boolean |  | Whether to send notifications about the calendar sharing change. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `ruleId` | string | ✓ | ACL rule identifier. |
+| `sendNotifications` | boolean |  | Whether to send notifications about the calendar sharing change. |
 
 ### `watch`  ⚠️ write
 
 Watch for changes to ACL resources.
 
 ```bash
-gws calendar acl watch --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar acl watch --params '{"calendarId": "primary"}' --json '{"type":"…","address":"…","resourceUri":"…","token":"…","expiration":"1"}'
 ```
 
-- HTTP: `POST calendars/{calendarId}/acl/watch`
-- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
-- Returns: `Channel`
+- Output: `{"id":"…","type":"…","address":"…","resourceId":"…","resourceUri":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.acls`, `calendar.acls.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `showDeleted` | query | boolean |  | Whether to include deleted ACLs in the result. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `showDeleted` | boolean |  | Whether to include deleted ACLs in the result. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |

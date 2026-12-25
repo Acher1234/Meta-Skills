@@ -10,29 +10,27 @@ Returns events on the specified calendar.
 gws calendar events list --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}/events`
-- Returns: `Events`
+- Output: `{"summary":"…","description":"…","items":[{"id":"…","summary":"…","description":"…"}],"defaultReminders":[{"method":"…","minutes":1}],"accessRole":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.app.created`, `calendar.events`, `calendar.events.freebusy` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `alwaysIncludeEmail` | query | boolean |  | Deprecated and ignored. |
-| `eventTypes` | query | string[] |  | Event types to return. Optional. One of: `birthday`, `default`, `focusTime`, `fromGmail`, `outOfOffice`, `workingLocation`. |
-| `iCalUID` | query | string |  | Specifies an event ID in the iCalendar format to be provided in the response. |
-| `maxAttendees` | query | integer |  | The maximum number of attendees to include in the response. |
-| `maxResults` | query | integer |  | Maximum number of events returned on one result page. Default `250`. |
-| `orderBy` | query | string |  | The order of the events returned in the result. One of: `startTime`, `updated`. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `privateExtendedProperty` | query | string[] |  | Extended properties constraint specified as propertyName=value. |
-| `q` | query | string |  | Free text search terms to find events that match these terms in the following fields: - summary - description - location - attendee's displayName - attendee's email - organizer's displayName - organizer's email -… |
-| `sharedExtendedProperty` | query | string[] |  | Extended properties constraint specified as propertyName=value. |
-| `showDeleted` | query | boolean |  | Whether to include deleted events (with status equals "cancelled") in the result. |
-| `showHiddenInvitations` | query | boolean |  | Whether to include hidden invitations in the result. |
-| `singleEvents` | query | boolean |  | Whether to expand recurring events into instances and only return single one-off events and instances of recurring events, but not the underlying recurring events themselves. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
-| `timeMax` | query | string |  | Upper bound (exclusive) for an event's start time to filter by. |
-| `timeMin` | query | string |  | Lower bound (exclusive) for an event's end time to filter by. |
-| `timeZone` | query | string |  | Time zone used in the response. |
-| `updatedMin` | query | string |  | Lower bound for an event's last modification time (as a RFC3339 timestamp) to filter by. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `alwaysIncludeEmail` | boolean |  | Deprecated and ignored. |
+| `eventTypes` | string[] |  | Event types to return. Optional. One of: `birthday`, `default`, `focusTime`, `fromGmail`, `outOfOffice`, `workingLocation`. |
+| `iCalUID` | string |  | Specifies an event ID in the iCalendar format to be provided in the response. |
+| `maxAttendees` | integer |  | The maximum number of attendees to include in the response. |
+| `maxResults` | integer |  | Maximum number of events returned on one result page. Default `250`. |
+| `orderBy` | string |  | The order of the events returned in the result. One of: `startTime`, `updated`. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `privateExtendedProperty` | string[] |  | Extended properties constraint specified as propertyName=value. |
+| `q` | string |  | Free text search terms to find events that match these terms in the following fields: - summary - description - location - attendee's displayName - attendee's email - organizer's displayName - organizer's email -… |
+| `sharedExtendedProperty` | string[] |  | Extended properties constraint specified as propertyName=value. |
+| `showDeleted` | boolean |  | Whether to include deleted events (with status equals "cancelled") in the result. |
+| `showHiddenInvitations` | boolean |  | Whether to include hidden invitations in the result. |
+| `singleEvents` | boolean |  | Whether to expand recurring events into instances and only return single one-off events and instances of recurring events, but not the underlying recurring events themselves. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| `timeMax` | string |  | Upper bound (exclusive) for an event's start time to filter by. |
+| `timeMin` | string |  | Lower bound (exclusive) for an event's end time to filter by. |
+| `timeZone` | string |  | Time zone used in the response. |
+| `updatedMin` | string |  | Lower bound for an event's last modification time (as a RFC3339 timestamp) to filter by. |

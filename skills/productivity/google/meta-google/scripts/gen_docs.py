@@ -35,7 +35,6 @@ READ_POST = {"query", "batchGet", "search", "searchContacts", "searchDirectoryPe
              "batchGetByDataFilter", "sanitizeUserPrompt", "sanitizeModelResponse", "getThumbnail"}
 READ_HELPERS = {"triage", "read", "agenda", "standup-report", "meeting-prep", "weekly-digest",
                 "sanitize-prompt", "sanitize-response"}
-SCOPE_PREFIX = "https://www.googleapis.com/auth/"
 CAUTION = "> [!CAUTION]\n> This is a **write** command — confirm with the user before executing.\n\n"
 _ENC = tiktoken.get_encoding("cl100k_base")
 
@@ -116,41 +115,86 @@ def is_write(name: str, method: dict) -> bool:
     return method.get("httpMethod") in WRITE_HTTP and name not in READ_POST
 
 
-def schema_fields(schemas: dict, ref: str, limit: int = 8) -> str:
-    props = list(schemas.get(ref, {}).get("properties", {}))
-    return ", ".join(f"`{p}`" for p in props[:limit]) + (", …" if len(props) > limit else "")
+SKIP_FIELDS = {"kind", "etag", "selfLink"}
+FIRST_FIELDS = ["raw", "name", "title", "summary", "displayName", "text", "description", "start", "end",
+                "values", "requests", "role", "type", "emailAddress", "address", "query"]
+SERVER_FIELDS = re.compile(r"^(id|.*Id|sizeEstimate|internalDate|.*(Create|Update|Creation|Modified)Time|"
+                           r"(create|update|creation|modified)Time|version|revision.*)$")
+
+
+def ranked(props: dict, write: bool) -> list:
+    keys = [k for k in props if k not in SKIP_FIELDS]
+    if write:
+        keys = [k for k in keys if not (props[k].get("readOnly") or SERVER_FIELDS.match(k)
+                                        or (props[k].get("description") or "").startswith("Output only"))]
+    if "dateTime" in keys and "date" in keys:
+        keys.remove("date")
+    first = FIRST_FIELDS if write else ["id", *FIRST_FIELDS]
+    return sorted(keys, key=lambda k: first.index(k) if k in first else len(first))
+
+
+def example(schemas: dict, node: dict, write: bool = False, depth: int = 0):
+    """Small JSON example of a Discovery schema: few keys, shallow, one array item."""
+    if "$ref" in node:
+        node = schemas.get(node["$ref"], {})
+    kind = node.get("type")
+    if kind == "array":
+        return [example(schemas, node.get("items", {}), write, depth)]
+    if kind == "object" or "properties" in node:
+        if depth >= 2:
+            return {}
+        out = {}
+        props = node.get("properties", {})
+        for key in ranked(props, write):
+            value = example(schemas, props[key], write, depth + 1)
+            if value not in ({}, [{}], [[{}]]):
+                out[key] = value
+            if len(out) == (3 if depth else 5):
+                break
+        return out
+    if node.get("enum"):
+        return next((e for e in node["enum"] if "UNSPECIFIED" not in e), node["enum"][0])
+    if kind == "boolean":
+        return True
+    if kind in ("integer", "number"):
+        return 1
+    if node.get("format") in ("int64", "uint64"):
+        return "1"
+    fmt = node.get("format")
+    if fmt == "date-time" or fmt == "google-datetime":
+        return "2026-01-01T09:00:00Z"
+    if fmt == "date":
+        return "2026-01-01"
+    return "…"
+
+
+def compact(value) -> str:
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
 def method_block(alias: str, path: list[str], name: str, method: dict, schemas: dict) -> str:
-    """Markdown section for one API method: example command, facts, params table."""
+    """Markdown section for one API method: example command, example output, params table."""
     required = {k: placeholder(alias, k, p, path) for k, p in ordered_params(method) if p.get("required")}
     cmd = f"gws {alias} {' '.join(path)} {name}"
     if required:
         cmd += f" --params '{json.dumps(required)}'"
-    body_ref = (method.get("request") or {}).get("$ref")
-    if body_ref:
-        cmd += " --json '{…}'"
+    body = method.get("request")
+    if body:
+        cmd += f" --json '{compact(example(schemas, body, write=True))}'"
     if method.get("supportsMediaUpload"):
         cmd += " [--upload FILE]"
     lines = [f"### `{name}`" + ("  ⚠️ write" if is_write(name, method) else ""), "",
-             clean(method.get("description", ""), 400, 400), "", "```bash", cmd, "```", "",
-             f"- HTTP: `{method.get('httpMethod')} {method.get('flatPath') or method.get('path')}`"]
-    if body_ref:
-        lines.append(f"- Body `--json`: `{body_ref}` — {schema_fields(schemas, body_ref)}")
-    response = (method.get("response") or {}).get("$ref")
-    if response:
-        lines.append(f"- Returns: `{response}`")
+             clean(method.get("description", ""), 400, 400), "", "```bash", cmd, "```", ""]
+    if method.get("response"):
+        lines.append(f"- Output: `{compact(example(schemas, method['response']))}`")
     params = ordered_params(method)
     if any(k == "pageToken" for k, _ in params):
         lines.append("- Paginated: add `--page-all` (NDJSON, one page per line)")
     if method.get("supportsMediaDownload"):
         lines.append("- Binary content: add `\"alt\": \"media\"` and `-o FILE`")
-    scopes = [s[len(SCOPE_PREFIX):] if s.startswith(SCOPE_PREFIX) else s for s in method.get("scopes") or []]
-    if scopes:
-        lines.append("- Scopes: " + ", ".join(f"`{s}`" for s in scopes[:4]) + (" …" if len(scopes) > 4 else ""))
     lines.append("")
     if params:
-        lines += ["| Param | In | Type | Req | Description |", "|---|---|---|---|---|"]
+        lines += ["| Param | Type | Req | Description |", "|---|---|---|---|"]
         for key, p in params:
             desc = clean(p.get("description", ""))
             enum = p.get("enum")
@@ -159,7 +203,7 @@ def method_block(alias: str, path: list[str], name: str, method: dict, schemas: 
             if "default" in p:
                 desc += f" Default `{p['default']}`."
             kind = p.get("type", "") + ("[]" if p.get("repeated") else "")
-            lines.append(f"| `{key}` | {p.get('location', '')} | {kind} | {'✓' if p.get('required') else ''} | {desc} |")
+            lines.append(f"| `{key}` | {kind} | {'✓' if p.get('required') else ''} | {desc} |")
         lines.append("")
     return "\n".join(lines)
 
@@ -210,7 +254,7 @@ def write_resource(out: Path, alias: str, title: str, version: str, path: list[s
     head = [f"# `gws {alias} {' '.join(path)}`", "",
             f"{title} API `{version}` — resource `{dotted}`. "
             f"Back to [{alias}](../index.md) · syntax and flags: [shared](../../shared.md).", "",
-            "Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. "
+            "Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). "
             f"Full request/response schema: `gws schema {alias}.{dotted}.<method>`.", ""]
     table = ["| Method | Write | Summary |", "|---|---|---|"]
     names = sorted(methods)

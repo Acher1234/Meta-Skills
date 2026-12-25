@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `calendars`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.calendars.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.calendars.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -22,12 +22,10 @@ Clears a primary calendar. This operation deletes all events associated with the
 gws calendar calendars clear --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `POST calendars/{calendarId}/clear`
-- Scopes: `calendar`, `calendar.calendars`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `delete`  ⚠️ write
 
@@ -37,12 +35,10 @@ Deletes a secondary calendar. Use calendars.clear for clearing all events on pri
 gws calendar calendars delete --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `DELETE calendars/{calendarId}`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `get`
 
@@ -52,43 +48,35 @@ Returns metadata for a calendar.
 gws calendar calendars get --params '{"calendarId": "primary"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}`
-- Returns: `Calendar`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`, `calendar.calendars.readonly` …
+- Output: `{"id":"…","summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `insert`  ⚠️ write
 
 Creates a secondary calendar. The authenticated user for the request is made the data owner of the new calendar. Note: We recommend to authenticate as the intended data owner of the calendar. You can use domain-wide delegation of authority to allow applications to act on behalf of a specific user. Don't use a service account for authentication.
 
 ```bash
-gws calendar calendars insert --json '{…}'
+gws calendar calendars insert --json '{"summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true},"location":"…"}'
 ```
 
-- HTTP: `POST calendars`
-- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
-- Returns: `Calendar`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
+- Output: `{"id":"…","summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true}}`
 
 ### `patch`  ⚠️ write
 
 Updates metadata for a calendar. This method supports patch semantics.
 
 ```bash
-gws calendar calendars patch --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar calendars patch --params '{"calendarId": "primary"}' --json '{"summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true},"location":"…"}'
 ```
 
-- HTTP: `PATCH calendars/{calendarId}`
-- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
-- Returns: `Calendar`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
+- Output: `{"id":"…","summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
 
 ### `transferOwnership`  ⚠️ write
 
@@ -98,28 +86,23 @@ Transfers a secondary calendar between users within a Google Workspace organizat
 gws calendar calendars transferOwnership --params '{"calendarId": "primary", "newDataOwner": "NEW_DATA_OWNER", "useAdminAccess": true}'
 ```
 
-- HTTP: `POST calendars/{calendarId}/transferOwnership`
-- Scopes: `calendar`, `calendar.calendars`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs, call the calendarList.list method. |
-| `newDataOwner` | query | string | ✓ | The email address of a user who will become the data owner of the calendar. |
-| `useAdminAccess` | query | boolean | ✓ | When true, the method runs using the user's Google Workspace administrator privileges. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs, call the calendarList.list method. |
+| `newDataOwner` | string | ✓ | The email address of a user who will become the data owner of the calendar. |
+| `useAdminAccess` | boolean | ✓ | When true, the method runs using the user's Google Workspace administrator privileges. |
 
 ### `update`  ⚠️ write
 
 Updates metadata for a calendar.
 
 ```bash
-gws calendar calendars update --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar calendars update --params '{"calendarId": "primary"}' --json '{"summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true},"location":"…"}'
 ```
 
-- HTTP: `PUT calendars/{calendarId}`
-- Body `--json`: `Calendar` — `autoAcceptInvitations`, `workingHours`, `location`, `dataOwner`, `summary`, `timeZone`, `id`, `etag`, …
-- Returns: `Calendar`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendars`
+- Output: `{"id":"…","summary":"…","description":"…","autoAcceptInvitations":true,"workingHours":{"workingHoursEnabled":true}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |

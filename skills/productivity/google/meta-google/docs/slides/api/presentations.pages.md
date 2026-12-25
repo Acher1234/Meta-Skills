@@ -2,7 +2,7 @@
 
 Google Slides API `v1` — resource `presentations.pages`. Back to [slides](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema slides.presentations.pages.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema slides.presentations.pages.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,15 +17,13 @@ Gets the latest version of the specified page in the presentation.
 gws slides presentations pages get --params '{"presentationId": "PRESENTATION_ID", "pageObjectId": "PAGE_OBJECT_ID"}'
 ```
 
-- HTTP: `GET v1/presentations/{presentationId}/pages/{pageObjectId}`
-- Returns: `Page`
-- Scopes: `drive`, `drive.file`, `drive.readonly`, `presentations` …
+- Output: `{"objectId":"…","pageType":"SLIDE","pageElements":[{"title":"…","description":"…","objectId":"…"}],"slideProperties":{"masterObjectId":"…","layoutObjectId":"…","isSkipped":true},"notesProperties":{"speakerNotesObjectId":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `presentationId` | path | string | ✓ | The ID of the presentation to retrieve. |
-| `pageObjectId` | path | string | ✓ | The object ID of the page to retrieve. |
-| `commentsViewMode` | query | string |  | The comments view mode to apply to the page. One of: `COMMENTS_VIEW_MODE_UNSPECIFIED`, `COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS`, `COMMENTS_VIEW_MODE_OMITTED`, `COMMENTS_VIEW_MODE_INCLUDED`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `presentationId` | string | ✓ | The ID of the presentation to retrieve. |
+| `pageObjectId` | string | ✓ | The object ID of the page to retrieve. |
+| `commentsViewMode` | string |  | The comments view mode to apply to the page. One of: `COMMENTS_VIEW_MODE_UNSPECIFIED`, `COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS`, `COMMENTS_VIEW_MODE_OMITTED`, `COMMENTS_VIEW_MODE_INCLUDED`. |
 
 ### `getThumbnail`
 
@@ -35,13 +33,11 @@ Generates a thumbnail of the latest version of the specified page in the present
 gws slides presentations pages getThumbnail --params '{"presentationId": "PRESENTATION_ID", "pageObjectId": "PAGE_OBJECT_ID"}'
 ```
 
-- HTTP: `GET v1/presentations/{presentationId}/pages/{pageObjectId}/thumbnail`
-- Returns: `Thumbnail`
-- Scopes: `drive`, `drive.file`, `drive.readonly`, `presentations` …
+- Output: `{"height":1,"contentUrl":"…","width":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `presentationId` | path | string | ✓ | The ID of the presentation to retrieve. |
-| `pageObjectId` | path | string | ✓ | The object ID of the page whose thumbnail to retrieve. |
-| `thumbnailProperties.mimeType` | query | string |  | The optional mime type of the thumbnail image. One of: `PNG`. |
-| `thumbnailProperties.thumbnailSize` | query | string |  | The optional thumbnail image size. One of: `THUMBNAIL_SIZE_UNSPECIFIED`, `LARGE`, `MEDIUM`, `SMALL`, `WIDTH2000_PX`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `presentationId` | string | ✓ | The ID of the presentation to retrieve. |
+| `pageObjectId` | string | ✓ | The object ID of the page whose thumbnail to retrieve. |
+| `thumbnailProperties.mimeType` | string |  | The optional mime type of the thumbnail image. One of: `PNG`. |
+| `thumbnailProperties.thumbnailSize` | string |  | The optional thumbnail image size. One of: `THUMBNAIL_SIZE_UNSPECIFIED`, `LARGE`, `MEDIUM`, `SMALL`, `WIDTH2000_PX`. |

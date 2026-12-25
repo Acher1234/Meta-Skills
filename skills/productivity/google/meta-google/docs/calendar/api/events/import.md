@@ -7,17 +7,14 @@ Google Calendar API `v3`. Resource index: [events](../events.md) · syntax and f
 Imports an event. This operation is used to add a private copy of an existing event to a calendar. Only events with an eventType of default may be imported. Deprecated behavior: If a non-default event is imported, its type will be changed to default and any event-type-specific properties it may have will be dropped.
 
 ```bash
-gws calendar events import --params '{"calendarId": "primary"}' --json '{…}'
+gws calendar events import --params '{"calendarId": "primary"}' --json '{"summary":"…","description":"…","start":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"},"end":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"},"source":{"title":"…","url":"…"}}'
 ```
 
-- HTTP: `POST calendars/{calendarId}/events/import`
-- Body `--json`: `Event` — `source`, `etag`, `id`, `attendeesOmitted`, `location`, `colorId`, `privateCopy`, `guestsCanModify`, …
-- Returns: `Event`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.events`, `calendar.events.owned`
+- Output: `{"id":"…","summary":"…","description":"…","start":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"},"end":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `conferenceDataVersion` | query | integer |  | Version number of conference data supported by the API client. |
-| `eventLabelVersion` | query | integer |  | Version number of the event label feature supported by the API client. |
-| `supportsAttachments` | query | boolean |  | Whether API client performing operation supports event attachments. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `conferenceDataVersion` | integer |  | Version number of conference data supported by the API client. |
+| `eventLabelVersion` | integer |  | Version number of the event label feature supported by the API client. |
+| `supportsAttachments` | boolean |  | Whether API client performing operation supports event attachments. |

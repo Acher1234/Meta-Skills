@@ -2,7 +2,7 @@
 
 Google Classroom API `v1` — resource `userProfiles`. Back to [classroom](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema classroom.userProfiles.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema classroom.userProfiles.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,10 +16,8 @@ Returns a user profile. This method returns the following error codes: * `PERMIS
 gws classroom userProfiles get --params '{"userId": "USER_ID"}'
 ```
 
-- HTTP: `GET v1/userProfiles/{userId}`
-- Returns: `UserProfile`
-- Scopes: `classroom.profile.emails`, `classroom.profile.photos`, `classroom.rosters`, `classroom.rosters.readonly`
+- Output: `{"id":"…","name":{"fullName":"…","givenName":"…","familyName":"…"},"emailAddress":"…","verifiedTeacher":true,"photoUrl":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | Identifier of the profile to return. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | Identifier of the profile to return. |

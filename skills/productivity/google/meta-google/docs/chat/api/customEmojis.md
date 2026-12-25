@@ -2,7 +2,7 @@
 
 Google Chat API `v1` — resource `customEmojis`. Back to [chat](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema chat.customEmojis.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema chat.customEmojis.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,13 +16,10 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a custom emoji. Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization. For more information, see Learn about custom emojis in Google Chat and Manage custom emoji permissions. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.customemojis`
 
 ```bash
-gws chat customEmojis create --json '{…}'
+gws chat customEmojis create --json '{"name":"…","payload":{"filename":"…","fileContent":"…"},"emojiName":"…"}'
 ```
 
-- HTTP: `POST v1/customEmojis`
-- Body `--json`: `CustomEmoji` — `payload`, `uid`, `emojiName`, `name`, `temporaryImageUri`
-- Returns: `CustomEmoji`
-- Scopes: `chat.customemojis`
+- Output: `{"name":"…","payload":{"filename":"…","fileContent":"…"},"uid":"…","emojiName":"…","temporaryImageUri":"…"}`
 
 ### `delete`  ⚠️ write
 
@@ -32,13 +29,11 @@ Deletes a custom emoji. By default, users can only delete custom emoji they crea
 gws chat customEmojis delete --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
 ```
 
-- HTTP: `DELETE v1/customEmojis/{customEmojisId}`
-- Returns: `Empty`
-- Scopes: `chat.customemojis`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the custom emoji to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the custom emoji to delete. |
 
 ### `get`
 
@@ -48,13 +43,11 @@ Returns details about a custom emoji. Custom emojis are only available for Googl
 gws chat customEmojis get --params '{"name": "customEmojis/CUSTOM_EMOJI_ID"}'
 ```
 
-- HTTP: `GET v1/customEmojis/{customEmojisId}`
-- Returns: `CustomEmoji`
-- Scopes: `chat.customemojis`, `chat.customemojis.readonly`
+- Output: `{"name":"…","payload":{"filename":"…","fileContent":"…"},"uid":"…","emojiName":"…","temporaryImageUri":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the custom emoji. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the custom emoji. |
 
 ### `list`
 
@@ -64,13 +57,11 @@ Lists custom emojis visible to the authenticated user. Custom emojis are only av
 gws chat customEmojis list
 ```
 
-- HTTP: `GET v1/customEmojis`
-- Returns: `ListCustomEmojisResponse`
+- Output: `{"nextPageToken":"…","customEmojis":[{"name":"…","uid":"…","emojiName":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `chat.customemojis`, `chat.customemojis.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `filter` | query | string |  | Optional. A query filter. Supports filtering by creator. |
-| `pageSize` | query | integer |  | Optional. The maximum number of custom emojis returned. |
-| `pageToken` | query | string |  | Optional. (If resuming from a previous query.) A page token received from a previous list custom emoji call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `filter` | string |  | Optional. A query filter. Supports filtering by creator. |
+| `pageSize` | integer |  | Optional. The maximum number of custom emojis returned. |
+| `pageToken` | string |  | Optional. (If resuming from a previous query.) A page token received from a previous list custom emoji call. |

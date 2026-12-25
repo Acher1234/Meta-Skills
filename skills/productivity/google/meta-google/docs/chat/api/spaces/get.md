@@ -10,11 +10,9 @@ Returns details about a space. For an example, see Get details about a space.
 gws chat spaces get --params '{"name": "spaces/SPACE_ID"}'
 ```
 
-- HTTP: `GET v1/spaces/{spacesId}`
-- Returns: `Space`
-- Scopes: `chat.admin.spaces`, `chat.admin.spaces.readonly`, `chat.app.spaces`, `chat.bot` …
+- Output: `{"name":"…","displayName":"…","type":"ROOM","importModeExpireTime":"2026-01-01T09:00:00Z","predefinedPermissionSettings":"COLLABORATION_SPACE"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the space, in the form `spaces/{space}`. |
-| `useAdminAccess` | query | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the space, in the form `spaces/{space}`. |
+| `useAdminAccess` | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. |

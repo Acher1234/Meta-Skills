@@ -10,21 +10,19 @@ Returns instances of the specified recurring event.
 gws calendar events instances --params '{"calendarId": "primary", "eventId": "EVENT_ID"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}/events/{eventId}/instances`
-- Returns: `Events`
+- Output: `{"summary":"…","description":"…","items":[{"id":"…","summary":"…","description":"…"}],"defaultReminders":[{"method":"…","minutes":1}],"accessRole":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.app.created`, `calendar.events`, `calendar.events.freebusy` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `eventId` | path | string | ✓ | Recurring event identifier. |
-| `alwaysIncludeEmail` | query | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. |
-| `maxAttendees` | query | integer |  | The maximum number of attendees to include in the response. |
-| `maxResults` | query | integer |  | Maximum number of events returned on one result page. |
-| `originalStart` | query | string |  | The original start time of the instance in the result. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `showDeleted` | query | boolean |  | Whether to include deleted events (with status equals "cancelled") in the result. |
-| `timeMax` | query | string |  | Upper bound (exclusive) for an event's start time to filter by. |
-| `timeMin` | query | string |  | Lower bound (inclusive) for an event's end time to filter by. |
-| `timeZone` | query | string |  | Time zone used in the response. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `eventId` | string | ✓ | Recurring event identifier. |
+| `alwaysIncludeEmail` | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. |
+| `maxAttendees` | integer |  | The maximum number of attendees to include in the response. |
+| `maxResults` | integer |  | Maximum number of events returned on one result page. |
+| `originalStart` | string |  | The original start time of the instance in the result. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `showDeleted` | boolean |  | Whether to include deleted events (with status equals "cancelled") in the result. |
+| `timeMax` | string |  | Upper bound (exclusive) for an event's start time to filter by. |
+| `timeMin` | string |  | Lower bound (inclusive) for an event's end time to filter by. |
+| `timeZone` | string |  | Time zone used in the response. |

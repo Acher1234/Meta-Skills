@@ -2,7 +2,7 @@
 
 Google Tasks API `v1` — resource `tasklists`. Back to [tasks](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema tasks.tasklists.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema tasks.tasklists.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -21,12 +21,10 @@ Deletes the authenticated user's specified task list. If the list contains assig
 gws tasks tasklists delete --params '{"tasklist": "@default"}'
 ```
 
-- HTTP: `DELETE tasks/v1/users/@me/lists/{tasklist}`
-- Scopes: `tasks`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `tasklist` | path | string | ✓ | Task list identifier. The default task list cannot be deleted. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `tasklist` | string | ✓ | Task list identifier. The default task list cannot be deleted. |
 
 ### `get`
 
@@ -36,26 +34,21 @@ Returns the authenticated user's specified task list.
 gws tasks tasklists get --params '{"tasklist": "@default"}'
 ```
 
-- HTTP: `GET tasks/v1/users/@me/lists/{tasklist}`
-- Returns: `TaskList`
-- Scopes: `tasks`, `tasks.readonly`
+- Output: `{"id":"…","title":"…","updated":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `tasklist` | path | string | ✓ | Task list identifier. Use "@default" to get the authenticated user's default task list. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `tasklist` | string | ✓ | Task list identifier. Use "@default" to get the authenticated user's default task list. |
 
 ### `insert`  ⚠️ write
 
 Creates a new task list and adds it to the authenticated user's task lists. A user can have up to 2000 lists at a time.
 
 ```bash
-gws tasks tasklists insert --json '{…}'
+gws tasks tasklists insert --json '{"title":"…"}'
 ```
 
-- HTTP: `POST tasks/v1/users/@me/lists`
-- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
-- Returns: `TaskList`
-- Scopes: `tasks`
+- Output: `{"id":"…","title":"…","updated":"…"}`
 
 ### `list`
 
@@ -65,46 +58,38 @@ Returns all the authenticated user's task lists. A user can have up to 2000 list
 gws tasks tasklists list
 ```
 
-- HTTP: `GET tasks/v1/users/@me/lists`
-- Returns: `TaskLists`
+- Output: `{"items":[{"id":"…","title":"…","updated":"…"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `tasks`, `tasks.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `maxResults` | query | integer |  | Optional. Maximum number of task lists returned on one page. |
-| `pageToken` | query | string |  | Optional. Token specifying the result page to return. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `maxResults` | integer |  | Optional. Maximum number of task lists returned on one page. |
+| `pageToken` | string |  | Optional. Token specifying the result page to return. |
 
 ### `patch`  ⚠️ write
 
 Updates the authenticated user's specified task list. This method supports patch semantics.
 
 ```bash
-gws tasks tasklists patch --params '{"tasklist": "@default"}' --json '{…}'
+gws tasks tasklists patch --params '{"tasklist": "@default"}' --json '{"title":"…"}'
 ```
 
-- HTTP: `PATCH tasks/v1/users/@me/lists/{tasklist}`
-- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
-- Returns: `TaskList`
-- Scopes: `tasks`
+- Output: `{"id":"…","title":"…","updated":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `tasklist` | path | string | ✓ | Task list identifier. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `tasklist` | string | ✓ | Task list identifier. |
 
 ### `update`  ⚠️ write
 
 Updates the authenticated user's specified task list.
 
 ```bash
-gws tasks tasklists update --params '{"tasklist": "@default"}' --json '{…}'
+gws tasks tasklists update --params '{"tasklist": "@default"}' --json '{"title":"…"}'
 ```
 
-- HTTP: `PUT tasks/v1/users/@me/lists/{tasklist}`
-- Body `--json`: `TaskList` — `updated`, `kind`, `title`, `etag`, `selfLink`, `id`
-- Returns: `TaskList`
-- Scopes: `tasks`
+- Output: `{"id":"…","title":"…","updated":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `tasklist` | path | string | ✓ | Task list identifier. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `tasklist` | string | ✓ | Task list identifier. |

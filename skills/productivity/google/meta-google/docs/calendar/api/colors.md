@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `colors`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.colors.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.colors.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,6 +16,4 @@ Returns the color definitions for calendars and events.
 gws calendar colors get
 ```
 
-- HTTP: `GET colors`
-- Returns: `Colors`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.calendarlist`, `calendar.calendarlist.readonly` …
+- Output: `{"updated":"2026-01-01T09:00:00Z"}`

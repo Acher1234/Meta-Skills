@@ -7,14 +7,11 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 Sets values in one or more ranges of a spreadsheet. For more information, see Read, write, and search metadata. The caller must specify the spreadsheet ID, a valueInputOption, and one or more DataFilterValueRanges.
 
 ```bash
-gws sheets spreadsheets values batchUpdateByDataFilter --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'
+gws sheets spreadsheets values batchUpdateByDataFilter --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{"data":[{"values":[["…"]],"majorDimension":"ROWS"}],"responseValueRenderOption":"FORMATTED_VALUE","includeValuesInResponse":true,"valueInputOption":"RAW","responseDateTimeRenderOption":"SERIAL_NUMBER"}'
 ```
 
-- HTTP: `POST v4/spreadsheets/{spreadsheetId}/values:batchUpdateByDataFilter`
-- Body `--json`: `BatchUpdateValuesByDataFilterRequest` — `data`, `responseValueRenderOption`, `includeValuesInResponse`, `valueInputOption`, `responseDateTimeRenderOption`
-- Returns: `BatchUpdateValuesByDataFilterResponse`
-- Scopes: `drive`, `drive.file`, `spreadsheets`
+- Output: `{"totalUpdatedSheets":1,"totalUpdatedRows":1,"spreadsheetId":"…","totalUpdatedCells":1,"responses":[{"updatedRange":"…","updatedCells":1,"updatedColumns":1}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `spreadsheetId` | path | string | ✓ | The ID of the spreadsheet to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `spreadsheetId` | string | ✓ | The ID of the spreadsheet to update. |

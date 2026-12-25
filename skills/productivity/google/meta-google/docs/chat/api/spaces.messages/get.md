@@ -10,11 +10,9 @@ Returns details about a message. For an example, see Get details about a message
 gws chat spaces messages get --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID"}'
 ```
 
-- HTTP: `GET v1/spaces/{spacesId}/messages/{messagesId}`
-- Returns: `Message`
-- Scopes: `chat.app.messages.readonly`, `chat.bot`, `chat.messages`, `chat.messages.readonly`
+- Output: `{"name":"…","text":"…","attachment":[{"name":"…","downloadUri":"…","contentName":"…"}],"threadReply":true,"cards":[{"name":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the message. |
-| `markupSyntax` | query | string |  | Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. One of: `MARKUP_SYNTAX_UNSPECIFIED`, `MARKUP_SYNTAX_CHAT`, `MARKUP_SYNTAX_MARKDOWN`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the message. |
+| `markupSyntax` | string |  | Optional. Specifies the desired output syntax for the Chat message `formatted_text` field. One of: `MARKUP_SYNTAX_UNSPECIFIED`, `MARKUP_SYNTAX_CHAT`, `MARKUP_SYNTAX_MARKDOWN`. |

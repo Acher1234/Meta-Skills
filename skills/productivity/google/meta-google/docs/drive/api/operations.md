@@ -2,7 +2,7 @@
 
 Google Drive API `v3` — resource `operations`. Back to [drive](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema drive.operations.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema drive.operations.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,10 +16,8 @@ Gets the latest state of a long-running operation. Clients can use this method t
 gws drive operations get --params '{"name": "NAME"}'
 ```
 
-- HTTP: `GET operations/{name}`
-- Returns: `Operation`
-- Scopes: `drive`, `drive.file`, `drive.meet.readonly`, `drive.readonly`
+- Output: `{"name":"…","done":true,"error":{"code":1,"message":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | The name of the operation resource. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | The name of the operation resource. |

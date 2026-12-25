@@ -10,11 +10,9 @@ Returns an announcement. This method returns the following error codes: * `PERMI
 gws classroom courses announcements get --params '{"courseId": "COURSE_ID", "id": "ANNOUNCEMENT_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/announcements/{id}`
-- Returns: `Announcement`
-- Scopes: `classroom.announcements`, `classroom.announcements.readonly`
+- Output: `{"id":"…","text":"…","individualStudentsOptions":{"studentIds":["…"]},"alternateLink":"…","scheduledTime":"2026-01-01T09:00:00Z"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the announcement. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the announcement. |

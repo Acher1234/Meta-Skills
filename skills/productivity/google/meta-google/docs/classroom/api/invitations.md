@@ -2,7 +2,7 @@
 
 Google Classroom API `v1` — resource `invitations`. Back to [classroom](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema classroom.invitations.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema classroom.invitations.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -20,26 +20,21 @@ Accepts an invitation, removing it and adding the invited user to the teachers o
 gws classroom invitations accept --params '{"id": "INVITATION_ID"}'
 ```
 
-- HTTP: `POST v1/invitations/{id}:accept`
-- Returns: `Empty`
-- Scopes: `classroom.rosters`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `id` | path | string | ✓ | Identifier of the invitation to accept. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `id` | string | ✓ | Identifier of the invitation to accept. |
 
 ### `create`  ⚠️ write
 
 Creates an invitation. Only one invitation for a user and course may exist at a time. Delete and re-create an invitation to make changes. This method returns the following error codes: * `PERMISSION_DENIED` if the requesting user is not permitted to create invitations for this course or for access errors. * `NOT_FOUND` if the course or the user does not exist.
 
 ```bash
-gws classroom invitations create --json '{…}'
+gws classroom invitations create --json '{"role":"STUDENT"}'
 ```
 
-- HTTP: `POST v1/invitations`
-- Body `--json`: `Invitation` — `id`, `userId`, `role`, `courseId`
-- Returns: `Invitation`
-- Scopes: `classroom.rosters`
+- Output: `{"id":"…","role":"STUDENT","userId":"…","courseId":"…"}`
 
 ### `delete`  ⚠️ write
 
@@ -49,13 +44,11 @@ Deletes an invitation. This method returns the following error codes: * `PERMISS
 gws classroom invitations delete --params '{"id": "INVITATION_ID"}'
 ```
 
-- HTTP: `DELETE v1/invitations/{id}`
-- Returns: `Empty`
-- Scopes: `classroom.rosters`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `id` | path | string | ✓ | Identifier of the invitation to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `id` | string | ✓ | Identifier of the invitation to delete. |
 
 ### `get`
 
@@ -65,13 +58,11 @@ Returns an invitation. This method returns the following error codes: * `PERMISS
 gws classroom invitations get --params '{"id": "INVITATION_ID"}'
 ```
 
-- HTTP: `GET v1/invitations/{id}`
-- Returns: `Invitation`
-- Scopes: `classroom.rosters`, `classroom.rosters.readonly`
+- Output: `{"id":"…","role":"STUDENT","userId":"…","courseId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `id` | path | string | ✓ | Identifier of the invitation to return. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `id` | string | ✓ | Identifier of the invitation to return. |
 
 ### `list`
 
@@ -81,14 +72,12 @@ Returns a list of invitations that the requesting user is permitted to view, res
 gws classroom invitations list
 ```
 
-- HTTP: `GET v1/invitations`
-- Returns: `ListInvitationsResponse`
+- Output: `{"nextPageToken":"…","invitations":[{"id":"…","role":"STUDENT","userId":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `classroom.rosters`, `classroom.rosters.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | query | string |  | Restricts returned invitations to those for a course with the specified identifier. |
-| `pageSize` | query | integer |  | Maximum number of items to return. |
-| `pageToken` | query | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
-| `userId` | query | string |  | Restricts returned invitations to those for a specific user. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string |  | Restricts returned invitations to those for a course with the specified identifier. |
+| `pageSize` | integer |  | Maximum number of items to return. |
+| `pageToken` | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
+| `userId` | string |  | Restricts returned invitations to those for a specific user. |

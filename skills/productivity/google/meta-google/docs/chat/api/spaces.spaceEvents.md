@@ -2,7 +2,7 @@
 
 Google Chat API `v1` — resource `spaces.spaceEvents`. Back to [chat](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema chat.spaces.spaceEvents.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema chat.spaces.spaceEvents.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,13 +17,11 @@ Returns an event from a Google Chat space. The event payload contains the most r
 gws chat spaces spaceEvents get --params '{"name": "spaces/SPACE_ID/spaceEvents/SPACE_EVENT_ID"}'
 ```
 
-- HTTP: `GET v1/spaces/{spacesId}/spaceEvents/{spaceEventsId}`
-- Returns: `SpaceEvent`
-- Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.memberships` …
+- Output: `{"name":"…","eventType":"…","eventTime":"2026-01-01T09:00:00Z"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the space event. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. The resource name of the space event. |
 
 ### `list`
 
@@ -33,14 +31,12 @@ Lists events from a Google Chat space. For each event, the payload contains the 
 gws chat spaces spaceEvents list --params '{"parent": "spaces/SPACE_ID"}'
 ```
 
-- HTTP: `GET v1/spaces/{spacesId}/spaceEvents`
-- Returns: `ListSpaceEventsResponse`
+- Output: `{"nextPageToken":"…","spaceEvents":[{"name":"…","eventType":"…","eventTime":"2026-01-01T09:00:00Z"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.memberships` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. Resource name of the Google Chat space where the events occurred. |
-| `filter` | query | string |  | Required. A query filter. You must specify at least one event type (`event_type`) using the has `:` operator. |
-| `pageSize` | query | integer |  | Optional. The maximum number of space events returned. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous list space events call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. Resource name of the Google Chat space where the events occurred. |
+| `filter` | string |  | Required. A query filter. You must specify at least one event type (`event_type`) using the has `:` operator. |
+| `pageSize` | integer |  | Optional. The maximum number of space events returned. |
+| `pageToken` | string |  | Optional. A page token, received from a previous list space events call. |

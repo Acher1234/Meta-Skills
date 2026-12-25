@@ -10,11 +10,9 @@ Generates a CSE token which can be used to create or update CSE files.
 gws drive files generateCseToken
 ```
 
-- HTTP: `GET files/generateCseToken`
-- Returns: `GenerateCseTokenResponse`
-- Scopes: `drive`
+- Output: `{"jwt":"…","currentKaclsId":"1","currentKaclsName":"…","fileId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | query | string |  | The ID of the file for which the JWT should be generated. |
-| `parent` | query | string |  | The ID of the expected parent of the file. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string |  | The ID of the file for which the JWT should be generated. |
+| `parent` | string |  | The ID of the expected parent of the file. |

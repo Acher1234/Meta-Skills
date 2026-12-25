@@ -7,14 +7,11 @@ Google Sheets API `v4`. Resource index: [spreadsheets.values](../spreadsheets.va
 Sets values in one or more ranges of a spreadsheet. The caller must specify the spreadsheet ID, a valueInputOption, and one or more ValueRanges.
 
 ```bash
-gws sheets spreadsheets values batchUpdate --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{…}'
+gws sheets spreadsheets values batchUpdate --params '{"spreadsheetId": "SPREADSHEET_ID"}' --json '{"valueInputOption":"RAW","includeValuesInResponse":true,"responseValueRenderOption":"FORMATTED_VALUE","data":[{"values":[["…"]],"range":"…","majorDimension":"ROWS"}],"responseDateTimeRenderOption":"SERIAL_NUMBER"}'
 ```
 
-- HTTP: `POST v4/spreadsheets/{spreadsheetId}/values:batchUpdate`
-- Body `--json`: `BatchUpdateValuesRequest` — `valueInputOption`, `includeValuesInResponse`, `responseValueRenderOption`, `data`, `responseDateTimeRenderOption`
-- Returns: `BatchUpdateValuesResponse`
-- Scopes: `drive`, `drive.file`, `spreadsheets`
+- Output: `{"totalUpdatedCells":1,"spreadsheetId":"…","totalUpdatedSheets":1,"totalUpdatedRows":1,"totalUpdatedColumns":1}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `spreadsheetId` | path | string | ✓ | The ID of the spreadsheet to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `spreadsheetId` | string | ✓ | The ID of the spreadsheet to update. |

@@ -10,14 +10,12 @@ Gets metadata for Classroom add-ons in the context of a specific post. To mainta
 gws classroom courses announcements getAddOnContext --params '{"courseId": "COURSE_ID", "itemId": "ITEM_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/announcements/{itemId}/addOnContext`
-- Returns: `AddOnContext`
-- Scopes: `classroom.addons.student`, `classroom.addons.teacher`
+- Output: `{"itemId":"…","studentContext":{"submissionId":"…"},"courseId":"…","supportsStudentWork":true,"postId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `itemId` | path | string | ✓ | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. |
-| `addOnToken` | query | string |  | Optional. Token that authorizes the request. |
-| `attachmentId` | query | string |  | Optional. The identifier of the attachment. |
-| `postId` | query | string |  | Optional. Deprecated, use `item_id` instead. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `itemId` | string | ✓ | Identifier of the `Announcement`, `CourseWork`, or `CourseWorkMaterial` under which the attachment is attached. |
+| `addOnToken` | string |  | Optional. Token that authorizes the request. |
+| `attachmentId` | string |  | Optional. The identifier of the attachment. |
+| `postId` | string |  | Optional. Deprecated, use `item_id` instead. |

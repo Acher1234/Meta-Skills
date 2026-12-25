@@ -2,7 +2,7 @@
 
 Gmail API `v1` — resource `users.settings.forwardingAddresses`. Back to [gmail](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema gmail.users.settings.forwardingAddresses.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema gmail.users.settings.forwardingAddresses.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,17 +16,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a forwarding address. If ownership verification is required, a message will be sent to the recipient and the resource's verification status will be set to `pending`; otherwise, the resource will be created with verification status set to `accepted`. For more information, see Manage email forwarding.
 
 ```bash
-gws gmail users settings forwardingAddresses create --params '{"userId": "me"}' --json '{…}'
+gws gmail users settings forwardingAddresses create --params '{"userId": "me"}' --json '{"forwardingEmail":"…","verificationStatus":"verificationStatusUnspecified"}'
 ```
 
-- HTTP: `POST gmail/v1/users/{userId}/settings/forwardingAddresses`
-- Body `--json`: `ForwardingAddress` — `forwardingEmail`, `verificationStatus`
-- Returns: `ForwardingAddress`
-- Scopes: `gmail.settings.sharing`
+- Output: `{"forwardingEmail":"…","verificationStatus":"verificationStatusUnspecified"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
 
 ### `delete`  ⚠️ write
 
@@ -36,13 +33,11 @@ Deletes the specified forwarding address and revokes any verification that may h
 gws gmail users settings forwardingAddresses delete --params '{"userId": "me", "forwardingEmail": "FORWARDING_EMAIL"}'
 ```
 
-- HTTP: `DELETE gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}`
-- Scopes: `gmail.settings.sharing`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
-| `forwardingEmail` | path | string | ✓ | The forwarding address to be deleted. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
+| `forwardingEmail` | string | ✓ | The forwarding address to be deleted. |
 
 ### `get`
 
@@ -52,14 +47,12 @@ Gets the specified forwarding address. For more information, see Manage email fo
 gws gmail users settings forwardingAddresses get --params '{"userId": "me", "forwardingEmail": "FORWARDING_EMAIL"}'
 ```
 
-- HTTP: `GET gmail/v1/users/{userId}/settings/forwardingAddresses/{forwardingEmail}`
-- Returns: `ForwardingAddress`
-- Scopes: `https://mail.google.com/`, `gmail.modify`, `gmail.readonly`, `gmail.settings.basic`
+- Output: `{"forwardingEmail":"…","verificationStatus":"verificationStatusUnspecified"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
-| `forwardingEmail` | path | string | ✓ | The forwarding address to be retrieved. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
+| `forwardingEmail` | string | ✓ | The forwarding address to be retrieved. |
 
 ### `list`
 
@@ -69,10 +62,8 @@ Lists the forwarding addresses for the specified account. For more information, 
 gws gmail users settings forwardingAddresses list --params '{"userId": "me"}'
 ```
 
-- HTTP: `GET gmail/v1/users/{userId}/settings/forwardingAddresses`
-- Returns: `ListForwardingAddressesResponse`
-- Scopes: `https://mail.google.com/`, `gmail.modify`, `gmail.readonly`, `gmail.settings.basic`
+- Output: `{"forwardingAddresses":[{"forwardingEmail":"…","verificationStatus":"verificationStatusUnspecified"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | User's email address. The special value "me" can be used to indicate the authenticated user. Default `me`. |

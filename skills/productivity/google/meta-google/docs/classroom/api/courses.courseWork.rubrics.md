@@ -2,7 +2,7 @@
 
 Google Classroom API `v1` — resource `courses.courseWork.rubrics`. Back to [classroom](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema classroom.courses.courseWork.rubrics.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema classroom.courses.courseWork.rubrics.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,18 +17,15 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a rubric. The requesting user and course owner must have rubrics creation capabilities. For details, see licensing requirements. For further details, see Rubrics structure and known limitations. This request must be made by the Google Cloud console of the OAuth client ID used to create the parent course work item.
 
 ```bash
-gws classroom courses courseWork rubrics create --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID"}' --json '{…}'
+gws classroom courses courseWork rubrics create --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID"}' --json '{"criteria":[{"title":"…","description":"…"}]}'
 ```
 
-- HTTP: `POST v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics`
-- Body `--json`: `Rubric` — `courseId`, `updateTime`, `id`, `courseWorkId`, `sourceSpreadsheetId`, `creationTime`, `criteria`
-- Returns: `Rubric`
-- Scopes: `classroom.coursework.students`
+- Output: `{"id":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","courseWorkId":"…","sourceSpreadsheetId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `courseWorkId` | path | string | ✓ | Required. Identifier of the course work. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `courseWorkId` | string | ✓ | Required. Identifier of the course work. |
 
 ### `delete`  ⚠️ write
 
@@ -38,15 +35,13 @@ Deletes a rubric. The requesting user and course owner must have rubrics creatio
 gws classroom courses courseWork rubrics delete --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "RUBRIC_ID"}'
 ```
 
-- HTTP: `DELETE v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}`
-- Returns: `Empty`
-- Scopes: `classroom.coursework.students`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `courseWorkId` | path | string | ✓ | Required. Identifier of the course work. |
-| `id` | path | string | ✓ | Required. Identifier of the rubric. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `courseWorkId` | string | ✓ | Required. Identifier of the course work. |
+| `id` | string | ✓ | Required. Identifier of the rubric. |
 
 ### `get`
 
@@ -56,15 +51,13 @@ Returns a rubric. This method returns the following error codes: * `PERMISSION_D
 gws classroom courses courseWork rubrics get --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "RUBRIC_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}`
-- Returns: `Rubric`
-- Scopes: `classroom.coursework.me`, `classroom.coursework.me.readonly`, `classroom.coursework.students`, `classroom.coursework.students.readonly`
+- Output: `{"id":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","courseWorkId":"…","sourceSpreadsheetId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `courseWorkId` | path | string | ✓ | Required. Identifier of the course work. |
-| `id` | path | string | ✓ | Required. Identifier of the rubric. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `courseWorkId` | string | ✓ | Required. Identifier of the course work. |
+| `id` | string | ✓ | Required. Identifier of the rubric. |
 
 ### `list`
 
@@ -74,34 +67,29 @@ Returns a list of rubrics that the requester is permitted to view. This method r
 gws classroom courses courseWork rubrics list --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID"}'
 ```
 
-- HTTP: `GET v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics`
-- Returns: `ListRubricsResponse`
+- Output: `{"rubrics":[{"id":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `classroom.coursework.me`, `classroom.coursework.me.readonly`, `classroom.coursework.students`, `classroom.coursework.students.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `courseWorkId` | path | string | ✓ | Required. Identifier of the course work. |
-| `pageSize` | query | integer |  | The maximum number of rubrics to return. |
-| `pageToken` | query | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `courseWorkId` | string | ✓ | Required. Identifier of the course work. |
+| `pageSize` | integer |  | The maximum number of rubrics to return. |
+| `pageToken` | string |  | nextPageToken value returned from a previous list call, indicating that the subsequent page of results should be returned. |
 
 ### `patch`  ⚠️ write
 
 Updates a rubric. See google.classroom.v1.Rubric for details of which fields can be updated. Rubric update capabilities are limited once grading has started. The requesting user and course owner must have rubrics creation capabilities. For details, see licensing requirements. This request must be made by the Google Cloud console of the OAuth client ID used to create the parent course work item.
 
 ```bash
-gws classroom courses courseWork rubrics patch --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "RUBRIC_ID"}' --json '{…}'
+gws classroom courses courseWork rubrics patch --params '{"courseId": "COURSE_ID", "courseWorkId": "COURSE_WORK_ID", "id": "RUBRIC_ID"}' --json '{"criteria":[{"title":"…","description":"…"}]}'
 ```
 
-- HTTP: `PATCH v1/courses/{courseId}/courseWork/{courseWorkId}/rubrics/{id}`
-- Body `--json`: `Rubric` — `courseId`, `updateTime`, `id`, `courseWorkId`, `sourceSpreadsheetId`, `creationTime`, `criteria`
-- Returns: `Rubric`
-- Scopes: `classroom.coursework.students`
+- Output: `{"id":"…","courseId":"…","updateTime":"2026-01-01T09:00:00Z","courseWorkId":"…","sourceSpreadsheetId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Required. Identifier of the course. |
-| `courseWorkId` | path | string | ✓ | Required. Identifier of the course work. |
-| `id` | path | string | ✓ | Optional. Identifier of the rubric. |
-| `updateMask` | query | string |  | Optional. Mask that identifies which fields on the rubric to update. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Required. Identifier of the course. |
+| `courseWorkId` | string | ✓ | Required. Identifier of the course work. |
+| `id` | string | ✓ | Optional. Identifier of the rubric. |
+| `updateMask` | string |  | Optional. Mask that identifies which fields on the rubric to update. |

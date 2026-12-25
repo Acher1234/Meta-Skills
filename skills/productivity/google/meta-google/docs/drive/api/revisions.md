@@ -2,7 +2,7 @@
 
 Google Drive API `v3` — resource `revisions`. Back to [drive](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema drive.revisions.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema drive.revisions.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -19,13 +19,11 @@ Permanently deletes a file version. You can only delete revisions for files with
 gws drive revisions delete --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}'
 ```
 
-- HTTP: `DELETE files/{fileId}/revisions/{revisionId}`
-- Scopes: `drive`, `drive.appdata`, `drive.file`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `revisionId` | path | string | ✓ | The ID of the revision. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `revisionId` | string | ✓ | The ID of the revision. |
 
 ### `get`
 
@@ -35,16 +33,14 @@ Gets a revision's metadata or content by ID. For more information, see Manage fi
 gws drive revisions get --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/revisions/{revisionId}`
-- Returns: `Revision`
+- Output: `{"id":"…","lastModifyingUser":{"displayName":"…","emailAddress":"…","photoLink":"…"},"md5Checksum":"…","originalFilename":"…","publishAuto":true}`
 - Binary content: add `"alt": "media"` and `-o FILE`
-- Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.meet.readonly` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `revisionId` | path | string | ✓ | The ID of the revision. |
-| `acknowledgeAbuse` | query | boolean |  | Whether the user is acknowledging the risk of downloading known malware or other abusive files. Default `false`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `revisionId` | string | ✓ | The ID of the revision. |
+| `acknowledgeAbuse` | boolean |  | Whether the user is acknowledging the risk of downloading known malware or other abusive files. Default `false`. |
 
 ### `list`
 
@@ -54,31 +50,26 @@ Lists a file's revisions. For more information, see Manage file revisions. **Imp
 gws drive revisions list --params '{"fileId": "FILE_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/revisions`
-- Returns: `RevisionList`
+- Output: `{"nextPageToken":"…","revisions":[{"id":"…","md5Checksum":"…","originalFilename":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.meet.readonly` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `pageSize` | query | integer |  | The maximum number of revisions to return. Default `200`. |
-| `pageToken` | query | string |  | The token for continuing a previous list request on the next page. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `pageSize` | integer |  | The maximum number of revisions to return. Default `200`. |
+| `pageToken` | string |  | The token for continuing a previous list request on the next page. |
 
 ### `update`  ⚠️ write
 
 Updates a revision with patch semantics. For more information, see Manage file revisions.
 
 ```bash
-gws drive revisions update --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}' --json '{…}'
+gws drive revisions update --params '{"fileId": "FILE_ID", "revisionId": "REVISION_ID"}' --json '{"publishAuto":true,"published":true,"publishedOutsideDomain":true,"keepForever":true}'
 ```
 
-- HTTP: `PATCH files/{fileId}/revisions/{revisionId}`
-- Body `--json`: `Revision` — `lastModifyingUser`, `kind`, `md5Checksum`, `originalFilename`, `exportLinks`, `publishAuto`, `id`, `published`, …
-- Returns: `Revision`
-- Scopes: `drive`, `drive.appdata`, `drive.file`
+- Output: `{"id":"…","lastModifyingUser":{"displayName":"…","emailAddress":"…","photoLink":"…"},"md5Checksum":"…","originalFilename":"…","publishAuto":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `revisionId` | path | string | ✓ | The ID of the revision. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `revisionId` | string | ✓ | The ID of the revision. |

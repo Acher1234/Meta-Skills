@@ -7,14 +7,11 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 Update a contact's photo. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
-gws people people updateContactPhoto --params '{"resourceName": "people/PEOPLE_ID"}' --json '{…}'
+gws people people updateContactPhoto --params '{"resourceName": "people/PEOPLE_ID"}' --json '{"sources":["READ_SOURCE_TYPE_PROFILE"],"photoBytes":"…","personFields":"…"}'
 ```
 
-- HTTP: `PATCH v1/people/{peopleId}:updateContactPhoto`
-- Body `--json`: `UpdateContactPhotoRequest` — `sources`, `photoBytes`, `personFields`
-- Returns: `UpdateContactPhotoResponse`
-- Scopes: `contacts`
+- Output: `{"person":{"resourceName":"…","ageRange":"LESS_THAN_EIGHTEEN"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `resourceName` | path | string | ✓ | Required. Person resource name |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `resourceName` | string | ✓ | Required. Person resource name |

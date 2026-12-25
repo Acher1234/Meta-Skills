@@ -10,16 +10,14 @@ Lists the messages in the user's mailbox. For more information, see List Gmail m
 gws gmail users messages list --params '{"userId": "me"}'
 ```
 
-- HTTP: `GET gmail/v1/users/{userId}/messages`
-- Returns: `ListMessagesResponse`
+- Output: `{"nextPageToken":"…","messages":[{"id":"…","raw":"…","sizeEstimate":1}],"resultSizeEstimate":1}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `https://mail.google.com/`, `gmail.messages`, `gmail.messages.readonly`, `gmail.metadata` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `userId` | path | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
-| `includeSpamTrash` | query | boolean |  | Include messages from `SPAM` and `TRASH` in the results. Default `false`. |
-| `labelIds` | query | string[] |  | Only return messages with labels that match all of the specified label IDs. |
-| `maxResults` | query | integer |  | Maximum number of messages to return. Default `100`. |
-| `pageToken` | query | string |  | Page token to retrieve a specific page of results in the list. |
-| `q` | query | string |  | Only return messages matching the specified query. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `userId` | string | ✓ | The user's email address. The special value `me` can be used to indicate the authenticated user. Default `me`. |
+| `includeSpamTrash` | boolean |  | Include messages from `SPAM` and `TRASH` in the results. Default `false`. |
+| `labelIds` | string[] |  | Only return messages with labels that match all of the specified label IDs. |
+| `maxResults` | integer |  | Maximum number of messages to return. Default `100`. |
+| `pageToken` | string |  | Page token to retrieve a specific page of results in the list. |
+| `q` | string |  | Only return messages matching the specified query. |

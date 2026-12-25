@@ -2,7 +2,7 @@
 
 Workspace Events API `v1` — resource `subscriptions`. Back to [events](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema events.subscriptions.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema events.subscriptions.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -18,17 +18,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a Google Workspace subscription. To learn how to use this method, see Create a Google Workspace subscription. For a subscription on a Chat target resource, you can create a subscription as: - A Chat app subscribing to space events where the app is a member by specifying an authorization scope that begins with `chat.app` and getting one-time administrator approval.
 
 ```bash
-gws events subscriptions create --json '{…}'
+gws events subscriptions create --json '{"name":"…","payloadOptions":{"fieldMask":"…","includeResource":true},"ttl":"…","targetResource":"…","driveOptions":{"includeDescendants":true}}'
 ```
 
-- HTTP: `POST v1/subscriptions`
-- Body `--json`: `Subscription` — `userAuthority`, `name`, `state`, `etag`, `payloadOptions`, `authority`, `ttl`, `targetResource`, …
-- Returns: `Operation`
-- Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.all.users.readstate.readonly` …
+- Output: `{"name":"…","error":{"message":"…","code":1},"done":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `validateOnly` | query | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't create the subscription. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `validateOnly` | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't create the subscription. |
 
 ### `delete`  ⚠️ write
 
@@ -38,16 +35,14 @@ Deletes a Google Workspace subscription. To learn how to use this method, see De
 gws events subscriptions delete --params '{"name": "subscriptions/SUBSCRIPTION_ID"}'
 ```
 
-- HTTP: `DELETE v1/subscriptions/{subscriptionsId}`
-- Returns: `Operation`
-- Scopes: `chat.bot`, `chat.memberships`, `chat.memberships.readonly`, `chat.messages` …
+- Output: `{"name":"…","error":{"message":"…","code":1},"done":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription to delete. |
-| `allowMissing` | query | boolean |  | Optional. If set to `true` and the subscription isn't found, the request succeeds but doesn't delete the subscription. |
-| `etag` | query | string |  | Optional. Etag of the subscription. |
-| `validateOnly` | query | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't delete the subscription. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the subscription to delete. |
+| `allowMissing` | boolean |  | Optional. If set to `true` and the subscription isn't found, the request succeeds but doesn't delete the subscription. |
+| `etag` | string |  | Optional. Etag of the subscription. |
+| `validateOnly` | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't delete the subscription. |
 
 ### `get`
 
@@ -57,13 +52,11 @@ Gets details about a Google Workspace subscription. To learn how to use this met
 gws events subscriptions get --params '{"name": "subscriptions/SUBSCRIPTION_ID"}'
 ```
 
-- HTTP: `GET v1/subscriptions/{subscriptionsId}`
-- Returns: `Subscription`
-- Scopes: `chat.bot`, `chat.memberships`, `chat.memberships.readonly`, `chat.messages` …
+- Output: `{"name":"…","userAuthority":"…","state":"ACTIVE","payloadOptions":{"fieldMask":"…","includeResource":true},"authority":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the subscription. |
 
 ### `list`
 
@@ -73,49 +66,41 @@ Lists Google Workspace subscriptions. To learn how to use this method, see List 
 gws events subscriptions list
 ```
 
-- HTTP: `GET v1/subscriptions`
-- Returns: `ListSubscriptionsResponse`
+- Output: `{"subscriptions":[{"name":"…","userAuthority":"…","state":"ACTIVE"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `chat.bot`, `chat.memberships`, `chat.memberships.readonly`, `chat.messages` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `filter` | query | string |  | Required. A query filter. You can filter subscriptions by event type (`event_types`) and target resource (`target_resource`). |
-| `pageSize` | query | integer |  | Optional. The maximum number of subscriptions to return. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous list subscriptions call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `filter` | string |  | Required. A query filter. You can filter subscriptions by event type (`event_types`) and target resource (`target_resource`). |
+| `pageSize` | integer |  | Optional. The maximum number of subscriptions to return. |
+| `pageToken` | string |  | Optional. A page token, received from a previous list subscriptions call. |
 
 ### `patch`  ⚠️ write
 
 Updates or renews a Google Workspace subscription. To learn how to use this method, see Update or renew a Google Workspace subscription. For a subscription on a Chat target resource, you can update a subscription as: - A Chat app subscribing to space events where the app is a member by specifying an authorization scope that begins with `chat.app` and getting one-time administrator approval.
 
 ```bash
-gws events subscriptions patch --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{…}'
+gws events subscriptions patch --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{"name":"…","payloadOptions":{"fieldMask":"…","includeResource":true},"ttl":"…","targetResource":"…","driveOptions":{"includeDescendants":true}}'
 ```
 
-- HTTP: `PATCH v1/subscriptions/{subscriptionsId}`
-- Body `--json`: `Subscription` — `userAuthority`, `name`, `state`, `etag`, `payloadOptions`, `authority`, `ttl`, `targetResource`, …
-- Returns: `Operation`
-- Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.all.users.readstate.readonly` …
+- Output: `{"name":"…","error":{"message":"…","code":1},"done":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Identifier. Resource name of the subscription. |
-| `updateMask` | query | string |  | Optional. The field to update. |
-| `validateOnly` | query | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't update the subscription. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Identifier. Resource name of the subscription. |
+| `updateMask` | string |  | Optional. The field to update. |
+| `validateOnly` | boolean |  | Optional. If set to `true`, validates and previews the request, but doesn't update the subscription. |
 
 ### `reactivate`  ⚠️ write
 
 Reactivates a suspended Google Workspace subscription. This method resets your subscription's `State` field to `ACTIVE`. Before you use this method, you must fix the error that suspended the subscription. This method will ignore or reject any subscription that isn't currently in a suspended state. To learn how to use this method, see Reactivate a Google Workspace subscription.
 
 ```bash
-gws events subscriptions reactivate --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{…}'
+gws events subscriptions reactivate --params '{"name": "subscriptions/SUBSCRIPTION_ID"}' --json '{}'
 ```
 
-- HTTP: `POST v1/subscriptions/{subscriptionsId}:reactivate`
-- Body `--json`: `ReactivateSubscriptionRequest` — 
-- Returns: `Operation`
-- Scopes: `chat.app.all.memberships.readonly`, `chat.app.all.messages.readonly`, `chat.app.all.spaces.readonly`, `chat.app.all.users.readstate.readonly` …
+- Output: `{"name":"…","error":{"message":"…","code":1},"done":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the subscription. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the subscription. |

@@ -10,11 +10,9 @@ Deletes a named space. Always performs a cascading delete, which means that the 
 gws chat spaces delete --params '{"name": "spaces/SPACE_ID"}'
 ```
 
-- HTTP: `DELETE v1/spaces/{spacesId}`
-- Returns: `Empty`
-- Scopes: `chat.admin.delete`, `chat.app.delete`, `chat.delete`, `chat.import`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the space to delete. |
-| `useAdminAccess` | query | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the space to delete. |
+| `useAdminAccess` | boolean |  | Optional. When `true`, the method runs using the user's Google Workspace administrator privileges. |

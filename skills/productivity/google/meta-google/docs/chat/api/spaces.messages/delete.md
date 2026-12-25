@@ -10,11 +10,9 @@ Deletes a message. For an example, see Delete a message.
 gws chat spaces messages delete --params '{"name": "spaces/SPACE_ID/messages/MESSAGE_ID"}'
 ```
 
-- HTTP: `DELETE v1/spaces/{spacesId}/messages/{messagesId}`
-- Returns: `Empty`
-- Scopes: `chat.bot`, `chat.import`, `chat.messages`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the message. |
-| `force` | query | boolean |  | Optional. When `true`, deleting a message also deletes its threaded replies. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the message. |
+| `force` | boolean |  | Optional. When `true`, deleting a message also deletes its threaded replies. |

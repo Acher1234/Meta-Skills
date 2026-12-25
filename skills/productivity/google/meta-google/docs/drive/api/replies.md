@@ -2,7 +2,7 @@
 
 Google Drive API `v3` — resource `replies`. Back to [drive](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema drive.replies.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema drive.replies.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,18 +17,15 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a reply to a comment. For more information, see Manage comments and replies.
 
 ```bash
-gws drive replies create --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}' --json '{…}'
+gws drive replies create --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}' --json '{"content":"…","action":"…","createdTime":"2026-01-01T09:00:00Z"}'
 ```
 
-- HTTP: `POST files/{fileId}/comments/{commentId}/replies`
-- Body `--json`: `Reply` — `author`, `htmlContent`, `content`, `deleted`, `assigneeEmailAddress`, `modifiedTime`, `id`, `mentionedEmailAddresses`, …
-- Returns: `Reply`
-- Scopes: `drive`, `drive.file`
+- Output: `{"id":"…","author":{"displayName":"…","emailAddress":"…","photoLink":"…"},"htmlContent":"…","content":"…","deleted":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `commentId` | path | string | ✓ | The ID of the comment. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `commentId` | string | ✓ | The ID of the comment. |
 
 ### `delete`  ⚠️ write
 
@@ -38,14 +35,12 @@ Deletes a reply. For more information, see Manage comments and replies.
 gws drive replies delete --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID", "replyId": "REPLY_ID"}'
 ```
 
-- HTTP: `DELETE files/{fileId}/comments/{commentId}/replies/{replyId}`
-- Scopes: `drive`, `drive.file`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `commentId` | path | string | ✓ | The ID of the comment. |
-| `replyId` | path | string | ✓ | The ID of the reply. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `commentId` | string | ✓ | The ID of the comment. |
+| `replyId` | string | ✓ | The ID of the reply. |
 
 ### `get`
 
@@ -55,16 +50,14 @@ Gets a reply by ID. For more information, see Manage comments and replies.
 gws drive replies get --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID", "replyId": "REPLY_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/comments/{commentId}/replies/{replyId}`
-- Returns: `Reply`
-- Scopes: `drive`, `drive.file`, `drive.meet.readonly`, `drive.readonly`
+- Output: `{"id":"…","author":{"displayName":"…","emailAddress":"…","photoLink":"…"},"htmlContent":"…","content":"…","deleted":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `commentId` | path | string | ✓ | The ID of the comment. |
-| `replyId` | path | string | ✓ | The ID of the reply. |
-| `includeDeleted` | query | boolean |  | Whether to return deleted replies. Default `false`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `commentId` | string | ✓ | The ID of the comment. |
+| `replyId` | string | ✓ | The ID of the reply. |
+| `includeDeleted` | boolean |  | Whether to return deleted replies. Default `false`. |
 
 ### `list`
 
@@ -74,34 +67,29 @@ Lists a comment's replies. For more information, see Manage comments and replies
 gws drive replies list --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/comments/{commentId}/replies`
-- Returns: `ReplyList`
+- Output: `{"nextPageToken":"…","replies":[{"id":"…","htmlContent":"…","content":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `drive`, `drive.file`, `drive.meet.readonly`, `drive.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `commentId` | path | string | ✓ | The ID of the comment. |
-| `includeDeleted` | query | boolean |  | Whether to include deleted replies. Default `false`. |
-| `pageSize` | query | integer |  | The maximum number of replies to return. Default `20`. |
-| `pageToken` | query | string |  | The token for continuing a previous list request on the next page. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `commentId` | string | ✓ | The ID of the comment. |
+| `includeDeleted` | boolean |  | Whether to include deleted replies. Default `false`. |
+| `pageSize` | integer |  | The maximum number of replies to return. Default `20`. |
+| `pageToken` | string |  | The token for continuing a previous list request on the next page. |
 
 ### `update`  ⚠️ write
 
 Updates a reply with patch semantics. For more information, see Manage comments and replies.
 
 ```bash
-gws drive replies update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID", "replyId": "REPLY_ID"}' --json '{…}'
+gws drive replies update --params '{"fileId": "FILE_ID", "commentId": "COMMENT_ID", "replyId": "REPLY_ID"}' --json '{"content":"…","action":"…","createdTime":"2026-01-01T09:00:00Z"}'
 ```
 
-- HTTP: `PATCH files/{fileId}/comments/{commentId}/replies/{replyId}`
-- Body `--json`: `Reply` — `author`, `htmlContent`, `content`, `deleted`, `assigneeEmailAddress`, `modifiedTime`, `id`, `mentionedEmailAddresses`, …
-- Returns: `Reply`
-- Scopes: `drive`, `drive.file`
+- Output: `{"id":"…","author":{"displayName":"…","emailAddress":"…","photoLink":"…"},"htmlContent":"…","content":"…","deleted":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | The ID of the file. |
-| `commentId` | path | string | ✓ | The ID of the comment. |
-| `replyId` | path | string | ✓ | The ID of the reply. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | The ID of the file. |
+| `commentId` | string | ✓ | The ID of the comment. |
+| `replyId` | string | ✓ | The ID of the reply. |

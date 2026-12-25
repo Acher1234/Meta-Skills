@@ -2,7 +2,7 @@
 
 Google Keep API `v1` — resource `notes`. Back to [keep](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema keep.notes.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema keep.notes.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,13 +16,10 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Creates a new note.
 
 ```bash
-gws keep notes create --json '{…}'
+gws keep notes create --json '{"title":"…"}'
 ```
 
-- HTTP: `POST v1/notes`
-- Body `--json`: `Note` — `body`, `updateTime`, `attachments`, `permissions`, `createTime`, `trashed`, `name`, `trashTime`, …
-- Returns: `Note`
-- Scopes: `keep`
+- Output: `{"name":"…","title":"…","updateTime":"2026-01-01T09:00:00Z","attachments":[{"name":"…","mimeType":["…"]}],"permissions":[{"name":"…","role":"OWNER","email":"…"}]}`
 
 ### `delete`  ⚠️ write
 
@@ -32,13 +29,11 @@ Deletes a note. Caller must have the `OWNER` role on the note to delete. Deletin
 gws keep notes delete --params '{"name": "notes/NOTE_ID"}'
 ```
 
-- HTTP: `DELETE v1/notes/{notesId}`
-- Returns: `Empty`
-- Scopes: `keep`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Name of the note to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Name of the note to delete. |
 
 ### `get`
 
@@ -48,13 +43,11 @@ Gets a note.
 gws keep notes get --params '{"name": "notes/NOTE_ID"}'
 ```
 
-- HTTP: `GET v1/notes/{notesId}`
-- Returns: `Note`
-- Scopes: `keep`, `keep.readonly`
+- Output: `{"name":"…","title":"…","updateTime":"2026-01-01T09:00:00Z","attachments":[{"name":"…","mimeType":["…"]}],"permissions":[{"name":"…","role":"OWNER","email":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Name of the resource. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Name of the resource. |
 
 ### `list`
 
@@ -64,13 +57,11 @@ Lists notes. Every list call returns a page of results with `page_size` as the u
 gws keep notes list
 ```
 
-- HTTP: `GET v1/notes`
-- Returns: `ListNotesResponse`
+- Output: `{"notes":[{"name":"…","title":"…","updateTime":"2026-01-01T09:00:00Z"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `keep`, `keep.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `filter` | query | string |  | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. |
-| `pageSize` | query | integer |  | The maximum number of results to return. |
-| `pageToken` | query | string |  | The previous page's `next_page_token` field. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `filter` | string |  | Filter for list results. If no filter is supplied, the `trashed` filter is applied by default. |
+| `pageSize` | integer |  | The maximum number of results to return. |
+| `pageToken` | string |  | The previous page's `next_page_token` field. |

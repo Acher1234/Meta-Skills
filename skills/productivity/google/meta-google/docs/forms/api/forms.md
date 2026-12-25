@@ -2,7 +2,7 @@
 
 Google Forms API `v1` — resource `forms`. Back to [forms](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema forms.forms.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema forms.forms.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,34 +16,28 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Change the form with a batch of updates.
 
 ```bash
-gws forms forms batchUpdate --params '{"formId": "FORM_ID"}' --json '{…}'
+gws forms forms batchUpdate --params '{"formId": "FORM_ID"}' --json '{"includeFormInResponse":true}'
 ```
 
-- HTTP: `POST v1/forms/{formId}:batchUpdate`
-- Body `--json`: `BatchUpdateFormRequest` — `includeFormInResponse`, `requests`, `writeControl`
-- Returns: `BatchUpdateFormResponse`
-- Scopes: `drive`, `drive.file`, `forms.body`
+- Output: `{"writeControl":{"targetRevisionId":"…","requiredRevisionId":"…"},"form":{"revisionId":"…","formId":"…","linkedSheetId":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. The form ID. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `formId` | string | ✓ | Required. The form ID. |
 
 ### `create`  ⚠️ write
 
 Create a new form using the title given in the provided form message in the request. *Important:* Only the form.info.title and form.info.document_title fields are copied to the new form. All other fields including the form description, items and settings are disallowed.
 
 ```bash
-gws forms forms create --json '{…}'
+gws forms forms create --json '{"settings":{"emailCollectionType":"DO_NOT_COLLECT"},"info":{"title":"…","description":"…"},"items":[{"title":"…","description":"…"}]}'
 ```
 
-- HTTP: `POST v1/forms`
-- Body `--json`: `Form` — `settings`, `revisionId`, `info`, `formId`, `items`, `publishSettings`, `linkedSheetId`, `responderUri`
-- Returns: `Form`
-- Scopes: `drive`, `drive.file`, `forms.body`
+- Output: `{"settings":{"emailCollectionType":"DO_NOT_COLLECT"},"revisionId":"…","info":{"title":"…","description":"…","documentTitle":"…"},"formId":"…","items":[{"title":"…","description":"…","itemId":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `unpublished` | query | boolean |  | Optional. Whether the form is unpublished. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `unpublished` | boolean |  | Optional. Whether the form is unpublished. |
 
 ### `get`
 
@@ -53,27 +47,22 @@ Get a form.
 gws forms forms get --params '{"formId": "FORM_ID"}'
 ```
 
-- HTTP: `GET v1/forms/{formId}`
-- Returns: `Form`
-- Scopes: `drive`, `drive.file`, `drive.readonly`, `forms.body` …
+- Output: `{"settings":{"emailCollectionType":"DO_NOT_COLLECT"},"revisionId":"…","info":{"title":"…","description":"…","documentTitle":"…"},"formId":"…","items":[{"title":"…","description":"…","itemId":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. The form ID. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `formId` | string | ✓ | Required. The form ID. |
 
 ### `setPublishSettings`  ⚠️ write
 
 Updates the publish settings of a form. Legacy forms aren't supported because they don't have the `publish_settings` field.
 
 ```bash
-gws forms forms setPublishSettings --params '{"formId": "FORM_ID"}' --json '{…}'
+gws forms forms setPublishSettings --params '{"formId": "FORM_ID"}' --json '{"updateMask":"…"}'
 ```
 
-- HTTP: `POST v1/forms/{formId}:setPublishSettings`
-- Body `--json`: `SetPublishSettingsRequest` — `publishSettings`, `updateMask`
-- Returns: `SetPublishSettingsResponse`
-- Scopes: `drive`, `drive.file`, `forms.body`
+- Output: `{"formId":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. The ID of the form. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `formId` | string | ✓ | Required. The ID of the form. |

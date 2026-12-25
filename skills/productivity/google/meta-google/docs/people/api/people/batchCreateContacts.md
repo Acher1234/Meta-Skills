@@ -7,10 +7,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 Create a batch of new contacts and return the PersonResponses for the newly Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
-gws people people batchCreateContacts --json '{…}'
+gws people people batchCreateContacts --json '{"readMask":"…","sources":["READ_SOURCE_TYPE_PROFILE"]}'
 ```
 
-- HTTP: `POST v1/people:batchCreateContacts`
-- Body `--json`: `BatchCreateContactsRequest` — `readMask`, `contacts`, `sources`
-- Returns: `BatchCreateContactsResponse`
-- Scopes: `contacts`
+- Output: `{"createdPeople":[{"httpStatusCode":1,"requestedResourceName":"…"}]}`

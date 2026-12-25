@@ -10,13 +10,11 @@ Lists the approvals on a file. For more information, see Manage approvals. By de
 gws drive approvals list --params '{"fileId": "FILE_ID"}'
 ```
 
-- HTTP: `GET files/{fileId}/approvals`
-- Returns: `ApprovalList`
+- Output: `{"nextPageToken":"…","items":[{"completeTime":"2026-01-01T09:00:00Z","approvalId":"…","modifyTime":"2026-01-01T09:00:00Z"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `drive`, `drive.appdata`, `drive.file`, `drive.metadata` …
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `fileId` | path | string | ✓ | Required. The ID of the file that the approval is on. |
-| `pageSize` | query | integer |  | The maximum number of approvals to return. |
-| `pageToken` | query | string |  | The token for continuing a previous list request on the next page. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `fileId` | string | ✓ | Required. The ID of the file that the approval is on. |
+| `pageSize` | integer |  | The maximum number of approvals to return. |
+| `pageToken` | string |  | The token for continuing a previous list request on the next page. |

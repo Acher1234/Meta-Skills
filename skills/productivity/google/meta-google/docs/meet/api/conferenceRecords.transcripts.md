@@ -2,7 +2,7 @@
 
 Google Meet API `v2` — resource `conferenceRecords.transcripts`. Back to [meet](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema meet.conferenceRecords.transcripts.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema meet.conferenceRecords.transcripts.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,13 +17,11 @@ Gets a transcript by transcript ID. For more information, see Work with artifact
 gws meet conferenceRecords transcripts get --params '{"name": "conferenceRecords/CONFERENCE_RECORD_ID/transcripts/TRANSCRIPT_ID"}'
 ```
 
-- HTTP: `GET v2/conferenceRecords/{conferenceRecordsId}/transcripts/{transcriptsId}`
-- Returns: `Transcript`
-- Scopes: `meetings.space.created`, `meetings.space.readonly`
+- Output: `{"name":"…","state":"STARTED","docsDestination":{"document":"…","exportUri":"…"},"startTime":"2026-01-01T09:00:00Z","endTime":"2026-01-01T09:00:00Z"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. Resource name of the transcript. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Resource name of the transcript. |
 
 ### `list`
 
@@ -33,13 +31,11 @@ Lists the set of transcripts from the conference record. By default, ordered by 
 gws meet conferenceRecords transcripts list --params '{"parent": "conferenceRecords/CONFERENCE_RECORD_ID"}'
 ```
 
-- HTTP: `GET v2/conferenceRecords/{conferenceRecordsId}/transcripts`
-- Returns: `ListTranscriptsResponse`
+- Output: `{"nextPageToken":"…","transcripts":[{"name":"…","state":"STARTED","startTime":"2026-01-01T09:00:00Z"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `meetings.space.created`, `meetings.space.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
-| `pageSize` | query | integer |  | Maximum number of transcripts to return. |
-| `pageToken` | query | string |  | Page token returned from previous List Call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. Format: `conferenceRecords/{conference_record}` |
+| `pageSize` | integer |  | Maximum number of transcripts to return. |
+| `pageToken` | string |  | Page token returned from previous List Call. |

@@ -2,7 +2,7 @@
 
 Google Forms API `v1` — resource `forms.responses`. Back to [forms](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema forms.forms.responses.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema forms.forms.responses.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,14 +17,12 @@ Get one response from the form.
 gws forms forms responses get --params '{"formId": "FORM_ID", "responseId": "RESPONSE_ID"}'
 ```
 
-- HTTP: `GET v1/forms/{formId}/responses/{responseId}`
-- Returns: `FormResponse`
-- Scopes: `drive`, `drive.file`, `forms.responses.readonly`
+- Output: `{"totalScore":1,"formId":"…","responseId":"…","createTime":"2026-01-01T09:00:00Z","lastSubmittedTime":"2026-01-01T09:00:00Z"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. The form ID. |
-| `responseId` | path | string | ✓ | Required. The response ID within the form. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `formId` | string | ✓ | Required. The form ID. |
+| `responseId` | string | ✓ | Required. The response ID within the form. |
 
 ### `list`
 
@@ -34,14 +32,12 @@ List a form's responses.
 gws forms forms responses list --params '{"formId": "FORM_ID"}'
 ```
 
-- HTTP: `GET v1/forms/{formId}/responses`
-- Returns: `ListFormResponsesResponse`
+- Output: `{"responses":[{"totalScore":1,"formId":"…","responseId":"…"}],"nextPageToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `drive`, `drive.file`, `forms.responses.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `formId` | path | string | ✓ | Required. ID of the Form whose responses to list. |
-| `filter` | query | string |  | Which form responses to return. |
-| `pageSize` | query | integer |  | The maximum number of responses to return. |
-| `pageToken` | query | string |  | A page token returned by a previous list response. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `formId` | string | ✓ | Required. ID of the Form whose responses to list. |
+| `filter` | string |  | Which form responses to return. |
+| `pageSize` | integer |  | The maximum number of responses to return. |
+| `pageToken` | string |  | A page token returned by a previous list response. |

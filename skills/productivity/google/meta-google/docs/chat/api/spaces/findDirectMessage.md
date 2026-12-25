@@ -10,10 +10,8 @@ Returns the existing direct message with the specified user. If no direct messag
 gws chat spaces findDirectMessage
 ```
 
-- HTTP: `GET v1/spaces:findDirectMessage`
-- Returns: `Space`
-- Scopes: `chat.bot`, `chat.spaces`, `chat.spaces.readonly`
+- Output: `{"name":"…","displayName":"…","type":"ROOM","importModeExpireTime":"2026-01-01T09:00:00Z","predefinedPermissionSettings":"COLLABORATION_SPACE"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | query | string |  | Required. Resource name of the user to find direct message with. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string |  | Required. Resource name of the user to find direct message with. |

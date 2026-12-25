@@ -7,10 +7,7 @@ Google Chat API `v1`. Resource index: [spaces](../spaces.md) · syntax and flags
 Creates a space and adds specified users to it. The calling user is automatically added to the space, and shouldn't be specified as a membership in the request. For an example, see Set up a space with initial members. To specify the human members to add, add memberships with the appropriate `membership.member.name`.
 
 ```bash
-gws chat spaces setup --json '{…}'
+gws chat spaces setup --json '{"memberships":[{"name":"…","role":"ROLE_MEMBER","deleteTime":"2026-01-01T09:00:00Z"}],"space":{"name":"…","displayName":"…","predefinedPermissionSettings":"COLLABORATION_SPACE"}}'
 ```
 
-- HTTP: `POST v1/spaces:setup`
-- Body `--json`: `SetUpSpaceRequest` — `memberships`, `space`, `requestId`
-- Returns: `Space`
-- Scopes: `chat.spaces`, `chat.spaces.create`
+- Output: `{"name":"…","displayName":"…","type":"ROOM","importModeExpireTime":"2026-01-01T09:00:00Z","predefinedPermissionSettings":"COLLABORATION_SPACE"}`

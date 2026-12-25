@@ -10,14 +10,12 @@ Returns all spaces with `spaceType == GROUP_CHAT`, whose human memberships conta
 gws chat spaces findGroupChats
 ```
 
-- HTTP: `GET v1/spaces:findGroupChats`
-- Returns: `FindGroupChatsResponse`
+- Output: `{"nextPageToken":"…","spaces":[{"name":"…","displayName":"…","type":"ROOM"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `chat.memberships`, `chat.memberships.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `pageSize` | query | integer |  | Optional. The maximum number of spaces to return. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous call to find group chats. |
-| `spaceView` | query | string |  | Requested space view type. One of: `SPACE_VIEW_UNSPECIFIED`, `SPACE_VIEW_RESOURCE_NAME_ONLY`, `SPACE_VIEW_EXPANDED`. |
-| `users` | query | string[] |  | Optional. Resource names of all human users in group chat with the calling user. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `pageSize` | integer |  | Optional. The maximum number of spaces to return. |
+| `pageToken` | string |  | Optional. A page token, received from a previous call to find group chats. |
+| `spaceView` | string |  | Requested space view type. One of: `SPACE_VIEW_UNSPECIFIED`, `SPACE_VIEW_RESOURCE_NAME_ONLY`, `SPACE_VIEW_EXPANDED`. |
+| `users` | string[] |  | Optional. Resource names of all human users in group chat with the calling user. |

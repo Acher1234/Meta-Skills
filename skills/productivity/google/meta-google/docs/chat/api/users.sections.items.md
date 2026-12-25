@@ -2,7 +2,7 @@
 
 Google Chat API `v1` — resource `users.sections.items`. Back to [chat](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema chat.users.sections.items.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema chat.users.sections.items.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -17,31 +17,26 @@ Lists items in a section. Only spaces can be section items. For details, see Cre
 gws chat users sections items list --params '{"parent": "users/USER_ID/sections/SECTION_ID"}'
 ```
 
-- HTTP: `GET v1/users/{usersId}/sections/{sectionsId}/items`
-- Returns: `ListSectionItemsResponse`
+- Output: `{"nextPageToken":"…","sectionItems":[{"name":"…","space":"…"}]}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `chat.users.sections`, `chat.users.sections.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `parent` | path | string | ✓ | Required. The parent, which is the section resource name that owns this collection of section items. |
-| `filter` | query | string |  | Optional. A query filter. Currently only supports filtering by space. |
-| `pageSize` | query | integer |  | Optional. The maximum number of section items to return. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous list section items call. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. The parent, which is the section resource name that owns this collection of section items. |
+| `filter` | string |  | Optional. A query filter. Currently only supports filtering by space. |
+| `pageSize` | integer |  | Optional. The maximum number of section items to return. |
+| `pageToken` | string |  | Optional. A page token, received from a previous list section items call. |
 
 ### `move`  ⚠️ write
 
 Moves an item from one section to another. For example, if a section contains spaces, this method can be used to move a space to a different section. For details, see Create and organize sections in Google Chat. Requires user authentication with the authorization scope: - `https://www.googleapis.com/auth/chat.users.sections`
 
 ```bash
-gws chat users sections items move --params '{"name": "users/USER_ID/sections/SECTION_ID/items/ITEM_ID"}' --json '{…}'
+gws chat users sections items move --params '{"name": "users/USER_ID/sections/SECTION_ID/items/ITEM_ID"}' --json '{"targetSection":"…"}'
 ```
 
-- HTTP: `POST v1/users/{usersId}/sections/{sectionsId}/items/{itemsId}:move`
-- Body `--json`: `MoveSectionItemRequest` — `targetSection`
-- Returns: `MoveSectionItemResponse`
-- Scopes: `chat.users.sections`
+- Output: `{"sectionItem":{"name":"…","space":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | Required. The resource name of the section item to move. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. The resource name of the section item to move. |

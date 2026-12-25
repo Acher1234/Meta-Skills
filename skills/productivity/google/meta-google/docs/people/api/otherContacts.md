@@ -2,7 +2,7 @@
 
 People (Contacts) API `v1` — resource `otherContacts`. Back to [people](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema people.otherContacts.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema people.otherContacts.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -15,17 +15,14 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Copies an "Other contact" to a new contact in the user's "myContacts" group Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
-gws people otherContacts copyOtherContactToMyContactsGroup --params '{"resourceName": "otherContacts/OTHER_CONTACT_ID"}' --json '{…}'
+gws people otherContacts copyOtherContactToMyContactsGroup --params '{"resourceName": "otherContacts/OTHER_CONTACT_ID"}' --json '{"readMask":"…","sources":["READ_SOURCE_TYPE_PROFILE"],"copyMask":"…"}'
 ```
 
-- HTTP: `POST v1/otherContacts/{otherContactsId}:copyOtherContactToMyContactsGroup`
-- Body `--json`: `CopyOtherContactToMyContactsGroupRequest` — `readMask`, `sources`, `copyMask`
-- Returns: `Person`
-- Scopes: `contacts`, `contacts.other.readonly`
+- Output: `{"relationshipStatuses":[{"value":"…","formattedValue":"…"}],"organizations":[{"name":"…","title":"…","type":"…"}],"metadata":{"deleted":true,"previousResourceNames":["…"],"objectType":"PERSON"},"fileAses":[{"value":"…"}],"relations":[{"type":"…","formattedType":"…","person":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `resourceName` | path | string | ✓ | Required. The resource name of the "Other contact" to copy. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `resourceName` | string | ✓ | Required. The resource name of the "Other contact" to copy. |
 
 ### `list`
 
@@ -35,19 +32,17 @@ List all "Other contacts", that is contacts that are not in a contact group. "Ot
 gws people otherContacts list
 ```
 
-- HTTP: `GET v1/otherContacts`
-- Returns: `ListOtherContactsResponse`
+- Output: `{"totalSize":1,"nextPageToken":"…","otherContacts":[{"resourceName":"…","ageRange":"LESS_THAN_EIGHTEEN"}],"nextSyncToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `contacts.other.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `pageSize` | query | integer |  | Optional. The number of "Other contacts" to include in the response. |
-| `pageToken` | query | string |  | Optional. A page token, received from a previous response `next_page_token`. |
-| `readMask` | query | string |  | Required. A field mask to restrict which fields on each person are returned. |
-| `requestSyncToken` | query | boolean |  | Optional. Whether the response should return `next_sync_token` on the last page of results. |
-| `sources` | query | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |
-| `syncToken` | query | string |  | Optional. A sync token, received from a previous response `next_sync_token` Provide this to retrieve only the resources changed since the last request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `pageSize` | integer |  | Optional. The number of "Other contacts" to include in the response. |
+| `pageToken` | string |  | Optional. A page token, received from a previous response `next_page_token`. |
+| `readMask` | string |  | Required. A field mask to restrict which fields on each person are returned. |
+| `requestSyncToken` | boolean |  | Optional. Whether the response should return `next_sync_token` on the last page of results. |
+| `sources` | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |
+| `syncToken` | string |  | Optional. A sync token, received from a previous response `next_sync_token` Provide this to retrieve only the resources changed since the last request. |
 
 ### `search`
 
@@ -57,12 +52,10 @@ Provides a list of contacts in the authenticated user's other contacts that matc
 gws people otherContacts search
 ```
 
-- HTTP: `GET v1/otherContacts:search`
-- Returns: `SearchResponse`
-- Scopes: `contacts.other.readonly`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `pageSize` | query | integer |  | Optional. The number of results to return. |
-| `query` | query | string |  | Required. The plain-text query for the request. |
-| `readMask` | query | string |  | Required. A field mask to restrict which fields on each person are returned. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `pageSize` | integer |  | Optional. The number of results to return. |
+| `query` | string |  | Required. The plain-text query for the request. |
+| `readMask` | string |  | Required. A field mask to restrict which fields on each person are returned. |

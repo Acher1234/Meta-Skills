@@ -2,7 +2,7 @@
 
 Workspace Events API `v1` — resource `operations`. Back to [events](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema events.operations.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema events.operations.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -16,10 +16,8 @@ Gets the latest state of a long-running operation. Clients can use this method t
 gws events operations get --params '{"name": "operations/OPERATION_ID"}'
 ```
 
-- HTTP: `GET v1/operations/{operationsId}`
-- Returns: `Operation`
-- Scopes: `chat.bot`, `chat.memberships`, `chat.memberships.readonly`, `chat.messages` …
+- Output: `{"name":"…","error":{"message":"…","code":1},"done":true}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `name` | path | string | ✓ | The name of the operation resource. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | The name of the operation resource. |

@@ -7,10 +7,7 @@ People (Contacts) API `v1`. Resource index: [people](../people.md) · syntax and
 Delete a batch of contacts. Any non-contact data will not be deleted. Mutate requests for the same user should be sent sequentially to avoid increased latency and failures.
 
 ```bash
-gws people people batchDeleteContacts --json '{…}'
+gws people people batchDeleteContacts --json '{"resourceNames":["…"]}'
 ```
 
-- HTTP: `POST v1/people:batchDeleteContacts`
-- Body `--json`: `BatchDeleteContactsRequest` — `resourceNames`
-- Returns: `Empty`
-- Scopes: `contacts`
+- Output: `{}`

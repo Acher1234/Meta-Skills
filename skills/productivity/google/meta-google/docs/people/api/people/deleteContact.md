@@ -10,10 +10,8 @@ Delete a contact person. Any non-contact data will not be deleted. Mutate reques
 gws people people deleteContact --params '{"resourceName": "people/PEOPLE_ID"}'
 ```
 
-- HTTP: `DELETE v1/people/{peopleId}:deleteContact`
-- Returns: `Empty`
-- Scopes: `contacts`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `resourceName` | path | string | ✓ | Required. The resource name of the contact to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `resourceName` | string | ✓ | Required. The resource name of the contact to delete. |

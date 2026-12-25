@@ -10,13 +10,11 @@ Provides information about a list of specific people by specifying a list of req
 gws people people getBatchGet
 ```
 
-- HTTP: `GET v1/people:batchGet`
-- Returns: `GetPeopleResponse`
-- Scopes: `contacts`, `contacts.other.readonly`, `contacts.readonly`, `directory.readonly` …
+- Output: `{"responses":[{"httpStatusCode":1,"requestedResourceName":"…"}]}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `personFields` | query | string |  | Required. A field mask to restrict which fields on each person are returned. |
-| `requestMask.includeField` | query | string |  | Required. Comma-separated list of person fields to be included in the response. |
-| `resourceNames` | query | string[] |  | Required. The resource names of the people to provide information about. |
-| `sources` | query | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `personFields` | string |  | Required. A field mask to restrict which fields on each person are returned. |
+| `requestMask.includeField` | string |  | Required. Comma-separated list of person fields to be included in the response. |
+| `resourceNames` | string[] |  | Required. The resource names of the people to provide information about. |
+| `sources` | string[] |  | Optional. A mask of what source types to return. One of: `READ_SOURCE_TYPE_UNSPECIFIED`, `READ_SOURCE_TYPE_PROFILE`, `READ_SOURCE_TYPE_CONTACT`, `READ_SOURCE_TYPE_DOMAIN_CONTACT`, `READ_SOURCE_TYPE_OTHER_CONTACT`. |

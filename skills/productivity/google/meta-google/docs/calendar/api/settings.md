@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `settings`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.settings.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.settings.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -18,13 +18,11 @@ Returns a single user setting.
 gws calendar settings get --params '{"setting": "SETTING"}'
 ```
 
-- HTTP: `GET users/me/settings/{setting}`
-- Returns: `Setting`
-- Scopes: `calendar`, `calendar.readonly`, `calendar.settings`, `calendar.settings.readonly`
+- Output: `{"id":"…","value":"…"}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `setting` | path | string | ✓ | The id of the user setting. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `setting` | string | ✓ | The id of the user setting. |
 
 ### `list`
 
@@ -34,33 +32,28 @@ Returns all user settings for the authenticated user.
 gws calendar settings list
 ```
 
-- HTTP: `GET users/me/settings`
-- Returns: `Settings`
+- Output: `{"items":[{"id":"…","value":"…"}],"nextPageToken":"…","nextSyncToken":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.readonly`, `calendar.settings`, `calendar.settings.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
 
 ### `watch`  ⚠️ write
 
 Watch for changes to Settings resources.
 
 ```bash
-gws calendar settings watch --json '{…}'
+gws calendar settings watch --json '{"type":"…","address":"…","resourceUri":"…","token":"…","expiration":"1"}'
 ```
 
-- HTTP: `POST users/me/settings/watch`
-- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
-- Returns: `Channel`
+- Output: `{"id":"…","type":"…","address":"…","resourceId":"…","resourceUri":"…"}`
 - Paginated: add `--page-all` (NDJSON, one page per line)
-- Scopes: `calendar`, `calendar.readonly`, `calendar.settings`, `calendar.settings.readonly`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `maxResults` | query | integer |  | Maximum number of entries returned on one result page. |
-| `pageToken` | query | string |  | Token specifying which result page to return. |
-| `syncToken` | query | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `maxResults` | integer |  | Maximum number of entries returned on one result page. |
+| `pageToken` | string |  | Token specifying which result page to return. |
+| `syncToken` | string |  | Token obtained from the nextSyncToken field returned on the last page of results from the previous list request. |

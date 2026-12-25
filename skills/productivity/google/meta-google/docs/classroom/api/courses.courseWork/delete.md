@@ -10,11 +10,9 @@ Deletes a course work. This request must be made by the Developer Console projec
 gws classroom courses courseWork delete --params '{"courseId": "COURSE_ID", "id": "COURSE_WORK_ID"}'
 ```
 
-- HTTP: `DELETE v1/courses/{courseId}/courseWork/{id}`
-- Returns: `Empty`
-- Scopes: `classroom.coursework.students`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the course work to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the course work to delete. |

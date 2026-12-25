@@ -10,14 +10,12 @@ Returns an event based on its Google Calendar ID. To retrieve an event using its
 gws calendar events get --params '{"calendarId": "primary", "eventId": "EVENT_ID"}'
 ```
 
-- HTTP: `GET calendars/{calendarId}/events/{eventId}`
-- Returns: `Event`
-- Scopes: `calendar`, `calendar.app.created`, `calendar.events`, `calendar.events.freebusy` …
+- Output: `{"id":"…","summary":"…","description":"…","start":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"},"end":{"dateTime":"2026-01-01T09:00:00Z","timeZone":"…"}}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `calendarId` | path | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
-| `eventId` | path | string | ✓ | Event identifier. |
-| `alwaysIncludeEmail` | query | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. |
-| `maxAttendees` | query | integer |  | The maximum number of attendees to include in the response. |
-| `timeZone` | query | string |  | Time zone used in the response. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `calendarId` | string | ✓ | Calendar identifier. To retrieve calendar IDs call the calendarList.list method. |
+| `eventId` | string | ✓ | Event identifier. |
+| `alwaysIncludeEmail` | boolean |  | Deprecated and ignored. A value will always be returned in the email field for the organizer, creator and attendees, even if no real email address is available (i.e. |
+| `maxAttendees` | integer |  | The maximum number of attendees to include in the response. |
+| `timeZone` | string |  | Time zone used in the response. |

@@ -2,7 +2,7 @@
 
 Google Calendar API `v3` — resource `channels`. Back to [calendar](../index.md) · syntax and flags: [shared](../../shared.md).
 
-Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Full request/response schema: `gws schema calendar.channels.<method>`.
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema calendar.channels.<method>`.
 
 | Method | Write | Summary |
 |---|---|---|
@@ -13,9 +13,5 @@ Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace. Ful
 Stop watching resources through this channel
 
 ```bash
-gws calendar channels stop --json '{…}'
+gws calendar channels stop --json '{"type":"…","address":"…","resourceUri":"…","token":"…","expiration":"1"}'
 ```
-
-- HTTP: `POST channels/stop`
-- Body `--json`: `Channel` — `kind`, `resourceId`, `address`, `id`, `resourceUri`, `params`, `token`, `expiration`, …
-- Scopes: `calendar`, `calendar.acls`, `calendar.acls.readonly`, `calendar.app.created` …

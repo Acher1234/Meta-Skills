@@ -10,11 +10,9 @@ Deletes an announcement. This request must be made by the Developer Console proj
 gws classroom courses announcements delete --params '{"courseId": "COURSE_ID", "id": "ANNOUNCEMENT_ID"}'
 ```
 
-- HTTP: `DELETE v1/courses/{courseId}/announcements/{id}`
-- Returns: `Empty`
-- Scopes: `classroom.announcements`
+- Output: `{}`
 
-| Param | In | Type | Req | Description |
-|---|---|---|---|---|
-| `courseId` | path | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
-| `id` | path | string | ✓ | Identifier of the announcement to delete. |
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `courseId` | string | ✓ | Identifier of the course. This identifier can be either the Classroom-assigned identifier or an alias. |
+| `id` | string | ✓ | Identifier of the announcement to delete. |
