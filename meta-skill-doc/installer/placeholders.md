@@ -12,6 +12,9 @@ SKILL_PATH => {SKILL_PATH}               # dir of the registered SKILL.md (see b
 PROJECT_PATH => {PROJECT_PATH}           # main project folder — only in skills that use it
 ```
 
+Hub sub-skills (`### TO COPY SUB-SKILL` slice, see `register.md`): `{SUB_ID}`, `{SUB_DOC}`,
+`{SUB_DESCRIPTION}` come from the hub's catalog row; `{META_SKILL_PATH}` = the hub's `{SKILL_PATH}`.
+
 ## `{SKILL_PATH}` value (portable across users)
 
 | Install | `{SKILL_PATH}` becomes | Example |
@@ -45,7 +48,7 @@ relative paths from it, `jewish-calendar` downloads into it). Kept **literal**, 
 Never the skill dir: `{PROJECT_PATH}` is where the user's files are, `{SKILL_PATH}` is where the `.env` is.
 
 Project scope inside git: append to the project `.gitignore` (if missing) `.<tool>/skills/*/.env`
-plus the skill's token files (e.g. `google_token.json`, `.bw-appdata/`).
+plus the skill's token files (e.g. `google_token.json`, `.bw-appdata/`, `.gws/`).
 
 The slice has a **bash/zsh** and a **PowerShell** variant — keep both:
 

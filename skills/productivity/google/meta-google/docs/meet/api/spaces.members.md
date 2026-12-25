@@ -1,0 +1,102 @@
+# `gws meet spaces members`
+
+Google Meet API `v2` — resource `spaces.members`. Back to [meet](../index.md) · syntax and flags: [shared](../../shared.md).
+
+Placeholders in UPPER_CASE (`FILE_ID`, `SPACE_ID`…) are values to replace; `…` / `1` in JSON examples = any value. Output = shape of what gws prints (first fields only). Full request/response schema: `gws schema meet.spaces.members.<method>`.
+
+| Method | Write | Summary |
+|---|---|---|
+| [`batchUpdate`](#batchupdate) | ⚠️ | Updates members of one space within a batch. |
+| [`create`](#create) | ⚠️ | Creates a member. For more information, see Manage meeting space members. |
+| [`delete`](#delete) | ⚠️ | Deletes the member who was previously assigned roles in the space. |
+| [`get`](#get) |  | Gets a member. For more information, see Manage meeting space members. |
+| [`list`](#list) |  | Lists members. For more information, see Manage meeting space members. |
+| [`patch`](#patch) | ⚠️ | Updates a member. For more information, see Manage meeting space members. |
+
+### `batchUpdate`  ⚠️ write
+
+Updates members of one space within a batch. For more information, see Manage meeting space members.
+
+```bash
+gws meet spaces members batchUpdate --params '{"parent": "spaces/SPACE_ID"}' --json '{"requests":[{"updateMask":"…"}],"updateMask":"…"}'
+```
+
+- Output: `{"members":[{"name":"…","role":"COHOST","email":"…"}]}`
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. The parent resource shared by all Members being updated. |
+
+### `create`  ⚠️ write
+
+Creates a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
+
+```bash
+gws meet spaces members create --params '{"parent": "spaces/SPACE_ID"}' --json '{"name":"…","role":"COHOST","email":"…"}'
+```
+
+- Output: `{"name":"…","role":"COHOST","email":"…"}`
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. Format: spaces/{space} |
+
+### `delete`  ⚠️ write
+
+Deletes the member who was previously assigned roles in the space. For more information, see Manage meeting space members.
+
+```bash
+gws meet spaces members delete --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
+```
+
+- Output: `{}`
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Format: “spaces/{space}/members/{member}” |
+
+### `get`
+
+Gets a member. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted, this API response will default to "name,email,role,user".
+
+```bash
+gws meet spaces members get --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}'
+```
+
+- Output: `{"name":"…","role":"COHOST","email":"…"}`
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Required. Format: “spaces/{space}/members/{member}” |
+
+### `list`
+
+Lists members. For more information, see Manage meeting space members. This API supports the `fields` parameter in SystemParameterContext. When the `fields` parameter is omitted this API response will default to "name,email,role,user".
+
+```bash
+gws meet spaces members list --params '{"parent": "spaces/SPACE_ID"}'
+```
+
+- Output: `{"nextPageToken":"…","members":[{"name":"…","role":"COHOST","email":"…"}]}`
+- Paginated: add `--page-all` (NDJSON, one page per line)
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `parent` | string | ✓ | Required. Format: spaces/{space} |
+| `pageSize` | integer |  | Optional. Maximum number of members to return. |
+| `pageToken` | string |  | Optional. Page token returned from previous List Call. |
+
+### `patch`  ⚠️ write
+
+Updates a member. For more information, see Manage meeting space members.
+
+```bash
+gws meet spaces members patch --params '{"name": "spaces/SPACE_ID/members/MEMBER_ID"}' --json '{"name":"…","role":"COHOST","email":"…"}'
+```
+
+- Output: `{"name":"…","role":"COHOST","email":"…"}`
+
+| Param | Type | Req | Description |
+|---|---|---|---|
+| `name` | string | ✓ | Identifier. Resource name of the member. |
+| `updateMask` | string |  | Optional. Field mask used to specify the fields to be updated in the member. |

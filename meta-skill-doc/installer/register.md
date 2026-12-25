@@ -38,21 +38,29 @@ Legacy skill without TO COPY markers → `cp "$LIB_SKILL" "$REG"` and substitute
 
 ## Meta-skill hub (`meta-{domain}/` + sub-skills)
 
-No TO COPY, no copy of library files: write a **stub** per install (meta + each chosen sub-skill)
-with `CURRENT_SKILL_DIRECTORY`, substituted placeholders (`{SKILL_PATH}` / `{META_SKILL_PATH}`) and a
-library reference. Templates: `~/.meta-skills/META_SKILL_TEMPLATE.md`.
+One library `SKILL.md` holds two slices: `### TO COPY` (the hub, loads the env) and
+`### TO COPY SUB-SKILL` (generic, reused for every sub-skill) + a catalog table
+(`Sub-skill` | `{SUB_DOC}` | `{SUB_DESCRIPTION}`). Ask which sub-skills; always install the hub.
 
 ```bash
-LIB=~/.meta-skills/skills/<category>/…/meta-{domain}; META_DEST="$DEST/meta-{domain}"
-mkdir -p "$META_DEST" && cp "$LIB/.env.example" "$META_DEST/.env"
-# write $META_DEST/SKILL.md stub → $LIB/SKILL.md; per sub-skill <id>: $DEST/<id>/SKILL.md → $LIB/sub_skills/<id>/SKILL.md
+LIB=~/.meta-skills/skills/<category>/…/meta-{domain}; LIB_SKILL="$LIB/SKILL.md"
+# 1. hub = standard skill above (frontmatter + TO COPY slice + library link) into $DEST/meta-{domain}/
+[ -f "$DEST/meta-{domain}/.env" ] || cp "$LIB/.env.example" "$DEST/meta-{domain}/.env"
+# 2. each chosen sub-skill <id> (row of the catalog): slice only, it has its own frontmatter
+mkdir -p "$DEST/<id>"
+sed -n '/^### TO COPY SUB-SKILL$/,/^##### END TO COPY SUB-SKILL$/p' "$LIB_SKILL" | sed '1d;$d' > "$DEST/<id>/SKILL.md"
+# substitute {SUB_ID}=<id>, {SUB_DOC} / {SUB_DESCRIPTION} from the row, {META_SKILL_PATH}, {IS_GLOBAL}, {TYPE_OF_AI_TOOLS}
 ```
+
+`{META_SKILL_PATH}` = the hub's `{SKILL_PATH}` value (same rule, `$DEST/meta-{domain}`): sub-skills
+load the env through the hub, never their own `.env`. Hub without slices → stubs from
+`~/.meta-skills/META_SKILL_TEMPLATE.md`.
 
 ## Copy map
 
 | Source (`~/.meta-skills/…`)          | Registered (`$DEST/…`)                                                  |
 | ------------------------------------ | ----------------------------------------------------------------------- |
 | Standard skill → `### TO COPY` slice | `$DEST/<name>/SKILL.md` = frontmatter + slice + library link            |
-| Meta-skill `meta-{domain}/SKILL.md`  | `$DEST/meta-{domain}/SKILL.md` = **stub** + library link + local `.env` |
-| Sub-skill `sub_skills/<id>/SKILL.md` | `$DEST/<id>/SKILL.md` = **stub** + library link                         |
+| Meta-skill `meta-{domain}/SKILL.md`  | `$DEST/meta-{domain}/SKILL.md` = frontmatter + `TO COPY` slice + library link + local `.env` |
+| Same file, catalog row `<id>`        | `$DEST/<id>/SKILL.md` = `TO COPY SUB-SKILL` slice, substituted          |
 | `SKILL.md` (the installer)           | **Full copy**, global-only — `~/.meta-skills/INSTALL_PROMPT.md`         |
