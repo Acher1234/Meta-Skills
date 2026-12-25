@@ -80,7 +80,7 @@ One file per category under `~/.meta-skills/meta-skill-doc/`, with each skill's 
 | DevOps / DNS | `devops.md` | `coolify`, `godaddy` |
 | Media | `media.md` | `video-transcription` |
 | MDM & Antivirus | `mdm-antivirus.md` | `eset`, `hexnode` |
-| Productivity | `productivity.md` | `confluence`, `fathom`, `google-workspace`, `jira`, `pc-report`, `youtrack` |
+| Productivity | `productivity.md` | `confluence`, `daily-news`, `fathom`, `google-workspace`, `jira`, `pc-report`, `youtrack` |
 | Security | `security.md` | `bitwarden`, `folder-crypt`, `zscaler` |
 
 ## 4) Register — checklist
