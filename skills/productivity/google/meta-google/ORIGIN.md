@@ -17,7 +17,7 @@ The OAuth relay server lives in its own repo: https://github.com/Acher1234/AI-Lo
 Model Armor: `gws` 0.22.5 exposes only its helpers, so no `api/` folder.
 
 Refresh (maintainers only, never run by the skill): bump `package.json`, then
-`scripts/gen_docs.py --upstream <googleworkspace/cli clone> --check` — regenerates every
+`meta-scripts/gen_docs.py --upstream <googleworkspace/cli clone> --check` — regenerates every
 `docs/<service>/` (helpers, `api/`, `index.md`) and dry-runs each command; `docs/shared.md` is kept.
-Intros, common tasks and notes live in `scripts/gen_docs_services.py`.
+Intros, common tasks and notes live in `meta-scripts/gen_docs_services.py`.
 Design choices (docs vs run-time `gws` discovery, token measures): [arch.md](arch.md).

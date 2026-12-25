@@ -4,7 +4,7 @@ Maintenance tool only — never run by the skill at use time. `docs/shared.md` i
 
     git clone --depth 1 https://github.com/googleworkspace/cli /tmp/gws-cli
     ~/.meta-skills/.venv/bin/pip install -r ~/.meta-skills/devops/requirements.txt   # tiktoken
-    ~/.meta-skills/.venv/bin/python scripts/gen_docs.py --upstream /tmp/gws-cli [--check]
+    ~/.meta-skills/.venv/bin/python meta-scripts/gen_docs.py --upstream /tmp/gws-cli [--check]
 
 `--check` runs every generated raw command through `gws … --dry-run` (gws on PATH, no auth needed).
 """

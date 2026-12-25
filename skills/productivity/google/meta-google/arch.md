@@ -8,12 +8,12 @@ letting the agent discover commands with `gws` at run time.
 | Part | Role |
 |------|------|
 | `SKILL.md` | Hub `TO COPY` slice (env + `gws` on PATH), generic `TO COPY SUB-SKILL` slice, router, sub-skill catalog |
-| `docs/auth.md`, `scripts/login.py`, `scripts/skill_env.py` | Sign-in (`meta-connection` default via AI-Login, `local`) |
+| `scripts/` (`login.py`, `skill_env.py`), `docs/auth.md` | Run time: env loading and sign-in (`meta-connection` default via AI-Login, `local`) |
 | `docs/shared.md` | Syntax, flags, exit codes, safety rules (hand-written) |
 | `docs/<service>/index.md` | Common tasks, helpers, resource table |
 | `docs/<service>/helpers/*.md` | `+` shortcuts, adapted from upstream gws skills |
 | `docs/<service>/api/*.md` | Generated per resource (or per method above 1900 tokens): example command with `--json` body, one-line example output, params |
-| `scripts/gen_docs.py` | Regenerates `docs/<service>/` from Discovery, `--check` dry-runs every command |
+| `meta-scripts/` | Maintainers only, never run by the skill: `gen_docs.py` regenerates `docs/<service>/` from Discovery, `--check` dry-runs every command |
 
 ## Docs vs run-time discovery
 
