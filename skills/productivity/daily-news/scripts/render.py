@@ -173,7 +173,9 @@ def build(report: dict, raw: dict, met: dict | None, langs: list[str] | None = N
 <p class="note">{e(ui['note'])}</p>"""
     def fname(l: str, ext: str) -> str:
         return f"report.{ext}" if l == langs[0] else f"report.{l}.{ext}"
-    switch = ("".join(f'<a href="{fname(l, "html")}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l in langs)
+    def cur(l: str) -> str:
+        return ' aria-current="page"' if l == lang else ""
+    switch = ("".join(f'<a href="{fname(l, "html")}"{cur(l)}>{l.upper()}</a>' for l in langs)
               if len(langs) > 1 and not share else "")
     switch = f'<span class="langs" aria-label="{e(ui["langs"])}">{switch}</span>' if switch else ""
     tnote = f'<p class="meta">{e(ui["translated"].format(src=langs[0].upper()))}</p>' if lang != langs[0] and not share else ""
