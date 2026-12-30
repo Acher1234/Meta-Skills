@@ -7,3 +7,4 @@ register under `$DEST/<folder basename>/`. Open the linked `SKILL.md` only for t
 |------|--------|--------------|
 | `coolify` | [`skills/devops/coolify/`](../skills/devops/coolify/SKILL.md) | Coolify via the `coolify` CLI — servers, apps, databases, services, deployments |
 | `godaddy` | [`skills/devops/dns/godaddy/`](../skills/devops/dns/godaddy/SKILL.md) | GoDaddy v3 discovery, owned domains, DNS CLI |
+| `namecheap` | [`skills/devops/dns/namecheap/`](../skills/devops/dns/namecheap/SKILL.md) | Namecheap domains, DNS, nameservers via the official MCP (browser sign-in, no API key) |
