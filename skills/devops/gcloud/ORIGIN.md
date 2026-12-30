@@ -8,7 +8,7 @@ Nothing is vendored: `gcloud` is installed by the user (https://cloud.google.com
 | Part | Source |
 |------|--------|
 | `docs/groups*.md`, `docs/<group>/` | Generated from the gcloud CLI tree (`gcloud meta cli-trees update`): GA commands only, summaries, synopses, official examples and flag descriptions from gcloud's own help |
-| `SKILL.md`, `docs/shared.md`, `docs/auth.md`, `scripts/login.py` | Written for Meta-Skills |
+| `SKILL.md`, `docs/shared.md`, `docs/auth.md` | Written for Meta-Skills (docs only: the skill runs no code of its own) |
 
 Refresh (maintainers only, never run by the skill):
 

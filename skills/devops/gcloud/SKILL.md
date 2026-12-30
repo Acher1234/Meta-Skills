@@ -81,7 +81,8 @@ Everything else: `docs/groups.md`.
 
 ## Sign-in
 
-`docs/auth.md`: `scripts/login.py start` → user opens the link anywhere → `login.py code <CODE>`.
+`docs/auth.md`: the user runs `gcloud auth login --no-launch-browser` in their terminal, opens the
+link on any device and pastes the code back. No code of this skill runs: gcloud keeps its own login.
 Service account for CI, Application Default Credentials for client libraries.
 
 Provenance and refresh: [ORIGIN.md](ORIGIN.md) · design: [arch.md](arch.md).

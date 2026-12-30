@@ -1,6 +1,6 @@
 # gcloud — sign-in
 
-Credentials live in `$CLOUDSDK_CONFIG` (= `{SKILL_PATH}/.gcloud`, set by the Working directory block),
+Credentials live in `$CLOUDSDK_CONFIG` (`<registered skill dir>/.gcloud`, set by the Working directory block),
 so this skill never touches the user's own `~/.config/gcloud`. Never print access tokens.
 
 Install once per machine if `gcloud` is missing: https://cloud.google.com/sdk/docs/install
@@ -8,19 +8,24 @@ Install once per machine if `gcloud` is missing: https://cloud.google.com/sdk/do
 
 ## 1. No browser on this machine (default) — `--no-launch-browser`
 
+`gcloud auth login` is interactive (it waits for a code on stdin): never start it yourself. Ask the
+user to run it in their own terminal, with `CLOUDSDK_CONFIG_VALUE` = the exact `CLOUDSDK_CONFIG` path
+of the registered Working directory block (Claude Code: prefix with `!` so it runs in the session):
+
 ```bash
-~/.meta-skills/.venv/bin/python ~/.meta-skills/skills/devops/gcloud/scripts/login.py start
-# → {"status":"waiting","auth_url":"https://accounts.google.com/…"}  send auth_url to the user
-# the user signs in on any device; Google shows a verification code; they paste it to you
-~/.meta-skills/.venv/bin/python ~/.meta-skills/skills/devops/gcloud/scripts/login.py code <CODE>
-# → {"status":"authenticated"}
+CLOUDSDK_CONFIG="CLOUDSDK_CONFIG_VALUE" gcloud auth login --no-launch-browser
 ```
 
-- The link is valid ~10 min, for one code. `expired` / `error` → run `start` again.
-- `start --adc` does the same for Application Default Credentials (`gcloud auth application-default
-  login`): needed by client libraries and Terraform, not by `gcloud` itself.
-- `login.py status` lists accounts; `login.py logout` revokes them all.
-- PowerShell: `& "$HOME/.meta-skills/.venv/Scripts/python.exe" "$HOME/.meta-skills/skills/devops/gcloud/scripts/login.py" start`.
+```powershell
+$env:CLOUDSDK_CONFIG = "CLOUDSDK_CONFIG_VALUE"; gcloud auth login --no-launch-browser
+```
+
+gcloud prints a Google link: the user opens it on any device, signs in, and pastes the code Google
+shows back into that same terminal. Check with `gcloud auth list`.
+
+- Client libraries / Terraform also need Application Default Credentials: same, with
+  `gcloud auth application-default login --no-launch-browser`.
+- Sign out: `gcloud auth revoke --all` (⚠️ confirm first).
 
 After sign-in set the defaults (stored in `$CLOUDSDK_CONFIG`):
 
@@ -51,7 +56,7 @@ Prefer impersonation over key files when a user account is signed in:
 | Message | Fix |
 |---------|-----|
 | `You do not currently have an active account` | sign in (mode 1) |
-| `Reauthentication required` / `invalid_grant` | `login.py start` again |
+| `Reauthentication required` / `invalid_grant` | ask the user to sign in again (mode 1) |
 | `PERMISSION_DENIED` / `403` | missing IAM role: tell the user which permission, don't retry |
 | `API [x.googleapis.com] not enabled` | ⚠️ `gcloud services enable x.googleapis.com` after the user's OK |
 | `The project property is set to the empty string` | `gcloud config set project PROJECT_ID` |
