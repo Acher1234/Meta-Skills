@@ -48,7 +48,7 @@ relative paths from it, `jewish-calendar` downloads into it). Kept **literal**, 
 Never the skill dir: `{PROJECT_PATH}` is where the user's files are, `{SKILL_PATH}` is where the `.env` is.
 
 Project scope inside git: append to the project `.gitignore` (if missing) `.<tool>/skills/*/.env`
-plus the skill's token files (e.g. `google_token.json`, `.bw-appdata/`, `.gws/`).
+plus the skill's token files (e.g. `google_token.json`, `.bw-appdata/`, `.gws/`, `.gcloud/`).
 
 The slice has a **bash/zsh** and a **PowerShell** variant — keep both:
 
