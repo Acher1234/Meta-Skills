@@ -6,6 +6,7 @@ register under `$DEST/<folder basename>/`. Open the linked `SKILL.md` only for t
 | Name | Folder | What it does |
 |------|--------|--------------|
 | `confluence` | [`skills/productivity/confluence/`](../skills/productivity/confluence/SKILL.md) | Confluence via confluence-cli + SkillCred `.env` (read/search/write) |
+| `daily-news` | [`skills/productivity/daily-news/`](../skills/productivity/daily-news/SKILL.md) | Daily news brief from RSS, YouTube, HN, Reddit — sourced summaries, HTML + Markdown, translations |
 | `fathom` | [`skills/productivity/video-conf/fathom/`](../skills/productivity/video-conf/fathom/SKILL.md) | Fathom meetings, transcripts, AI summaries, action items |
 | `google-workspace` | [`skills/productivity/google/google-workspace/`](../skills/productivity/google/google-workspace/SKILL.md) | Gmail, Calendar, Drive, Docs, Sheets, Contacts, Chat |
 | `jira` | [`skills/productivity/jira/`](../skills/productivity/jira/SKILL.md) | Jira Cloud via `jira-as` CLI — router + `command.md/` domains + SkillCred `.env` |

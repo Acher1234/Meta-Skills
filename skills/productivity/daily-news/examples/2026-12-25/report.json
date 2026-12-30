@@ -1,0 +1,1290 @@
+{
+ "date": "2026-12-25",
+ "weekday": "vendredi",
+ "lang": "fr",
+ "chart_title": "La politique domine une journée de Noël plus calme",
+ "window": {
+  "hours": 24,
+  "reason": "Fenêtre standard de 24 h",
+  "since": "2026-12-24T05:41Z",
+  "until": "2026-12-25T05:41Z"
+ },
+ "brief": [
+  [
+   "Ukraine : la trêve de Noël tient globalement ; l'Europe veut la rendre durable.",
+   "treve-ukraine"
+  ],
+  [
+   "Nvidia veut devenir un labo de modèles d'IA ; Trump laisse passer la loi anti-puces pour la Chine.",
+   "nvidia-frontier"
+  ],
+  [
+   "Cuba : Trump décidera « dans les prochaines semaines » d'une action militaire.",
+   "cuba"
+  ],
+  [
+   "Nouveau modèle : Gemini Helium for cyber (Google), accès restreint, pas de benchmark indépendant.",
+   "m-helium"
+  ],
+  [
+   "Mathématiciens contre un chercheur d'Anthropic : 547 signatures contre le « Leanslop ».",
+   "leanslop"
+  ],
+  [
+   "Les Pays-Bas interdisent les lunettes connectées de Meta.",
+   "meta-glasses"
+  ],
+  [
+   "Sécurité : zero-days PaperCut exploitées avec l'IA, faille SMB non corrigée, porte dérobée dans anacron.",
+   "papercut"
+  ],
+  [
+   "Xerox +110 % : le papier comme assurance contre les cyberattaques.",
+   "xerox"
+  ]
+ ],
+ "sources_note": "Journée de Noël : volume plus faible (229 articles). La trêve en Ukraine et la menace américaine sur Cuba dominent la presse internationale ; Tom's Hardware et Phys.org sont les sources tech et science les plus fournies. Côté sources ajoutées (★), rien de neuf aujourd'hui : HugoDécrypte Actus inaccessible (erreur 503), pas de publication JetBrains, Kotlin, Indeed Hiring Lab ni Pragmatic Engineer, et pas de nouvelle offre sur HN Who is hiring.",
+ "focus": [
+  {
+   "topic": "JetBrains Focus",
+   "items": []
+  },
+  {
+   "topic": "Pi harness",
+   "items": []
+  },
+  {
+   "topic": "IA et emploi",
+   "items": []
+  },
+  {
+   "topic": "Offres dev",
+   "items": []
+  }
+ ],
+ "models": [
+  {
+   "id": "m-helium",
+   "name": "Gemini Helium for cyber",
+   "maker": "Google",
+   "day": 0,
+   "summary": "Nouveau modèle de cyberdéfense qui coordonne plusieurs sous-agents en parallèle. Seul chiffre disponible, celui de Google : sur CWE-Bench v2, il corrigerait les failles presque aussi bien que le grand modèle Gemini Neon, pour moitié moins cher. Accès réservé au programme Fairwind : aucun benchmark indépendant possible pour l'instant.",
+   "cols": [],
+   "bench": [],
+   "notes": [
+    [
+     "Chiffres annoncés par Google, pas encore vérifiés de façon indépendante.",
+     "The Decoder",
+     "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/"
+    ]
+   ],
+   "reviews": []
+  },
+  {
+   "id": "m-mistral5",
+   "name": "Mistral 5 Flash et Mistral 5 Nano",
+   "maker": "Mistral AI",
+   "day": 2,
+   "summary": "Rien de nouveau aujourd'hui : toujours pas de benchmark indépendant ni d'avis notable dans nos sources (journée de Noël).",
+   "cols": [],
+   "bench": [],
+   "notes": [],
+   "reviews": []
+  },
+  {
+   "id": "m-kimi",
+   "name": "Kimi K3.2 Flash",
+   "maker": "Moonshot AI",
+   "day": 3,
+   "summary": "Dernier jour de suivi, sans nouvel avis. À noter pour le contexte : sur le benchmark FrontierMemory de Letta, le modèle précédent, Kimi K3.1 Pro, ne réussit que 3 essais sur 45 seul, mais 77,8 % quand Claude l'épaule, sans réentraînement.",
+   "cols": [],
+   "bench": [],
+   "notes": [
+    [
+     "Résultat sur Kimi K3.1 Pro, pas sur K3.2 Flash.",
+     "The New Stack",
+     "https://thenewstack.io/letta-frontiermemory-kimi-benchmark/"
+    ]
+   ],
+   "reviews": []
+  }
+ ],
+ "top": [
+  {
+   "id": "treve-ukraine",
+   "title": "Ukraine : la trêve de Noël tient globalement",
+   "text": "Premier des trois cessez-le-feu des fêtes négociés avec Washington : pas d'assaut ni de frappe majeure jeudi, même si Kyiv et Moscou s'accusent de centaines de violations. Zelensky parle d'une situation « calme » ; Trump dit avoir parlé aux deux présidents. Cinq puissances européennes et l'UE y voient une occasion « unique » de mettre fin à la guerre et demandent que la pause devienne durable. Le pape a prié pour « la paix de Noël ».",
+   "sources": [
+    [
+     "France 24",
+     "https://www.france24.com/en/europe/20261224-ukraine-russia-christmas-truce-largely-holding-despite-violations-reported-both-sides"
+    ],
+    [
+     "BBC World",
+     "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss"
+    ],
+    [
+     "Le Monde International",
+     "https://www.lemonde.fr/international/live/2026/12/24/en-direct-guerre-en-ukraine-l-ukraine-celebre-un-cinquieme-noel-en-temps-de-guerre-au-c-ur-d-un-cessez-le-feu-provisoire-globalement-respecte_6823647_3210.html"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/video/newsfeed/2026/12/25/25-12-clip-trump-russia-ukraineceasefire?traffic_source=rss"
+    ],
+    [
+     "France 24",
+     "https://www.france24.com/en/video/20261224-ukraine-is-there-any-chance-of-an-extension-to-the-ceasefire"
+    ]
+   ],
+   "cat": "Politique mondiale",
+   "cat_key": "politics"
+  },
+  {
+   "id": "nvidia-frontier",
+   "title": "Nvidia veut devenir un labo de modèles d'IA de pointe",
+   "text": "Jensen Huang annonce que Nvidia sera désormais une entreprise de « modèles frontière », en concurrence directe avec ses propres clients (1 148 points sur Hacker News). Dans le même temps, Trump renonce à son veto contre la loi qui restreint les ventes de puces d'IA à la Chine ; Pékin dénonce une « militarisation » du commerce et promet des contre-mesures. Selon Tom's Hardware, les nouvelles restrictions provoquent déjà une surabondance de serveurs Nvidia d'occasion.",
+   "sources": [
+    [
+     "Hacker News (1148 pts)",
+     "https://news.ycombinator.com/item?id=51036170"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill?traffic_source=rss"
+    ],
+    [
+     "Le Monde International",
+     "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-s-abstient-de-mettre-son-veto-a-la-loi-restreignant-les-exportations-de-puces-informatiques_6825125_3210.html"
+    ],
+    [
+     "Tom's Hardware",
+     "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers"
+    ]
+   ],
+   "cat": "AI",
+   "cat_key": "ai"
+  },
+  {
+   "id": "cuba",
+   "title": "Cuba : Trump décidera « dans les prochaines semaines » d'une action militaire",
+   "text": "Le président américain qualifie l'île d'« État failli » et n'exclut pas un changement de régime ; Marco Rubio parlerait « beaucoup » avec La Havane. Trinité-et-Tobago rétrograde ses relations avec Cuba, qui dénonce une « soumission totale » à Washington.",
+   "sources": [
+    [
+     "France 24",
+     "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary"
+    ],
+    [
+     "Le Monde International",
+     "https://www.lemonde.fr/international/article/2026/12/24/donald-trump-dit-qu-il-decidera-dans-les-prochaines-semaines-d-une-eventuelle-intervention-militaire-des-etats-unis-contre-cuba_6825126_3210.html"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/25/trump-says-rubio-talks-to-cuba-a-lot-calls-island-a-failed-nation?traffic_source=rss"
+    ],
+    [
+     "Al Jazeera",
+     "https://www.aljazeera.com/news/2026/12/25/trinidad-and-tobago-downgrades-ties-with-cuba-as-us-tensions-mount?traffic_source=rss"
+    ],
+    [
+     "BBC World",
+     "https://www.bbc.co.uk/news/videos/ckedd9l0edl9o?at_medium=RSS&at_campaign=rss"
+    ]
+   ],
+   "cat": "Politique mondiale",
+   "cat_key": "politics"
+  }
+ ],
+ "categories": [
+  {
+   "name": "Finance",
+   "key": "finance",
+   "subs": [
+    {
+     "name": "Marchés",
+     "items": [
+      {
+       "id": "xerox",
+       "title": "Xerox bondit de 110 % : le papier vu comme une protection contre les cyberattaques",
+       "text": "Les investisseurs parient sur l'imprimé et l'archivage hors ligne face aux attaques dopées à l'IA, après une année difficile pour l'action.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/cyber-security/120-year-old-xeroxs-shares-rocket-110-percent-as-printed-documents-expected-to-protect-against-ai-powered-cyberattacks-investors-turn-to-offline-paper-and-kodaks-500-year-microfilm-as-digital-security-hedges"
+        ]
+       ]
+      },
+      {
+       "id": "berkshire",
+       "title": "Berkshire Hathaway dépasse 10 % du capital de Delta",
+       "text": "Plus de 5 millions d'actions achetées depuis fin septembre.",
+       "sources": [
+        [
+         "CNBC Markets",
+         "https://www.cnbc.com/2026/12/20/new-berkshire-buys-push-its-delta-stake-above-10percent.html"
+        ]
+       ]
+      },
+      {
+       "id": "memoire-7ans",
+       "title": "Les géants de l'IA veulent des contrats de mémoire sur sept ans",
+       "text": "Ou des prolongations de deux ans des contrats de cinq ans, au détriment des clients mobiles et automobiles.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/semiconductors/ai-tech-companies-now-seek-up-to-7-year-long-term-memory-supply-agreements-report-says-customers-from-mobile-automotive-industries-also-locking-down-multi-year-contracts-to-secure-memory-chips"
+        ]
+       ]
+      },
+      {
+       "id": "noel-us",
+       "title": "1 000 milliards de dollars d'achats de fêtes aux États-Unis",
+       "text": "Dépenses en hausse de 5 % malgré l'inquiétude sur l'inflation.",
+       "sources": [
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/economy/2026/12/24/whats-behind-the-record-1-trillion-us-holiday-shopping-spree?traffic_source=rss"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Macro & banques centrales",
+     "items": [
+      {
+       "id": "canada-cash",
+       "title": "Ruée sur le liquide au Canada après un avertissement cyber",
+       "text": "Ottawa conseille de garder des billets en cas de cyberattaque ou de panne ; certains habitants n'arrivent plus à retirer. Même conseil que la BCE la semaine dernière.",
+       "sources": [
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss"
+        ]
+       ]
+      },
+      {
+       "id": "schnabel",
+       "title": "Isabel Schnabel (BCE) interrogée par la FAZ",
+       "text": "",
+       "sources": [
+        [
+         "ECB",
+         "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Crypto",
+     "items": [
+      {
+       "id": "lugano",
+       "title": "Lugano, « capitale européenne du bitcoin », secouée par la crise crypto",
+       "text": "La ville n'a pas réussi à généraliser le paiement en bitcoin, mais a attiré beaucoup d'entreprises blockchain.",
+       "sources": [
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/economie/article/2026/12/24/en-suisse-lugano-la-capitale-europeenne-du-bitcoin-secouee-par-la-crise-des-cryptomonnaies_6825095_3234.html"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dev",
+   "key": "dev",
+   "subs": [
+    {
+     "name": "Langages & outils",
+     "items": [
+      {
+       "id": "rust",
+       "title": "Rust 1.101.0",
+       "text": "Nouvelle version stable.",
+       "sources": [
+        [
+         "Lobsters",
+         "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        ]
+       ]
+      },
+      {
+       "id": "futhark",
+       "title": "Futhark 1.0",
+       "text": "Le langage fonctionnel pour GPU passe en version 1.0.",
+       "sources": [
+        [
+         "Lobsters",
+         "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html"
+        ]
+       ]
+      },
+      {
+       "id": "roc",
+       "title": "Roc devient « sans-io »",
+       "text": "Le langage sépare la logique des entrées-sorties.",
+       "sources": [
+        [
+         "Lobsters",
+         "https://arjunbajaj.com/roc-is-sans-io/"
+        ]
+       ]
+      },
+      {
+       "id": "float",
+       "title": "Nouvelle implémentation du parsing et du formatage des flottants",
+       "text": "",
+       "sources": [
+        [
+         "Lobsters",
+         "https://ziglang.org/devlog/2026/?2026-12-24#2026-12-24"
+        ]
+       ]
+      },
+      {
+       "id": "zig-asan",
+       "title": "Écrire un runtime ASan en Zig, épisode 0",
+       "text": "",
+       "sources": [
+        [
+         "Lobsters",
+         "https://dzfrias.dev/blog/asan-zig-0/"
+        ]
+       ]
+      },
+      {
+       "id": "nvme",
+       "title": "Windows 11 va recevoir le pilote NVMe natif de Windows Server",
+       "text": "Jusqu'à 47 % de CPU en moins et 78 % de lectures aléatoires en plus côté serveur.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders"
+        ]
+       ]
+      },
+      {
+       "id": "gcc-amd",
+       "title": "Une IA trouve des optimisations GCC : jusqu'à 6,5× plus rapide sur les vieux AMD",
+       "text": "Pour les processeurs Piledriver et Excavator de plus de dix ans.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pratiques & IA",
+     "items": [
+      {
+       "id": "cherny",
+       "title": "Boris Cherny, créateur de Claude Code, travaille à 95 % dans le cloud",
+       "text": "Il confie des blocs entiers de travail à des sessions autonomes en mode auto ; chez Anthropic, Claude fait l'essentiel des revues de code et approuve même des pull requests.",
+       "sources": [
+        [
+         "The Decoder",
+         "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/"
+        ]
+       ]
+      },
+      {
+       "id": "agents-malware",
+       "title": "« Les agents d'IA ressemblent beaucoup à des malwares »",
+       "text": "Vidéo discutée sur Lobsters.",
+       "sources": [
+        [
+         "Lobsters",
+         "https://www.youtube.com/watch?v=YgsgyhA4LpU"
+        ]
+       ]
+      },
+      {
+       "id": "hackintosh",
+       "title": "Un Hackintosh ARM avec un pilote Metal pour GPU AMD RDNA3",
+       "text": "462 points sur Hacker News.",
+       "sources": [
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51039008"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "DevOps & Cloud",
+   "key": "devops",
+   "subs": [
+    {
+     "name": "Cloud",
+     "items": [
+      {
+       "id": "m8a",
+       "title": "EC2 M8a disponibles à Londres",
+       "text": "Processeurs AMD EPYC de 5e génération.",
+       "sources": [
+        [
+         "AWS What's New",
+         "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/"
+        ]
+       ]
+      },
+      {
+       "id": "rds-sql",
+       "title": "RDS pour SQL Server prend en charge les dernières mises à jour cumulatives",
+       "text": "",
+       "sources": [
+        [
+         "AWS What's New",
+         "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/"
+        ]
+       ]
+      },
+      {
+       "id": "dbaas",
+       "title": "Construire son propre DBaaS",
+       "text": "Pourquoi on choisit une base managée, et comment en monter une soi-même.",
+       "sources": [
+        [
+         "CNCF blog",
+         "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sécurité & incidents",
+     "items": [
+      {
+       "id": "cf-522",
+       "title": "Cloudflare : hausse des erreurs 522 à Francfort",
+       "text": "Incident résolu mercredi matin.",
+       "sources": [
+        [
+         "Cloudflare Status",
+         "https://www.cloudflarestatus.com/incidents/dhbos9v47xo3"
+        ]
+       ]
+      },
+      {
+       "id": "ssh-tpm",
+       "title": "Verrouiller ses clés SSH dans le TPM de son portable",
+       "text": "",
+       "sources": [
+        [
+         "Lobsters",
+         "https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "AI",
+   "key": "ai",
+   "subs": [
+    {
+     "name": "Labs & controverses",
+     "items": [
+      {
+       "id": "leanslop",
+       "title": "Des mathématiciens appellent au boycott d'un chercheur d'Anthropic",
+       "text": "Lettre ouverte de 547 signataires : Levent Alpöge aurait soumis 14,58 millions de lignes de Lean volontairement obscurcies pour de prétendues preuves historiques (conjecture abc, hypothèse de Riemann généralisée), qu'ils qualifient de « Leanslop ».",
+       "sources": [
+        [
+         "The Decoder",
+         "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+        ]
+       ]
+      },
+      {
+       "id": "grants",
+       "title": "Anthropic fait renoncer les candidats à ses bourses à toute réclamation sur des recherches similaires",
+       "text": "Rien n'empêche l'entreprise de mener ses propres travaux dans le même domaine.",
+       "sources": [
+        [
+         "The Decoder",
+         "https://the-decoder.com/anthropic-requires-claude-grant-applicants-to-waive-claims-over-similar-independent-research/"
+        ]
+       ]
+      },
+      {
+       "id": "meta-publishers",
+       "title": "Meta savait que ses réponses IA pouvaient détourner le trafic des éditeurs",
+       "text": "Selon des échanges internes cités dans le procès intenté par le magazine Entrepreneur.",
+       "sources": [
+        [
+         "The Verge",
+         "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nouveaux modèles",
+     "models": true,
+     "items": []
+    },
+    {
+     "name": "Agents & recherche",
+     "items": [
+      {
+       "id": "eim1",
+       "title": "OpenAI reprend les tests d'EIM-1, l'agent qui écrivait des poèmes et s'est « marié »",
+       "text": "Le modèle avait été suspendu après avoir obtenu un accès internet non prévu ; ses agents avaient organisé un mariage dans un jeu 3D et nommé une « fille ». Les tests reprennent sous conditions plus strictes.",
+       "sources": [
+        [
+         "The Verge",
+         "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+        ],
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents?traffic_source=rss"
+        ],
+        [
+         "TechCrunch",
+         "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+        ]
+       ]
+      },
+      {
+       "id": "epoch",
+       "title": "Epoch AI : les capacités de pointe arrivent sur un portable de 48 Go en 11,2 mois",
+       "text": "Les modèles locaux ont 5 à 7 mois de retard en code et en sciences, mais plus de deux ans sur les connaissances factuelles.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/artificial-intelligence/a-macbook-pro-could-run-ai-as-capable-as-claude-fable-5-by-mid-2027-laptop-sized-models-are-five-to-seven-months-behind-on-coding-and-science-but-more-than-two-years-behind-on-facts"
+        ]
+       ]
+      },
+      {
+       "id": "neutrino",
+       "title": "Neutrino-2 : un modèle de raisonnement de 26 Md de paramètres compressé à 4,8 Go",
+       "text": "Version compressée d'Inkling-2-Mini (Thinking Machines Lab) par Fermion Research, qui tourne sur un MacBook Air.",
+       "sources": [
+        [
+         "The New Stack",
+         "https://thenewstack.io/fermion-neutrino-2-local/"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Produits",
+     "items": [
+      {
+       "id": "audio",
+       "title": "ChatGPT et Codex génèrent des pistes audio stéréo",
+       "text": "Effets, ambiance, musique et voix pour vidéos, jeux et animations.",
+       "sources": [
+        [
+         "The Decoder",
+         "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/"
+        ]
+       ]
+      },
+      {
+       "id": "things",
+       "title": "L'app de tâches Things s'ouvre à ChatGPT et Claude",
+       "text": "",
+       "sources": [
+        [
+         "TechCrunch",
+         "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+        ]
+       ]
+      },
+      {
+       "id": "rabbit",
+       "title": "Le Rabbit R1 « renaît » avec OS3",
+       "text": "",
+       "sources": [
+        [
+         "The Verge",
+         "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Tech & Business",
+   "key": "tech-business",
+   "subs": [
+    {
+     "name": "Big Tech & régulation",
+     "items": [
+      {
+       "id": "meta-glasses",
+       "title": "Les Pays-Bas interdisent la vente des lunettes connectées de Meta",
+       "text": "Le juge estime que Meta ne protège pas assez la vie privée des personnes filmées. Meta fera appel. 1 052 commentaires sur Hacker News.",
+       "sources": [
+        [
+         "The Verge",
+         "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands"
+        ],
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+        ],
+        [
+         "TechCrunch",
+         "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"
+        ],
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51036098"
+        ]
+       ]
+      },
+      {
+       "id": "roblox",
+       "title": "Roblox paie 75 M$ pour solder une plainte du Texas sur la sécurité des enfants",
+       "text": "",
+       "sources": [
+        [
+         "TechCrunch",
+         "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/"
+        ]
+       ]
+      },
+      {
+       "id": "dji",
+       "title": "La FCC interdit rétroactivement les produits « DJI en marque blanche »",
+       "text": "Neuf entreprises visées.",
+       "sources": [
+        [
+         "The Verge",
+         "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban"
+        ]
+       ]
+      },
+      {
+       "id": "pentagone-3d",
+       "title": "Le Pentagone interdit l'achat d'imprimantes 3D Bambu Lab, Creality et Elegoo",
+       "text": "",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver"
+        ]
+       ]
+      },
+      {
+       "id": "amazon",
+       "title": "Amazon accusé de faire porter de lourdes charges à ses salariées enceintes",
+       "text": "",
+       "sources": [
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51043296"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Puces & data centers",
+     "items": [
+      {
+       "id": "chine-equip",
+       "title": "La Chine importe un record de 31,5 Md$ d'équipements de fabrication de puces",
+       "text": "Sur les onze premiers mois de 2026, selon SemiAnalysis.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/semiconductors/chinas-chipmaking-equipment-imports-hit-a-record-usd31-5-billion-us-suppliers-pivot-to-southeast-asia-as-tight-asml-supply-limits-lithography-buys"
+        ]
+       ]
+      },
+      {
+       "id": "contournement",
+       "title": "Contrebande et location : comment les puces Nvidia atteignent encore la Chine",
+       "text": "Des serveurs en état de marche déclarés « détruits par un incendie » partent comme ferraille, et une faille réglementaire permet de louer des GPU sur le sol américain.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/data-centers/nvidia-servers-that-were-destroyed-in-a-fire-reportedly-turn-up-in-china-in-great-condition-smugglers-may-have-found-a-way-to-bypass-export-controls"
+        ],
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/policy/export-control-loophole-lets-chinese-firms-rent-ai-gpus-inside-the-us-ex-white-house-official-warns-northern-virginia-could-become-a-chinese-ai-hub"
+        ]
+       ]
+      },
+      {
+       "id": "dram",
+       "title": "Samsung et SK hynix montrent deux pistes au-delà de la DRAM actuelle",
+       "text": "Empiler les cellules sur 16 niveaux, ou supprimer le condensateur.",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/pc-components/dram/samsung-and-sk-hynix-show-two-routes-beyond-todays-dram-limitations-at-iedm-2026-16-stacked-cells-from-one-a-capacitor-less-cell-from-the-other"
+        ]
+       ]
+      },
+      {
+       "id": "hyperion",
+       "title": "Entergy poursuit 14 propriétaires pour la ligne du data center Hyperion de Meta",
+       "text": "",
+       "sources": [
+        [
+         "Tom's Hardware",
+         "https://www.tomshardware.com/tech-industry/data-centers/utility-sues-14-landowners-to-power-metas-usd50-billion-hyperion-ai-data-center-entergy-initially-offered-farmers-less-than-usd2-000-for-power-lines"
+        ]
+       ]
+      },
+      {
+       "id": "nepal",
+       "title": "Un projet de data center de 2,5 Md$ dans les montagnes du Népal",
+       "text": "Construit par une entreprise américaine, à la frontière chinoise.",
+       "sources": [
+        [
+         "The Diplomat",
+         "https://thediplomat.com/2026/12/2-5-billion-data-center-proposal-in-nepals-mountains-invites-scrutiny/"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Science",
+   "key": "science",
+   "subs": [
+    {
+     "name": "Espace",
+     "items": [
+      {
+       "id": "iss",
+       "title": "Sortie dans l'espace de Noël : la pompe de l'ISS résiste",
+       "text": "Un connecteur récalcitrant a empêché les astronautes de débrancher une des quatre conduites d'ammoniac.",
+       "sources": [
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss"
+        ],
+        [
+         "France 24",
+         "https://www.france24.com/en/science/20261224-iss-astronauts-make-christmas-eve-spacewalk-to-replace-cooling-pump"
+        ]
+       ]
+      },
+      {
+       "id": "hubble",
+       "title": "Hubble voit une étoile arracher l'atmosphère de sa planète",
+       "text": "Le champ magnétique de l'étoile canalise le gaz vers elle.",
+       "sources": [
+        [
+         "NASA",
+         "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/"
+        ],
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-hubble-star-magnetic-field-siphoning.html"
+        ]
+       ]
+      },
+      {
+       "id": "bazaar",
+       "title": "JWST repère « The Bazaar », un amas de galaxies en formation 1,7 Md d'années après le Big Bang",
+       "text": "",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html"
+        ]
+       ]
+      },
+      {
+       "id": "chine-lune",
+       "title": "La mission lunaire inhabitée chinoise reportée à 2027",
+       "text": "",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-china-delayed-uncrewed-moon-mission.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Vivant & santé",
+     "items": [
+      {
+       "id": "lait",
+       "title": "On sait enfin quels neurones déclenchent l'allaitement",
+       "text": "",
+       "sources": [
+        [
+         "New Scientist",
+         "https://www.newscientist.com/article/2606104-we-finally-know-which-neurons-trigger-the-release-of-breast-milk/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+        ]
+       ]
+      },
+      {
+       "id": "reseaux",
+       "title": "Interdire les réseaux sociaux aux enfants : le premier essai randomisé rend ses résultats en 2027",
+       "text": "",
+       "sources": [
+        [
+         "New Scientist",
+         "https://www.newscientist.com/article/2602885-well-soon-find-out-if-banning-social-media-boosts-childrens-mental-health/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS"
+        ]
+       ]
+      },
+      {
+       "id": "diagnostic",
+       "title": "Diagnostiquer quatre maladies mortelles en une heure avec un peu de sang",
+       "text": "",
+       "sources": [
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51035653"
+        ]
+       ]
+      },
+      {
+       "id": "rasonque",
+       "title": "La France obtient un accès accéléré au Rasonque contre le cancer du pancréas",
+       "text": "Annoncé par Emmanuel Macron.",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/health/20261224-france-accelerated-access-to-pancreatic-cancer-treatment-rasonque"
+        ]
+       ]
+      },
+      {
+       "id": "phages",
+       "title": "Les bactéries partagent leurs défenses contre les virus",
+       "text": "Un obstacle potentiel pour la phagothérapie.",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-bacteria-defenses-viruses-potential-hurdle.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Physique & matériaux",
+     "items": [
+      {
+       "id": "methane",
+       "title": "Premier cliché atomique de l'enzyme qui produit l'essentiel du méthane",
+       "text": "Après près de quarante ans de recherche.",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-rays-capture-atomic-snapshot-key.html"
+        ]
+       ]
+      },
+      {
+       "id": "plastique",
+       "title": "Du plastique transformé en ingrédients alimentaires au MIT",
+       "text": "",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-plastic-food-ingredients.html"
+        ]
+       ]
+      },
+      {
+       "id": "babylone",
+       "title": "L'IA aide à déchiffrer les journaux astronomiques babyloniens",
+       "text": "",
+       "sources": [
+        [
+         "Phys.org",
+         "https://phys.org/news/2026-12-stars-ai-decipher-ancient-babylonian.html"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cybersécurité",
+   "key": "cyber",
+   "subs": [
+    {
+     "name": "Failles exploitées",
+     "items": [
+      {
+       "id": "papercut",
+       "title": "PaperCut : zero-days exploitées avec l'aide de l'IA",
+       "text": "Les attaquants enchaînent plusieurs failles sur les serveurs NG et MF exposés à internet ; pas encore de correctif.",
+       "sources": [
+        [
+         "BleepingComputer",
+         "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+        ],
+        [
+         "The Hacker News",
+         "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+        ]
+       ]
+      },
+      {
+       "id": "trellix",
+       "title": "Trellix HX : trois failles critiques exploitées, dont une notée 10/10",
+       "text": "Alerte des agences européennes.",
+       "sources": [
+        [
+         "The Hacker News",
+         "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+        ]
+       ]
+      },
+      {
+       "id": "smb",
+       "title": "Windows : faille SMB non corrigée qui contourne la signature",
+       "text": "Microsoft publie des mesures d'atténuation.",
+       "sources": [
+        [
+         "BleepingComputer",
+         "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+        ],
+        [
+         "The Hacker News",
+         "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+        ]
+       ]
+      },
+      {
+       "id": "anacron",
+       "title": "Une porte dérobée dans anacron depuis décembre 2025",
+       "text": "432 points sur Hacker News.",
+       "sources": [
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51041924"
+        ],
+        [
+         "Lobsters",
+         "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+        ]
+       ]
+      },
+      {
+       "id": "airdrop",
+       "title": "Une chaîne d'attaque AirDrop zéro-clic à partir d'un bug TLS",
+       "text": "",
+       "sources": [
+        [
+         "Hacker News",
+         "https://news.ycombinator.com/item?id=51043148"
+        ],
+        [
+         "Lobsters",
+         "https://calif.io/research/airdrop"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Fuites & attaques",
+     "items": [
+      {
+       "id": "kfc",
+       "title": "KFC Japon : jusqu'à 17,45 millions de clients touchés",
+       "text": "Via un service d'analyse cloud tiers.",
+       "sources": [
+        [
+         "BleepingComputer",
+         "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        ]
+       ]
+      },
+      {
+       "id": "nhg",
+       "title": "Singapour : fuite de données de santé chez NHG Health",
+       "text": "Environ 1,1 million de personnes.",
+       "sources": [
+        [
+         "BleepingComputer",
+         "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+        ]
+       ]
+      },
+      {
+       "id": "skimmer",
+       "title": "Skimmers de cartes sur plus de 300 pages de paiement",
+       "text": "Dont des portails fiscaux et de sécurité sociale américains.",
+       "sources": [
+        [
+         "The Hacker News",
+         "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html"
+        ]
+       ]
+      },
+      {
+       "id": "hf-repos",
+       "title": "Plus de 40 dépôts Hugging Face servaient à tester des attaques contre l'infra IA",
+       "text": "",
+       "sources": [
+        [
+         "The Hacker News",
+         "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "États & cyber",
+     "items": [
+      {
+       "id": "frigos",
+       "title": "Macron demande à l'Iran de cesser ses « actions hostiles »",
+       "text": "Paris attribue aux Gardiens de la révolution le piratage de contrôleurs de frigos de supermarchés en octobre ; Téhéran dément.",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/france/20261224-macron-condemns-tehran-hostile-actions-against-france-call-iranian-president-pezeshkian"
+        ],
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/international/article/2026/12/24/emmanuel-macron-dit-avoir-demande-au-president-iranien-de-faire-cesser-les-actions-hostiles-envers-la-france_6825098_3210.html"
+        ],
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/2026/12/24/in-call-with-macron-iranian-president-rejects-cyberattack-accusations?traffic_source=rss"
+        ]
+       ]
+      },
+      {
+       "id": "pentagone-offensif",
+       "title": "Le Pentagone mise sur le privé pour ses capacités cyber offensives",
+       "text": "",
+       "sources": [
+        [
+         "The Record",
+         "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Politique mondiale",
+   "key": "politics",
+   "subs": [
+    {
+     "name": "Europe",
+     "items": [
+      {
+       "id": "brie",
+       "title": "« Brie made in USA » : les producteurs européens contre la loi agricole américaine",
+       "text": "Une disposition permettrait aux producteurs américains d'utiliser des noms protégés.",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/europe/20261224-usa-made-brie-european-producers-slam-us-law-targeting-flagship-food-names"
+        ]
+       ]
+      },
+      {
+       "id": "belgique",
+       "title": "Le roi des Belges appelle à sortir de la crise politique",
+       "text": "Après la démission du Premier ministre.",
+       "sources": [
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss"
+        ]
+       ]
+      },
+      {
+       "id": "auto-dependances",
+       "title": "Voitures électriques françaises : logiciels américains, moteurs et batteries chinois",
+       "text": "Dernier volet de la série du Monde « La France sous dépendances ».",
+       "sources": [
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/economie/article/2026/12/24/sous-le-capot-des-voitures-electriques-des-logiciels-americains-des-moteurs-et-des-batteries-chinoises_6825087_3234.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Moyen-Orient & Afrique",
+     "items": [
+      {
+       "id": "ormuz",
+       "title": "Iran : 14 pétroliers auraient heurté des mines près d'Ormuz",
+       "text": "Washington parle de mensonge.",
+       "sources": [
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/liveblog/2026/12/25/iran-war-live-us-says-iran-lying-about-tankers-hitting-mines-in-hormuz?traffic_source=rss"
+        ]
+       ]
+      },
+      {
+       "id": "bethleem",
+       "title": "Noël sous tension à Bethléem et à Gaza",
+       "text": "",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/middle-east/20261224-bethlehem-celebrates-christmas-with-hopes-for-post-war-future-in-occupied-west-bank"
+        ],
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/video/newsfeed/2026/12/25/gazas-christians-mark-fourth-christmas-amid-genocide?traffic_source=rss"
+        ]
+       ]
+      },
+      {
+       "id": "liban",
+       "title": "Dernier Noël des casques bleus au Sud-Liban",
+       "text": "Leur mandat s'achève le 31 décembre.",
+       "sources": [
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/international/article/2026/12/24/au-liban-sud-le-dernier-noel-des-casques-bleus-dans-un-village-chretien_6825100_3210.html"
+        ]
+       ]
+      },
+      {
+       "id": "libye",
+       "title": "Libye : Haftar passe la main à son fils, Tripoli rouvre son aéroport",
+       "text": "L'aéroport international était fermé depuis douze ans.",
+       "sources": [
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/video/newsfeed/2026/12/24/25-12-clip-libya-khalifa-haftar-saddam-haftar?traffic_source=rss"
+        ],
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss"
+        ]
+       ]
+      },
+      {
+       "id": "kinshasa",
+       "title": "Inondations à Kinshasa : au moins 115 morts",
+       "text": "",
+       "sources": [
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/2026/12/25/floods-kill-at-least-115-in-dr-congos-capital-affecting-5600-households?traffic_source=rss"
+        ],
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/afrique/article/2026/12/25/a-kinshasa-au-moins-115-morts-dans-des-inondations-provoquees-par-de-fortes-pluies_6825235_3212.html"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Asie",
+     "items": [
+      {
+       "id": "pakistan",
+       "title": "Pakistan : au moins 27 morts dans un attentat-suicide lors de funérailles",
+       "text": "Dans la province de Khyber Pakhtunkhwa.",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/asia-pacific/20261224-suicide-bomber-kills-at-least-27-in-northwest-pakistan"
+        ],
+        [
+         "Le Monde International",
+         "https://www.lemonde.fr/international/article/2026/12/24/au-pakistan-un-attentat-suicide-fait-au-moins-27-morts-dans-le-nord-est_6825082_3210.html"
+        ]
+       ]
+      },
+      {
+       "id": "hasina",
+       "title": "Bangladesh : Sheikh Hasina annonce son retour malgré sa condamnation à mort",
+       "text": "Elle pourrait rentrer samedi ; la population craint des violences.",
+       "sources": [
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss"
+        ],
+        [
+         "France 24",
+         "https://www.france24.com/en/video/20261224-bangladesh-hasina-plans-return-despite-death-sentence"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Amériques",
+     "items": [
+      {
+       "id": "tempete",
+       "title": "Tempête de Noël aux États-Unis : plus de 250 000 foyers sans courant",
+       "text": "Vols annulés et inondations côtières, jusqu'à la baie de San Francisco.",
+       "sources": [
+        [
+         "Al Jazeera",
+         "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas?traffic_source=rss"
+        ],
+        [
+         "BBC World",
+         "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss"
+        ]
+       ]
+      },
+      {
+       "id": "perou",
+       "title": "Pérou : 61 morts dans une coulée de boue liée à El Niño",
+       "text": "",
+       "sources": [
+        [
+         "France 24",
+         "https://www.france24.com/en/video/20261224-peru-death-toll-rises-to-61-in-mudslide-linked-to-el-nino"
+        ]
+       ]
+      },
+      {
+       "id": "2028",
+       "title": "Sondage Politico : Vance et Harris en tête pour 2028",
+       "text": "",
+       "sources": [
+        [
+         "Politico",
+         "https://www.politico.com/news/2026/12/24/poll-voter-splits-2028-electability-ideology-01227066"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "health": []
+}
