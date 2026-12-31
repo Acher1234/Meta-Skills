@@ -1,61 +1,63 @@
-# meta-google — sign-in
+# meta-google — sign-in (AI-Login)
 
-Credentials are per registered hub (`$CURRENT_SKILL_DIRECTORY/.env` + `.gws/`). Load the
-environment first (hub Working directory block), then use `scripts/login.py`. Mode comes from
-`GOOGLE_AUTH_MODE` in the hub `.env`.
+Credentials are per registered hub (`$CURRENT_SKILL_DIRECTORY/.env` + `.gws/`). Load the environment
+first (hub Working directory block). Mode = `GOOGLE_AUTH_MODE` in the hub `.env`; it must match the
+AI-Login server's mode (checked at connection).
 
-| Mode | When | Needs in `.env` |
-|------|------|-----------------|
-| `meta-connection` (default) | Bot on a server, VM, container, chat — any machine | `GOOGLE_META_CONNECTION_URL` (+ `GOOGLE_META_CONNECTION_KEY` if the server asks) |
-| `local` | The user's browser runs on the same machine as the bot | `GOOGLE_WORKSPACE_CLI_CLIENT_ID` / `_SECRET` (OAuth client type **Desktop app**) |
+| Mode | Who holds the OAuth client | Needs in the hub `.env` |
+|------|----------------------------|-------------------------|
+| `relay` (default) | the bot: sent to AI-Login for each sign-in | `GOOGLE_AI_LOGIN_URL`, `GOOGLE_WORKSPACE_CLI_CLIENT_ID` / `_SECRET` (type **Web application**, redirect URI `<GOOGLE_AI_LOGIN_URL>/api/google/callback`) |
+| `enterprise` | the AI-Login server (company client and scopes) | `GOOGLE_AI_LOGIN_URL` only |
+| `local` | the bot, no server: browser on this machine | `GOOGLE_WORKSPACE_CLI_CLIENT_ID` / `_SECRET` (type **Desktop app**) |
 
-A meta-connection server is either **enterprise** (it holds the company OAuth client **and
-decides the scopes**: nothing else to set, no `--services`) or **relay** (the bot sends its own
-client and scopes: also set `GOOGLE_WORKSPACE_CLI_CLIENT_ID` / `_SECRET`, OAuth client type **Web
-application** with redirect URI `<server>/google/callback`). `login.py` detects which one; the granted
-scopes of an enterprise server are listed by `curl $GOOGLE_META_CONNECTION_URL/health`.
+Missing value → ask the user to put it in the hub `.env` themselves; never ask for the secret in chat.
+Server up? `curl $GOOGLE_AI_LOGIN_URL/api/v1/health` → `{"status":"ok",…}`.
 
 ## Sign in
 
 ```bash
 L=~/.meta-skills/skills/productivity/google/meta-google/scripts
-~/.meta-skills/.venv/bin/python $L/login.py --services gmail,calendar,drive   # or: all
+~/.meta-skills/.venv/bin/python $L/login.py --services gmail,calendar,drive   # enterprise: no --services
 ```
 
-PowerShell: same with `& "$HOME/.meta-skills/.venv/Scripts/python.exe" "$HOME/.meta-skills/…/login.py" …`.
+PowerShell: `& "$HOME/.meta-skills/.venv/Scripts/python.exe" "$HOME/.meta-skills/skills/productivity/google/meta-google/scripts/login.py" --services …`.
 
-Enterprise server: run it without `--services` (ignored if given). Otherwise `--services` takes the service names of the catalog (`gmail`, `calendar`, `drive`, `sheets`, `docs`,
-`slides`, `tasks`, `people`, `chat`, `forms`, `keep`, `meet`, `classroom`, `script`, `events`,
-`admin-reports`, `modelarmor`, `workflow`) or `all`. Ask only for what the user needs: unverified
-OAuth apps are limited to ~25 scopes.
+`--services`: catalog service names (`gmail`, `calendar`, `drive`, `sheets`, `docs`, `slides`, `tasks`,
+`people`, `chat`, `forms`, `keep`, `meet`, `classroom`, `script`, `events`, `admin-reports`,
+`modelarmor`, `workflow`) or `all`. Ask only for what the user needs.
 
-**meta-connection**: the command prints one JSON line
-`{"status": "waiting", "auth_url": "…", "expires_in": 600}` then blocks until the user finishes.
-Run it in the background, send `auth_url` to the user, wait for the final line
-`{"status": "authenticated", …}` (or `expired` / `error`). Then **re-run the Working directory
-block** so `gws` picks up the new credentials.
+**relay / enterprise** — run it **in the background**. First line:
+`{"status": "waiting", "auth_url": "https://accounts.google.com/…"}` → send `auth_url` to the user
+(they open it on any device and accept). The command exits after the sign-in with
+`{"status": "authenticated", "scopes": […]}`, or `{"status": "error", …}`. Then **re-run the Working
+directory block** so `gws` picks up the credentials. The link works once; closing the command
+cancels it.
 
-**local**: `gws auth login` prints a Google URL and waits for the redirect to `localhost`; the user
-opens it in a browser on this machine.
+**local** — `gws auth login` waits for the redirect to `localhost`: browser on this machine only.
 
-## Check / sign out
+## Check / renew / sign out
 
 ```bash
-~/.meta-skills/.venv/bin/python $L/login.py --status    # mode + stored meta-connection credentials
+~/.meta-skills/.venv/bin/python $L/login.py --status    # mode + stored AI-Login credentials
 gws auth status                                         # what gws will actually use
-~/.meta-skills/.venv/bin/python $L/login.py --logout    # delete stored credentials (both modes)
+~/.meta-skills/.venv/bin/python $L/login.py --logout    # ⚠️ delete stored credentials
 ```
+
+Renewal is automatic: relay → `gws` renews with the bot's client; enterprise → each Working
+directory run renews through `POST <server>/api/v1/google/refresh` (token ~1 h).
 
 ## Errors
 
 | Symptom | Fix |
 |---------|-----|
-| `gws` exit code `2` (auth) | Re-run the Working directory block (enterprise tokens last ~1 h, renewed on load); still failing → sign in again |
-| `403 … insufficient scopes` | Sign in again with the missing service in `--services`; enterprise server → the company admin must add it to `GOOGLE_SCOPES` on the server, then sign in again |
-| `meta-connection unreachable` | Check `GOOGLE_META_CONNECTION_URL` |
-| `401 invalid or missing API key` | Set `GOOGLE_META_CONNECTION_KEY` |
-| `Desktop OAuth clients only accept localhost redirects` | Relay server needs a **Web application** client |
-| `redirect_uri_mismatch` on Google's page | Add `<server>/google/callback` to the OAuth client's redirect URIs |
+| `server is in X mode, GOOGLE_AUTH_MODE is Y` | Set `GOOGLE_AUTH_MODE=X` in the hub `.env` |
+| `AI-Login unreachable` | Check `GOOGLE_AI_LOGIN_URL`, then the health check above |
+| `not a Google OAuth client id` / `Unsupported Google scope` (close `4400`) | Fix the client id (`….apps.googleusercontent.com`) or `--services` |
+| `access_denied` (close `4502`) | The user refused: ask, then sign in again |
+| `redirect_uri_mismatch` on Google's page | Add `<GOOGLE_AI_LOGIN_URL>/api/google/callback` to the Web client's redirect URIs |
 | `Access blocked` on Google's page | Add the user as a test user on the OAuth consent screen |
+| `gws` exit code `2` | Re-run the Working directory block; still failing → sign in again |
+| `403 … insufficient scopes` | Sign in again with the missing service; enterprise → the admin adds it to `AI_LOGIN_GOOGLE_SCOPES` |
+| refresh `invalid_grant` | Access removed or expired: sign in again |
 
 Never print or commit `.env` or `.gws/`.

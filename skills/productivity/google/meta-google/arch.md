@@ -8,7 +8,7 @@ letting the agent discover commands with `gws` at run time.
 | Part | Role |
 |------|------|
 | `SKILL.md` | Hub `TO COPY` slice (env + `gws` on PATH), generic `TO COPY SUB-SKILL` slice, router, sub-skill catalog |
-| `scripts/` (`login.py`, `skill_env.py`), `docs/auth.md` | Run time: env loading and sign-in (`meta-connection` default via AI-Login, `local`) |
+| `scripts/` (`login.py`, `skill_env.py`), `docs/auth.md` | Run time: env loading and sign-in through AI-Login (`relay` default, `enterprise`) or `local`; sub-skill `google-auth` |
 | `docs/shared.md` | Syntax, flags, exit codes, safety rules (hand-written) |
 | `docs/<service>/index.md` | Common tasks, helpers, resource table |
 | `docs/<service>/helpers/*.md` | `+` shortcuts, adapted from upstream gws skills |

@@ -85,6 +85,7 @@ Each row is one installable sub-skill (generic `TO COPY SUB-SKILL` slice above, 
 
 | Sub-skill | `{SUB_DOC}` | `{SUB_DESCRIPTION}` |
 |-----------|-------------|---------------------|
+| `google-auth` | `auth.md` | Sign in to Google for every google-* sub-skill through AI-Login (relay or enterprise server) or a local browser. Use when gws exits with code 2, no account is signed in, or the user asks to connect a Google account. |
 | `google-gmail` | `gmail/index.md` | Gmail via gws — search, read, send, reply, forward, drafts, labels, filters, vacation, settings. Use when the user mentions email or Gmail. |
 | `google-calendar` | `calendar/index.md` | Google Calendar via gws — agenda, create / move / delete events, attendees, free/busy, calendars. Use for meetings, events or schedules. |
 | `google-drive` | `drive/index.md` | Google Drive via gws — search, upload, download, export, folders, sharing, comments, shared drives. Use for Drive files or folders. |
@@ -116,8 +117,8 @@ cd ~/.meta-skills/skills/productivity/google/meta-google
 
 ## Sign-in
 
-`docs/auth.md`: modes (`meta-connection` default, `local`), `scripts/login.py --services …`,
-status / logout, auth errors. Read it when not signed in or when `gws` exits with code `2`.
-Server for `meta-connection` (enterprise / relay, Docker): AI-Login, https://github.com/Acher1234/AI-Login.
+`docs/auth.md` (sub-skill `google-auth`): AI-Login modes `relay` (default) / `enterprise`, or
+`local`; `scripts/login.py --services …`. Read it when not signed in or when `gws` exits with code `2`.
+Server: AI-Login, https://github.com/Acher1234/AI-Login.
 
 Provenance and refresh: [ORIGIN.md](ORIGIN.md).

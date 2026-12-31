@@ -1,11 +1,15 @@
-"""meta-google sign-in. Run after the hub's Working directory block (env loaded).
+"""meta-google sign-in through AI-Login (relay / enterprise) or gws itself (local).
 
-GOOGLE_AUTH_MODE=meta-connection (default): POST to the meta-connection server, print the Google
-URL for the user, wait on the WebSocket, store the credentials in $CURRENT_SKILL_DIRECTORY/.gws/.
-GOOGLE_AUTH_MODE=local: `gws auth login` (localhost redirect — browser on the same machine).
+Run after the hub's Working directory block (env loaded). Mode = GOOGLE_AUTH_MODE in the hub .env:
+- relay (default): sends the bot's own OAuth client (GOOGLE_WORKSPACE_CLI_CLIENT_ID / _SECRET, type
+  Web application) and the scopes to GOOGLE_AI_LOGIN_URL; credentials come back with the client secret.
+- enterprise: the server holds the company client and scopes; refresh goes through the server.
+- local: `gws auth login` (localhost redirect: browser on this machine).
 
-    python login.py --services gmail,drive      # sign in (enterprise server: no --services, it sets them)
+    python login.py --services gmail,drive      # relay / local (enterprise: no --services)
     python login.py --status | --logout
+
+AI-Login modes print {"status": "waiting", "auth_url": …} then block until the user signs in.
 """
 
 from __future__ import annotations
@@ -15,9 +19,10 @@ import json
 import os
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
+
+WS_PATH = "/api/v1/google/create_new_connection"
+MODES = ("relay", "enterprise", "local")
 
 P = "https://www.googleapis.com/auth/"
 SERVICE_SCOPES: dict[str, list[str]] = {
@@ -53,7 +58,7 @@ def skill_dir() -> Path:
 
 
 def creds_path() -> Path:
-    return skill_dir() / ".gws" / "meta-connection.json"
+    return skill_dir() / ".gws" / "ai-login.json"
 
 
 def emit(**payload: object) -> None:
@@ -73,66 +78,69 @@ def scopes_for(services: str) -> list[str]:
     return sorted(scopes)
 
 
-def http_json(url: str, payload: dict | None = None, key: str = "") -> dict:
-    headers = {"Content-Type": "application/json"}
-    if key:
-        headers["Authorization"] = f"Bearer {key}"
-    data = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read())
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode(errors="replace")
-        raise SystemExit(f"meta-connection {exc.code}: {detail}") from None
-    except urllib.error.URLError as exc:
-        raise SystemExit(f"meta-connection unreachable ({url}): {exc.reason}") from None
+def server_url() -> str:
+    url = os.environ.get("GOOGLE_AI_LOGIN_URL", "").strip().rstrip("/")
+    if not url.startswith(("https://", "http://")):
+        raise SystemExit("GOOGLE_AI_LOGIN_URL is not set in the hub .env (e.g. https://login.example.com)")
+    return url
 
 
-def relay_client_secret() -> dict:
-    """Bot's own OAuth client for relay servers: .env keys first, else .gws/client_secret.json."""
+def relay_client(services: str) -> dict:
     cid = os.environ.get("GOOGLE_WORKSPACE_CLI_CLIENT_ID", "").strip()
     secret = os.environ.get("GOOGLE_WORKSPACE_CLI_CLIENT_SECRET", "").strip()
-    if cid and secret:
-        return {"web": {"client_id": cid, "client_secret": secret}}
-    file = skill_dir() / ".gws" / "client_secret.json"
-    if file.exists():
-        return json.loads(file.read_text())
-    raise SystemExit("relay server: set GOOGLE_WORKSPACE_CLI_CLIENT_ID / _SECRET in the hub .env "
-                     "(OAuth client of type Web application)")
+    if not (cid and secret):
+        raise SystemExit("relay mode: set GOOGLE_WORKSPACE_CLI_CLIENT_ID / _SECRET in the hub .env "
+                         "(OAuth client of type Web application)")
+    return {"client_id": cid, "client_secret": secret, "scopes": scopes_for(require_services(services))}
 
 
-def login_meta_connection(services: str) -> int:
+def login_ai_login(mode: str, services: str) -> int:
+    from websockets.exceptions import ConnectionClosed
     from websockets.sync.client import connect
 
-    base = os.environ.get("GOOGLE_META_CONNECTION_URL", "").rstrip("/")
-    if not base:
-        raise SystemExit("GOOGLE_META_CONNECTION_URL is not set in the hub .env")
-    key = os.environ.get("GOOGLE_META_CONNECTION_KEY", "").strip()
-    google = http_json(f"{base}/health").get("providers", {}).get("google")
-    if not google:
-        raise SystemExit(f"{base} does not serve the google provider")
-    body: dict = {}
-    if google["mode"] == "relay":
-        body = {"scopes": scopes_for(require_services(services)), "client_secret": relay_client_secret()}
-    elif services:
+    base = server_url()
+    ws_url = "ws" + base[len("http"):] + WS_PATH
+    if mode == "enterprise" and services:
         print("meta-google: enterprise server — scopes are set by the company, --services ignored", file=sys.stderr)
-    session = http_json(f"{base}/google/sessions", body, key)
-    emit(status="waiting", mode=session["mode"], auth_url=session["auth_url"], expires_in=session["expires_in"],
-         message="Send auth_url to the user; this command waits until they finish signing in.")
-    with connect(f"{session['ws_url']}?token={session['ws_token']}", open_timeout=30) as ws:
-        result = json.loads(ws.recv(timeout=session["expires_in"] + 30))
-    if result.get("status") != "done":
-        emit(status=result.get("status", "error"), error=result.get("error"))
-        return 1
-    creds = result["credentials"]
+    request = relay_client(services) if mode == "relay" else None
+    try:
+        with connect(ws_url, open_timeout=30, close_timeout=5, max_size=2**20) as ws:
+            hello = json.loads(ws.recv(timeout=30))
+            if hello.get("status") != "connected":
+                emit(status="error", error=hello.get("error", f"unexpected message: {hello.get('status')}"))
+                return 1
+            if hello.get("mode") != mode:
+                emit(status="error", error=f"server is in {hello.get('mode')} mode, GOOGLE_AUTH_MODE is {mode}: "
+                                           f"set GOOGLE_AUTH_MODE={hello.get('mode')} in the hub .env")
+                return 1
+            if request:
+                ws.send(json.dumps(request))
+            while True:
+                msg = json.loads(ws.recv())
+                if msg.get("status") == "auth_url":
+                    emit(status="waiting", mode=mode, auth_url=msg["auth_url"],
+                         message="Send auth_url to the user; this command waits until they finish signing in.")
+                elif msg.get("status") == "done":
+                    return save(msg["credentials"], base, mode)
+                else:
+                    emit(status="error", error=msg.get("error", "unexpected message"))
+                    return 1
+    except ConnectionClosed as exc:
+        emit(status="error", error=f"AI-Login closed the connection ({exc.rcvd.code if exc.rcvd else 'no code'}): "
+                                   "start again for a new link")
+    except OSError as exc:
+        emit(status="error", error=f"AI-Login unreachable ({ws_url}): {exc}")
+    return 1
+
+
+def save(creds: dict, base: str, mode: str) -> int:
     if creds.get("type") == "ai_login":
-        creds["api_key_env"] = "GOOGLE_META_CONNECTION_KEY"
+        creds["server"] = base  # enterprise: skill_env.py refreshes through this server
     path = creds_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(creds, indent=2))
     path.chmod(0o600)
-    emit(status="authenticated", mode=result["mode"], scopes=creds.get("scopes", []),
+    emit(status="authenticated", mode=mode, scopes=creds.get("scopes", []),
          message="Re-run the Working directory block to load the new credentials.")
     return 0
 
@@ -145,17 +153,18 @@ def require_services(services: str) -> str:
 
 def login_local(scopes: list[str]) -> int:
     creds_path().unlink(missing_ok=True)  # otherwise it would shadow gws's own login
-    # explicit --scopes: no interactive picker, same scopes as meta-connection
     return subprocess.call(["gws", "auth", "login", "--scopes", ",".join(scopes)], stdin=subprocess.DEVNULL)
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="meta-google sign-in (meta-connection or local)")
+    parser = argparse.ArgumentParser(description="meta-google sign-in (relay, enterprise or local)")
     parser.add_argument("--services", default="", help="comma-separated: gmail,drive,… or all")
     parser.add_argument("--status", action="store_true", help="show which credentials gws will use")
     parser.add_argument("--logout", action="store_true", help="delete stored credentials")
     args = parser.parse_args()
-    mode = os.environ.get("GOOGLE_AUTH_MODE", "meta-connection").strip() or "meta-connection"
+    mode = os.environ.get("GOOGLE_AUTH_MODE", "relay").strip() or "relay"
+    if mode not in MODES:
+        raise SystemExit(f"GOOGLE_AUTH_MODE must be one of {', '.join(MODES)}, not {mode!r}")
     if args.logout:
         creds_path().unlink(missing_ok=True)
         subprocess.call(["gws", "auth", "logout"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -164,14 +173,11 @@ def main() -> int:
     if args.status:
         path = creds_path()
         stored = json.loads(path.read_text()) if path.exists() else None
-        emit(mode=mode, meta_connection=bool(stored), type=stored and stored.get("type"),
-             scopes=stored and stored.get("scopes"))
+        emit(mode=mode, ai_login=bool(stored), type=stored and stored.get("type"), scopes=stored and stored.get("scopes"))
         return subprocess.call(["gws", "auth", "status"]) if not stored else 0
     if mode == "local":
         return login_local(scopes_for(require_services(args.services)))
-    if mode != "meta-connection":
-        raise SystemExit(f"GOOGLE_AUTH_MODE must be meta-connection or local, not {mode!r}")
-    return login_meta_connection(args.services)
+    return login_ai_login(mode, args.services)
 
 
 if __name__ == "__main__":
