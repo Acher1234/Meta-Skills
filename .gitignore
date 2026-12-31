@@ -1,8 +1,8 @@
 google_token.json
 google_client_secret.json
 google_oauth_pending.json
-namecheap_token.json
-namecheap_oauth_pending.json
+namecheap_*.json
+namecheap_header.txt
 .env
 .bw_session
 .cursor/skills/

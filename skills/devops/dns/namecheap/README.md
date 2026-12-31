@@ -1,15 +1,7 @@
 # namecheap
 
-Manage Namecheap domains and DNS from an AI agent or a terminal, through Namecheap's official MCP
-server. Sign in with a browser: no API key, no IP whitelist.
+Manage Namecheap domains and DNS from an AI agent, with plain `curl` calls to Namecheap's official MCP
+server. No code, no API key, no IP whitelist: sign in once with a browser.
 
-```bash
-export CURRENT_SKILL_DIRECTORY="$PWD/.claude/skills/namecheap"
-cd ~/.meta-skills/skills/devops/dns/namecheap
-~/.meta-skills/install.sh pip init .
-python scripts/cli.py auth login
-python scripts/cli.py domain list
-python scripts/cli.py dns list example.com
-```
-
-Changes are printed, not sent, until you add `--yes`.
+Start with [`command.md/namecheap-auth.command.md`](command.md/namecheap-auth.command.md), then see
+[`SKILL.md`](SKILL.md) for the call shape and the list of actions.

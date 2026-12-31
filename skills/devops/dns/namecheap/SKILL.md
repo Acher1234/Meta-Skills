@@ -1,10 +1,10 @@
 ---
 name: namecheap
 description: >-
-  Namecheap domains and DNS through the official Namecheap MCP server (browser
-  sign-in, no paid API key): list domains, check availability, checkout link,
-  DNS records, nameservers, contacts. Use when the user mentions Namecheap or
-  invokes /namecheap_*.
+  Namecheap domains and DNS with plain curl calls to the official Namecheap MCP
+  server (browser sign-in, no paid API key): list domains, check availability,
+  checkout link, DNS records, nameservers, contacts. Use when the user mentions
+  Namecheap or invokes /namecheap_*.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 # namecheap
 
-Per-workspace registration slice. Tokens live in `{SKILL_PATH}/namecheap_token.json`.
+Per-workspace registration slice. Tokens live in `{SKILL_PATH}/`.
 
 ## Working directory
 
@@ -26,63 +26,62 @@ Bash / zsh:
 
 ```bash
 export CURRENT_SKILL_DIRECTORY="{SKILL_PATH}"
-~/.meta-skills/.venv/bin/python ~/.meta-skills/skills/devops/dns/namecheap/scripts/cli.py auth status
+ls "$CURRENT_SKILL_DIRECTORY/namecheap_header.txt"   # missing = not signed in
 ```
 
-PowerShell (Windows):
+PowerShell (Windows; run the other commands in Git Bash):
 
 ```powershell
 $env:CURRENT_SKILL_DIRECTORY = "{SKILL_PATH}"
-& "$HOME/.meta-skills/.venv/Scripts/python.exe" "$HOME/.meta-skills/skills/devops/dns/namecheap/scripts/cli.py" auth status
+Get-Item "$env:CURRENT_SKILL_DIRECTORY/namecheap_header.txt"   # missing = not signed in
 ```
 
 ##### END TO COPY
 
 # namecheap
 
-CLI over Namecheap's official MCP server ([`ORIGIN.md`](ORIGIN.md)). JSON on stdout.
+No code and no MCP to install: each action is one `curl` POST to Namecheap's official server.
+Needs `curl` (7.76+), `jq`, `openssl`. Export `CURRENT_SKILL_DIRECTORY` in every new shell.
 
-Run from `~/.meta-skills/skills/devops/dns/namecheap/` with `~/.meta-skills/.venv/bin/python`.
-First time: `~/.meta-skills/install.sh pip init .`. `.env` is optional (see `.env.example`).
+## Call shape
 
-## Sign in (once)
+Only `name` and `arguments` change:
 
-- Same machine: `python scripts/cli.py auth login` opens the browser; the user signs in and approves.
-- Remote / headless: `auth start` prints a URL. After approval the user copies the final
-  `http://127.0.0.1…` URL (the page may not load), then `auth finish '<url>'`.
-- Add `--read-only` to `login` / `start` to ask for read access only.
+```bash
+curl -sS https://connector-mcp.namecheap.com/mcp \
+  -H @"$CURRENT_SKILL_DIRECTORY/namecheap_header.txt" \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"<TOOL>","arguments":{<ARGS>}}}' \
+  | jq '.result.structuredContent // .'
+```
 
-The session refreshes itself. Never ask for the user's Namecheap password; never print the token file.
+The header file holds the token, so it never appears in a command. If a value contains `'`, put the
+JSON in a file and use `-d @file.json`.
 
-## Commands
+| Response | Meaning |
+|----------|---------|
+| `{"items":[…],"total":2}` | Success: the tool's data |
+| `{"error":{"code":"business.notFound","detail":"This domain is not in this account."}}` | Refused; `validationErrors` lists bad arguments |
+| `{"jsonrpc":"2.0","error":{"code":-32001,"message":"Authorization is wrong or not provided."},"id":null}` | Token expired (20 min): **refresh**, then repeat |
+| `{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"Tool … not found"}}` | Wrong name, or signed in with read access only |
 
-Prefix: `python scripts/cli.py`. ✋ = change, needs `--yes`.
+## Index — read the file before the first call
 
-| Slash | CLI |
-|-------|-----|
-| `/namecheap_auth` | `auth login\|start\|finish\|status\|logout` |
-| `/namecheap_domain_list` | `domain list [--take N] [--skip N] [--order-by expirationDate]` |
-| `/namecheap_domain_get` | `domain get DOMAIN` (nameservers, contacts) |
-| `/namecheap_domain_check` | `domain check DOMAIN…` (max 20, with price) |
-| `/namecheap_domain_buy-link` | `domain buy-link DOMAIN [--no-auto-renew]` ✋ |
-| `/namecheap_domain_set-nameservers` | `domain set-nameservers DOMAIN --hosts NS1 NS2 \| --basic` ✋ |
-| `/namecheap_dns_list` | `dns list DOMAIN` |
-| `/namecheap_dns_save` | `dns save DOMAIN --records JSON [--force]` ✋ |
-| `/namecheap_dns_delete` | `dns delete DOMAIN --records JSON` ✋ |
-| `/namecheap_contact_list` | `contact list`, `contact get ID` |
-| `/namecheap_call` | `call TOOL --args JSON` (✋ unless read-only) — any other tool |
-| `/namecheap_discover` | `discover "words"` / `tools [--full]` — find tools and schemas |
+| File (`command.md/`) | Slash | Tools |
+|------|-------|-------|
+| [`namecheap-auth`](command.md/namecheap-auth.command.md) | `/namecheap_auth` | Sign in, refresh, sign out |
+| [`namecheap-domains`](command.md/namecheap-domains.command.md) | `/namecheap_domains` | `domains_list`, `domains_check_availability`, `domain_purchase_link` ✋, `domain_set_nameservers` ✋ |
+| [`namecheap-dns`](command.md/namecheap-dns.command.md) | `/namecheap_dns` | `dns_records_get`, `dns_records_save` ✋, `dns_records_delete` ✋ |
+| [`namecheap-contacts`](command.md/namecheap-contacts.command.md) | `/namecheap_contacts` | `contacts_list`, `contacts_get`, `contacts_save` ✋, `domain_set_contacts` ✋ |
 
-Before `dns save` / `dns delete`, read [`command.md/namecheap-dns.command.md`](command.md/namecheap-dns.command.md)
-(record fields, MX, how to change a value).
+Full schema of any tool: call `catalog_discover` with `{"query":"<TOOL>","limit":1}`.
 
 ## Safety rules
 
-- Without `--yes`, a change is **not sent**: the CLI prints it and exits 3. Show it to the user and add
-  `--yes` only after they approve that exact change.
-- `set-nameservers` moves all the domain's traffic; DNS deletions cannot be undone.
-- After a timeout or `serviceUnavailable` on a change, read the current state before retrying.
-- `buy-link` charges nothing; the user pays on namecheap.com. Before giving a second link, run
-  `domain get` to check the first purchase did not go through.
-- The default server cannot charge the account. The other one (`.env.example`) has `domain_register`,
-  which **spends money**: the user must approve the exact price first.
+- ✋ = change. Nothing blocks it technically: **show the exact arguments to the user and wait for their
+  approval before sending**.
+- Nameserver changes move all the domain's traffic; DNS deletions cannot be undone.
+- After a timeout or `infrastructure.serviceUnavailable` on a change, read the current state before
+  retrying: it may have been applied.
+- Never print `namecheap_header.txt` or `namecheap_*.json`, never use `curl -v`, never ask for the
+  Namecheap password.
