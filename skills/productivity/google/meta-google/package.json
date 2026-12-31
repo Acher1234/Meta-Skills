@@ -1,0 +1,9 @@
+{
+  "name": "meta-skills-meta-google",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned Google Workspace CLI (gws) for the Meta-Skills meta-google hub",
+  "dependencies": {
+    "@googleworkspace/cli": "0.22.5"
+  }
+}

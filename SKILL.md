@@ -77,9 +77,9 @@ One file per category under `~/.meta-skills/meta-skill-doc/`, with each skill's 
 | Code | `code.md` | `gh-cli`, `git-worktree`, `git-worktree-sync`, `orca-dev` |
 | Database | `db.md` | `elastic` |
 | Design | `design.md` | `gif-creator`, `penpot-mcp` |
-| DevOps / DNS | `devops.md` | `coolify`, `godaddy` |
+| DevOps / DNS | `devops.md` | `coolify`, `gcloud`, `godaddy` |
 | MDM & Antivirus | `mdm-antivirus.md` | `eset`, `hexnode` |
-| Productivity | `productivity.md` | `confluence`, `fathom`, `google-workspace`, `jira`, `pc-report`, `youtrack` |
+| Productivity | `productivity.md` | `confluence`, `fathom`, `google-workspace`, `jira`, `meta-google`, `pc-report`, `youtrack` |
 | Security | `security.md` | `bitwarden`, `folder-crypt`, `zscaler` |
 
 ## 4) Register — checklist

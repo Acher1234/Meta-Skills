@@ -66,6 +66,13 @@ skills/<category>/<name>/
     └── skill_env.py    SkillEnv / HttpSkillEnv / BrowserSkillEnv subclass with verify()
 ```
 
+### CLI skill vs code skill
+
+- Official CLI exists (`gh`, `gcloud`) → **docs only**, no `scripts/`: point to the CLI's commands;
+  interactive steps (`gcloud auth login`) are run by the user in their terminal.
+- Code only for what the CLI cannot do (`meta-google`: AI-Login sign-in) or when there is no CLI
+  (`scripts/cli.py`). Maintainer-only tools → `meta-scripts/`, never run by the skill.
+
 ## Conventions
 
 - Start new skills from `SKILL_TEMPLATE.md`; keep the `### TO COPY` / `##### END TO COPY`
